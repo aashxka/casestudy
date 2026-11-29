@@ -14,10 +14,11 @@ export type Nav = {
   /** slide we are animating from (null = just show the slide) */
   from: number | null;
   nonce: number;
+  step: number;
 };
 
 type Msg =
-  | { type: "goto"; index: number; t: number; instant?: boolean }
+  | { type: "goto"; index: number; t: number; instant?: boolean; step?: number }
   | { type: "proto"; url: string | null; t: number }
   | { type: "hello" }
   | { type: "presenter" }
@@ -43,7 +44,7 @@ export function useReducedMotion() {
 }
 
 export function useDeck(role: Role) {
-  const [nav, setNav] = useState<Nav>(() => ({ index: fromHash(), from: null, nonce: 0 }));
+  const [nav, setNav] = useState<Nav>(() => ({ index: fromHash(), from: null, nonce: 0, step: 0 }));
   const navRef = useRef(nav);
   const stamp = useRef(0);
   const channel = useRef<BroadcastChannel | null>(null);
@@ -69,26 +70,34 @@ export function useDeck(role: Role) {
     [applyProto],
   );
 
-  const apply = useCallback((index: number, instant = false) => {
+  const apply = useCallback((index: number, instant = false, step = 0) => {
     const cur = navRef.current;
-    if (index === cur.index) return;
-    const next: Nav = { index, from: instant ? null : cur.index, nonce: cur.nonce + 1 };
+    if (index === cur.index && step === cur.step) return;
+    const next: Nav = { index, step, from: instant ? null : cur.index, nonce: cur.nonce + 1 };
     navRef.current = next;
     setNav(next);
   }, []);
 
   const goto = useCallback(
-    (index: number, instant = false) => {
+    (index: number, instant = false, step = 0) => {
       const i = clamp(index);
-      if (i === navRef.current.index || protoRef.current) return;
+      if ((i === navRef.current.index && step === navRef.current.step) || protoRef.current) return;
       stamp.current = Date.now();
-      apply(i, instant);
-      channel.current?.postMessage({ type: "goto", index: i, t: stamp.current, instant } satisfies Msg);
+      apply(i, instant, step);
+      channel.current?.postMessage({ type: "goto", index: i, t: stamp.current, instant, step } satisfies Msg);
     },
     [apply],
   );
-  const next = useCallback(() => goto(navRef.current.index + 1), [goto]);
-  const prev = useCallback(() => goto(navRef.current.index - 1), [goto]);
+  const next = useCallback(() => {
+    const { index, step } = navRef.current;
+    if (slides[index].name === "16" && step < 3) goto(index, false, step + 1);
+    else goto(index + 1);
+  }, [goto]);
+  const prev = useCallback(() => {
+    const { index, step } = navRef.current;
+    if (slides[index].name === "16" && step > 0) goto(index, false, step - 1);
+    else goto(index - 1, false, slides[index].name === "17" ? 3 : 0);
+  }, [goto]);
 
   // Window sync.
   useEffect(() => {
@@ -99,12 +108,12 @@ export function useDeck(role: Role) {
       const m = e.data;
       if (m.type === "goto" && m.t >= stamp.current) {
         stamp.current = m.t;
-        apply(m.index, m.instant);
+        apply(m.index, m.instant, m.step);
       } else if (m.type === "proto" && m.t >= protoStamp.current) {
         protoStamp.current = m.t;
         applyProto(m.url);
       } else if (m.type === "hello" && role === "presenter") {
-        ch.postMessage({ type: "goto", index: navRef.current.index, t: stamp.current || Date.now(), instant: true } satisfies Msg);
+        ch.postMessage({ type: "goto", index: navRef.current.index, step: navRef.current.step, t: stamp.current || Date.now(), instant: true } satisfies Msg);
         ch.postMessage({ type: "proto", url: protoRef.current, t: protoStamp.current || Date.now() } satisfies Msg);
       } else if (m.type === "presenter") {
         presenterSeen.current = Date.now();

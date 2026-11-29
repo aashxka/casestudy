@@ -649,3 +649,27 @@ button {
   height: auto !important;
   white-space: nowrap;
 }
+
+[data-layer="Context cards"], [data-layer="Context cards"] > div {
+  transition: translate 360ms cubic-bezier(.22,1,.36,1), scale 360ms cubic-bezier(.22,1,.36,1), opacity 280ms ease-out;
+}
+[data-focus="3"] [data-layer="Context cards"] { translate: -86px 0; }
+[data-focus="4"] [data-layer="Context cards"] { translate: -482px 0; }
+:is([data-focus="1"],[data-focus="2"],[data-focus="3"],[data-focus="4"]) [data-layer="Context cards"] > div { opacity: .5; }
+[data-focus="1"] [data-layer="Context cards"] > :nth-child(1),
+[data-focus="2"] [data-layer="Context cards"] > :nth-child(2),
+[data-focus="3"] [data-layer="Context cards"] > :nth-child(3),
+[data-focus="4"] [data-layer="Context cards"] > :nth-child(4) {
+  opacity: 1;
+  scale: 1.2;
+  translate: 0 -30px;
+  transform-origin: 0 0;
+}
+[data-layer="Context cards"] > div { transform: none !important; }
+[data-layer="Context cards"] > :nth-child(2) { left: 405px !important; }
+[data-layer="Context cards"] > :nth-child(3) { left: 810px !important; }
+[data-layer="Context cards"] > :nth-child(4) { left: 1215px !important; }
+[data-focus="1"] [data-layer="Context cards"] > :nth-child(n+2),
+[data-focus="2"] [data-layer="Context cards"] > :nth-child(n+3),
+[data-focus="3"] [data-layer="Context cards"] > :nth-child(4) { translate: 78px 0; }
+[data-reduced="true"] [data-layer="Context cards"], [data-reduced="true"] [data-layer="Context cards"] > div { transition: none; }
