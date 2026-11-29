@@ -308,6 +308,101 @@ there gives you this file back with your edits.
 - Following that problem took this from a usability study to a **redesign and a working prototype**.
 - Next time I'd test the move from **understanding → choosing an action** earlier.
 
+## EP1 · Making product status impossible to miss
+⏱ 15 s
+- My second case study is from **Elastic Path**, a B2B e-commerce platform where merchandisers create products and publish them to storefronts.
+- **2024, one quarter, shipped.**
+→ My role.
+
+## EP2 · Role and team
+- I was the **sole UX researcher and designer**.
+- I worked with a **product manager, developers and a tech lead**.
+
+## EP3 · Context
+- How this project started.
+
+## EP4 · How this became a priority
+⏱ 40 s
+- I kept seeing the **same support tickets in Slack**: products weren't showing up on merchant storefronts, and that cost revenue.
+- The **root cause**: the UI gave **false confidence**. Backend state and the status indicators were out of sync.
+- Old **Jira tickets** showed it had been backlogged several times.
+- I brought it to the design team, pitched it, and got product to **prioritize it for the next quarter**.
+
+## EP5 · Why it was timely
+- The company was modernizing the UI as part of a **PLG rebrand**.
+- **Sales was losing demos** to competitors with cleaner, more modern interfaces.
+
+## EP6 · Business goals
+- Rapid customer value through **product-led growth**.
+- A UI that **rivals competitors**.
+- Make the **power of the software visible** to users and prospects.
+
+## EP7 · Research
+
+## EP8 · How I approached the problem
+⏱ 40 s
+- **Heuristic analysis** to rank issues by how critical they were.
+- **50+ session replays** in PostHog to see where people got stuck.
+- **Stakeholder interviews** with the technical partners: the UI predated me.
+- **5 contextual inquiries** with customers over Zoom.
+- **Competitive analysis** of Shopify, Salesforce, Commerce Tools and Wix.
+
+## EP9 · Two types of merchandisers
+- **Small companies**: one person handles the whole product lifecycle.
+- **Larger companies**: specialized roles for product info, hierarchies and pricing.
+
+## EP10 · The same pain points
+- Different workflows, **the same pain points**: slow, **low trust**, and no way to tell whether a product was **actually live**.
+
+## EP11 · Job to be done
+- Merchandisers need a **fast, reliable** way to prepare and launch products, without disrupting revenue.
+
+## EP12 · Design
+
+## EP13 · Design challenge
+- How might we help **all users** create products efficiently and **start selling** them quickly?
+
+## EP14 · Design principles
+- **Different mindsets**: generalists and specialists.
+- **Trust** built into the process.
+- **Flexibility**.
+
+## EP15 · Problems with the legacy experience
+[Point at the annotations on the screenshot.]
+- It didn't follow the merchandiser workflow, and **status was misleading or easy to miss**.
+- Nothing said whether a product would appear on the storefront, so products went out **incomplete or invisible**.
+
+## EP16 · New navigation and IA
+- Navigation **grouped by type of work**, the way teams actually split it.
+- One progressive structure for **generalists and specialists**.
+
+## EP17 · Status you can't miss
+- The goal: make it **impossible to miss** whether a product is live.
+- The **Live / Draft pill** is the most important status, so it sits at the top.
+- **"Not ready for storefront"** explains itself on hover.
+
+## EP18 · Form design decisions
+- The form follows the **real merchandiser workflow**, with progressive disclosure for specialists.
+- **Clearer hierarchy and required fields**; status and readiness are always present.
+
+## EP19 · Outcomes
+
+## EP20 · Outcomes
+⏱ 30 s
+- It **shipped**, with **57% fewer support tickets**.
+- In testing: **100% task completion**, **33% faster**, and SUS went from **64.3 to 88.5**.
+- It helped win **4 new customers** and added **7 reusable components**.
+
+## EP21 · Reflection
+
+## EP22 · What I would improve next time
+[Add your points; the slide has a placeholder.]
+
+## EP23 · Biggest learning
+- Design systems are strongest when they **make complex workflows easier to trust**.
+- Encoding **draft, ready and live** as product logic gave every team a shared language.
+→ Thank you.
+
 ## 68 · Thank you for listening!
 - Thank you, Rebecca and Terence.
 - Happy to go deeper on the **pivot**, the **interaction decisions**, or how I **used AI to design and build** the prototype.

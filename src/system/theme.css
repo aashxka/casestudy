@@ -687,3 +687,24 @@ button {
 
 /* Keep moving rails and scaled cards inside the same safe area as slide content. */
 [data-layer="clip"] { clip-path: inset(40px); }
+
+/* ── Image placeholders (layer type PH) ────────────────
+   A dashed tile saying which image goes there, until she drops the real one in. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1.5px dashed rgba(27, 27, 27, 0.24);
+  color: rgba(27, 27, 27, 0.502);
+  font: 400 16px/24px var(--font-ui);
+  text-align: center;
+  text-wrap: balance;
+}
+.placeholder[data-small] {
+  padding: 0;
+}

@@ -1,7 +1,8 @@
 import data from "./frames.json";
 import type { DeckData, SlideData } from "./types";
+import { CASE_STUDIES, withCaseStudies } from "./cases";
 
-const deck = data as unknown as DeckData;
+const deck = withCaseStudies(data as unknown as DeckData);
 export const styles = deck.styles;
 
 /** Hidden slides stay in Figma and in the presenter filmstrip (dimmed), but are skipped in the show. */
@@ -80,4 +81,10 @@ export function allImages() {
   };
   slides.forEach((s) => walk(s.root));
   return [...set];
+}
+
+/* Case studies kept in their own files (cases.ts) bring their own dividers and filmstrip labels. */
+for (const study of CASE_STUDIES) {
+  study.dividers.forEach((name) => DIVIDERS.add(name));
+  Object.assign(SECTION_LABELS, study.sections);
 }

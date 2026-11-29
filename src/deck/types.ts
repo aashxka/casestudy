@@ -31,7 +31,7 @@ export type Paint = {
 export type FNode = {
   /** layer name — smart animate matches on it, like Figma */
   k: string;
-  /** FRA GRO INS REC ELL TEX NAV IMG ICON VLN */
+  /** FRA GRO INS REC ELL TEX NAV IMG ICON VLN, PH = image placeholder (tx says what goes there) */
   t: string;
   x: number;
   y: number;
@@ -59,6 +59,8 @@ export type FNode = {
   start?: number;
   /** NAV: lit section */
   active?: string;
+  /** NAV: its own sections as [label, x, slot width]; the Verdigris ones otherwise */
+  items?: [string, number, number][];
   src?: string;
   icon?: string;
   color?: string;
@@ -77,3 +79,13 @@ export type SlideData = {
 };
 
 export type DeckData = { styles: TextStyle[]; slides: SlideData[] };
+
+/** A case study kept in its own file and merged into the deck (src/deck/cases.ts). */
+export type CaseStudyData = DeckData & {
+  /** the Figma frame it goes in front of */
+  before: string;
+  /** its chapter dividers (the title rises from a mask, as on the Verdigris ones) */
+  dividers: string[];
+  /** presenter filmstrip labels for its sections */
+  sections: Record<string, string>;
+};
