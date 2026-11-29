@@ -488,7 +488,7 @@ export function buildTransition(from: number, to: number, reduced: boolean, view
   if (forward && !reduced && (name === "4" || name === "13")) {
     const plan = referenceTransition(from, to, reduced, view);
     const replaceText = (p: Plan) => {
-      if (p.node.k === "Headline" || p.node.k === "Design") {
+      if (p.node.k === "Headline") {
         const target = slides[to].root.c?.find(n => n.k === p.node.k);
         if (target && target.tx === p.node.tx) {
           const { x, y, h } = target;
@@ -517,13 +517,18 @@ export function buildTransition(from: number, to: number, reduced: boolean, view
     });
     return { layers, duration: 350 };
   }
-  const carouselPush = [slides[from].name, name].sort().join("/") === "17/18";
+  const pair = [slides[from].name, name];
+  if ((pair.includes("9") && pair.includes("16")) || (pair.includes("17") && pair.includes("18"))) {
+    const above = staticLayers(to, view);
+    above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: { duration: 300, easing: "cubic-bezier(.4,0,.2,1)" } }];
+    return { layers: [...staticLayers(from, view), ...above], duration: 300 };
+  }
   const illustrationPush = [slides[from].name, name].sort().join("/") === "84/85";
-  if (!reduced && (carouselPush || illustrationPush)) {
+  if (!reduced && illustrationPush) {
     const previous = staticLayers(from, view)[0].children![0].children!;
     const next = staticLayers(to, view)[0];
     const content = next.children![0].children!;
-    const duration = carouselPush ? 520 : 350;
+    const duration = 350;
     const opt = { duration, easing: "cubic-bezier(.22,1,.36,1)" };
     const offset = forward ? 1200 : -1200;
     const slideContent = (p: Plan, incoming: boolean) => {

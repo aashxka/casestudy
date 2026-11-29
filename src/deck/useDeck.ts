@@ -92,13 +92,13 @@ export function useDeck(role: Role) {
   );
   const next = useCallback(() => {
     const { index, step } = navRef.current;
-    if (slides[index].name === "16" && step < 3) goto(index, false, step + 1);
+    if (slides[index].name === "16" && step < 2) goto(index, false, step + 1);
     else goto(index + 1);
   }, [goto]);
   const prev = useCallback(() => {
     const { index, step } = navRef.current;
     if (slides[index].name === "16" && step > 0) goto(index, false, step - 1);
-    else goto(index - 1, false, slides[index].name === "17" ? 3 : 0);
+    else goto(index - 1, false, slides[index].name === "17" ? 2 : 0);
   }, [goto]);
 
   // Window sync.

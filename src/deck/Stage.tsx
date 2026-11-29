@@ -61,12 +61,12 @@ export function Player({ nav, view, reduced }: { nav: Nav; view: View; reduced: 
   const name = slides[nav.index].name;
   const context = name === "16" || name === "17";
   const layers = useMemo(() => {
-    if (context && !(name === "16" && nav.from != null && slides[nav.from].name === "9")) return slideLayers(slides[nav.index], view, "context");
+    if (context && !(nav.from != null && ["9", "18"].includes(slides[nav.from].name))) return slideLayers(slides[nav.index], view, "context");
     if (nav.from == null || nav.from === nav.index || settled) return staticLayers(nav.index, view);
     return buildTransition(nav.from, nav.index, reduced, view).layers;
   }, [nav.nonce, settled]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div key={context ? "context" : `${nav.nonce}:${settled ?? ""}`} className="layers" data-focus={context ? (name === "17" ? 4 : nav.step) : undefined} data-reduced={reduced}>
+    <div key={context ? "context" : `${nav.nonce}:${settled ?? ""}`} className="layers" data-focus={context ? (name === "17" ? 4 : nav.step + 1) : nav.from != null && slides[nav.from].name === "17" ? 4 : nav.from != null && slides[nav.from].name === "16" ? 1 : undefined} data-reduced={reduced}>
       {layers.map((l) => (
         <PlanView key={l.id} plan={l} />
       ))}
@@ -80,7 +80,7 @@ export const Still = memo(function Still({ slide }: { slide: SlideData }) {
   return (
     <Stage>
       {() => (
-        <div className="layers" data-focus={slide.name === "17" ? 4 : undefined}>
+        <div className="layers" data-focus={slide.name === "17" ? 4 : slide.name === "16" ? 1 : undefined}>
           {layers.map((l) => (
             <PlanView key={l.id} plan={l} />
           ))}
