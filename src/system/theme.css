@@ -624,3 +624,28 @@ button {
   position: relative;
   aspect-ratio: 1280 / 832;
 }
+
+[data-layer="Grayscale table image"] {
+  filter: grayscale(1);
+}
+
+[data-layer="Result cards"],
+[data-layer="Result cards"] > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content !important;
+}
+[data-layer="Result cards"] > div {
+  position: relative !important;
+  transform: none !important;
+  padding: 20px;
+  height: auto !important;
+}
+[data-layer="Result cards"] :is([data-layer="Stat"], [data-layer="Body"]) {
+  position: static !important;
+  transform: none !important;
+  width: max-content !important;
+  height: auto !important;
+  white-space: nowrap;
+}

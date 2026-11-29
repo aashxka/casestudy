@@ -383,6 +383,30 @@ export function buildTransition(from: number, to: number, reduced: boolean, view
     return { layers: [...under, ...over], duration: 300 };
   }
 
+  // Keep goal and research cards intact. Only groups entering or leaving
+  // the slide travel, using the same horizontal motion on each reveal.
+  const earlier = slides[Math.min(from, to)].name;
+  if (["21", "25", "24", "79", "80"].includes(earlier)) {
+    const visible = (slide: SlideData) => slide.root.c?.filter(n => n.o !== 0) ?? [];
+    const incoming = visible(B);
+    const outgoing = visible(A);
+    const opt = { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" };
+    const moving = (n: FNode, entering: boolean) => {
+      const plan = staticPlan(n, (entering ? "enter/" : "exit/") + n.k);
+      const rest = { transform: tf(n.x, n.y, n.rot), opacity: n.o ?? 1 };
+      const offset = { transform: tf(n.x + (entering ? 1 : -1) * dir * 64, n.y, n.rot), opacity: 0 };
+      plan.anims = [{ kf: entering ? [offset, rest] : [rest, offset], opt }];
+      return plan;
+    };
+    const persists = (n: FNode, peers: FNode[]) => peers.some(peer =>
+      peer.k === n.k && (same(peer, n) || (peer.t === "NAV" && n.t === "NAV")));
+    const kids = [
+      ...outgoing.filter(n => !persists(n, incoming)).map(n => moving(n, false)),
+      ...incoming.map(n => persists(n, outgoing) ? staticPlan(n, "stay/" + n.k) : moving(n, true)),
+    ];
+    return { layers: [page(B.bg, kids, "content", view)], duration: opt.duration };
+  }
+
   if (slides[Math.min(from, to)].name === "63") {
     const outgoing = staticLayers(from, view)[0];
     const incoming = staticLayers(to, view)[0];
