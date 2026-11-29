@@ -7,7 +7,7 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
-import { riseVariants, type RiseCustom } from "../system/motion";
+import { nav, riseVariants, type RiseCustom } from "../system/motion";
 import type { TypeToken } from "../system/tokens";
 
 /**
@@ -15,8 +15,8 @@ import type { TypeToken } from "../system/tokens";
  * `scene` key reuse the same mounted scene, so nothing re-enters: elements
  * that persist glide to their new values (smart animate).
  */
-export type SceneCtx = { layers: Set<number>; step: number };
-export const SceneContext = createContext<SceneCtx>({ layers: new Set([0]), step: 0 });
+export type SceneCtx = { layers: Set<number>; step: number; fresh: boolean };
+export const SceneContext = createContext<SceneCtx>({ layers: new Set([0]), step: 0, fresh: false });
 export const useScene = () => useContext(SceneContext);
 
 /** Shared logic for anything that enters and leaves. */
@@ -28,6 +28,8 @@ function useRise(layer: number, item: number, at: number, show: boolean, masked:
   const prev = useRef(visible);
   const everShown = useRef(visible);
   const byStep = useRef(false);
+  // Mounted in the same render as a page that is being pushed in?
+  const push = useRef(ctx.fresh && nav.cut).current;
   if (visible !== prev.current) {
     if (visible) {
       byStep.current = true;
@@ -43,6 +45,7 @@ function useRise(layer: number, item: number, at: number, show: boolean, masked:
     build: visible && byStep.current,
     unbuild: !visible && everShown.current,
     masked,
+    push: push && !byStep.current,
   };
   return {
     variants: riseVariants,

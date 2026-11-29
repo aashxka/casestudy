@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Lines, Rise } from "../deck/scene";
 import type { SectionId, SlideDef } from "../deck/types";
-import { M } from "../system/motion";
+import { M, morph, nav } from "../system/motion";
 import {
   Card,
   Heading,
@@ -66,7 +66,7 @@ function CriteriaCard({ table, revealed }: { table: boolean; revealed: number })
       className="well"
       initial={false}
       animate={{ width }}
-      transition={M.morph}
+      transition={morph()}
       style={{ background: "var(--well)", borderRadius: 8, padding: "26px 28px 14px", color: "var(--graphite)" }}
     >
       <div
@@ -93,7 +93,7 @@ function CriteriaCard({ table, revealed }: { table: boolean; revealed: number })
             className="abs t-body"
             style={{ left: 360, top: 14, width: 330, lineHeight: 1.45, fontSize: 17 }}
             initial={false}
-            animate={{ opacity: revealed > i ? 1 : 0, x: revealed > i ? 0 : 24 }}
+            animate={{ opacity: revealed > i ? 1 : 0, x: revealed > i || nav.reduced ? 0 : 24 }}
             transition={M.enterX}
           >
             {r}
@@ -117,9 +117,10 @@ function Criteria({ table }: { table: boolean }) {
       <Heading lines={["The chatbot didn’t fit their workflow."]} show={table} />
       <motion.div
         className="abs"
+        style={{ left: 250, top: 128 }}
         initial={false}
-        animate={{ left: table ? 250 : 450, top: table ? 128 : 110 }}
-        transition={M.morph}
+        animate={{ x: table ? 0 : 200, y: table ? 0 : -18 }}
+        transition={morph()}
       >
         <CriteriaCard table={table} revealed={revealed} />
       </motion.div>
@@ -136,11 +137,9 @@ function Collage() {
       <motion.div
         className="abs"
         initial={false}
-        animate={
-          step === 0 ? { left: 250, top: 90, rotate: 0, scale: 1 } : { left: 40, top: 30, rotate: -8, scale: 0.64 }
-        }
-        transition={M.morph}
-        style={{ transformOrigin: "30% 30%" }}
+        animate={step === 0 ? { x: 0, y: 0, rotate: 0, scale: 1 } : { x: -210, y: -60, rotate: -8, scale: 0.64 }}
+        transition={morph()}
+        style={{ left: 250, top: 90, transformOrigin: "30% 30%" }}
       >
         <Rise layer={1}>
           <CriteriaStatic />

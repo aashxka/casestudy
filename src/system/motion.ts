@@ -31,9 +31,13 @@ export const DEFAULT_MOTION = {
   handoffX: 0.26,
   /** Smart animate: what persists glides, no bounce. */
   morph: { type: "spring", visualDuration: 0.8, bounce: 0 } as Transition,
-  /** Background wipe when the surface colour changes. Ease-out, so the new
-   *  colour is already under the incoming content when it lands. */
-  wipe: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as Ease },
+  /**
+   * PUSH: on a cut the whole page (background + content) moves as one unit and
+   * the next page pushes it off: up on the intro, left in the case study.
+   */
+  push: { duration: 0.85, ease: [0.65, 0, 0.25, 1] as Ease },
+  /** Inside an incoming page, each layer trails its page by this much (stage px). */
+  pushTrail: 70,
 };
 
 export type MotionTokens = typeof DEFAULT_MOTION;
@@ -45,7 +49,7 @@ export const M: MotionTokens = structuredClone(DEFAULT_MOTION);
  * What the variants need at animation-start time.
  * dir +1 = forward, −1 = back. axis = the chapter's direction of travel.
  */
-export const nav = { dir: 1 as 1 | -1, axis: "y" as "x" | "y", reduced: false };
+export const nav = { dir: 1 as 1 | -1, axis: "y" as "x" | "y", reduced: false, cut: false };
 
 /**
  * Layers are ranks, not slots:
@@ -59,6 +63,7 @@ export type RiseCustom = {
   build: boolean; // revealed by a click inside the slide (no layer delay)
   unbuild: boolean; // hidden again by stepping back inside the slide
   masked: boolean; // a headline line inside a clip mask
+  push: boolean; // mounted with a page that is being pushed in (a cut)
 };
 
 function rank(c: RiseCustom) {
@@ -82,25 +87,42 @@ function offset(c: RiseCustom, side: 1 | -1) {
   return { x: 0, y: side * M.distanceY };
 }
 
+/** How far a layer trails its page during a push. */
+function trail(c: RiseCustom) {
+  const d = M.pushTrail * (rank(c).rank + 1) + c.item * 10;
+  return nav.axis === "x" ? { x: nav.dir * d, y: 0 } : { x: 0, y: nav.dir * d };
+}
+
+/** Page transition for a push (both pages share it, so they stay joined). */
+export const pushTransition = (): Transition =>
+  nav.reduced ? { duration: 0.3, ease: "linear" } : { duration: M.push.duration, ease: M.push.ease };
+
 const enter = () => (nav.axis === "x" ? M.enterX : M.enterY);
 export const handoff = () => (nav.axis === "x" ? M.handoffX : M.handoffY);
+/** Smart-animate transition; reduced motion jumps instead of travelling. */
+export const morph = (): Transition => (nav.reduced ? { duration: 0 } : M.morph);
 const exit = () => (nav.axis === "x" ? M.exitX : M.exitY);
 const maskedY = (c: RiseCustom) => c.masked && nav.axis === "y";
 
 /** The one variant set every entering / leaving element uses. */
 export const riseVariants: Variants = {
   // Content waits "ahead": below (intro) or to the right (case study).
+  // On a push, content stays opaque and only trails its page a little.
   hidden: (c: RiseCustom) =>
     nav.reduced
-      ? { opacity: 0, x: 0, y: 0 }
-      : { opacity: maskedY(c) ? 1 : 0, ...offset(c, nav.dir) },
+      ? { opacity: c.push ? 1 : 0, x: 0, y: 0 }
+      : c.push
+        ? { opacity: 1, ...trail(c) }
+        : { opacity: maskedY(c) ? 1 : 0, ...offset(c, nav.dir) },
   shown: (c: RiseCustom) => ({
     opacity: 1,
     x: 0,
     y: 0,
     transition: nav.reduced
-      ? { duration: 0.24, ease: "linear" }
-      : {
+      ? { duration: 0.24, ease: "linear", delay: 0.16 }
+      : c.push
+        ? { duration: M.push.duration + 0.2, ease: M.push.ease, delay: order(c) * 0.05 + c.item * 0.03 }
+        : {
           duration: enter().duration,
           ease: enter().ease,
           delay: c.build
@@ -109,16 +131,29 @@ export const riseVariants: Variants = {
         },
   }),
   // Content leaves "behind": through the top (intro) or off to the left.
+  // On a cut it rides its page rigidly, so nothing moves on its own.
   gone: (c: RiseCustom) =>
-    nav.reduced
+    nav.cut && !c.unbuild
+      ? { transition: { duration: 0 } }
+      : nav.reduced
       ? { opacity: 0, transition: { duration: 0.2 } }
       : {
           opacity: maskedY(c) ? 1 : 0,
           ...offset(c, nav.dir > 0 ? -1 : 1),
-          transition: {
-            duration: exit().duration,
-            ease: exit().ease,
-            delay: c.unbuild ? 0 : order(c) * M.staggerExit + c.item * M.staggerItem * 0.5,
-          },
+          transition: exitTransition(c.unbuild ? 0 : order(c) * M.staggerExit + c.item * M.staggerItem * 0.5),
         },
 };
+
+/**
+ * Case-study exits fade out faster than they drift, so an outgoing heading is
+ * gone before the incoming one (same line band) becomes visible.
+ */
+function exitTransition(delay: number): Transition {
+  const e = exit();
+  if (nav.axis === "x")
+    return {
+      x: { duration: e.duration, ease: e.ease, delay },
+      opacity: { duration: 0.28, ease: [0.4, 0, 1, 1], delay },
+    };
+  return { duration: e.duration, ease: e.ease, delay };
+}

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import { Lines, Rise, useScene } from "../deck/scene";
-import { M } from "../system/motion";
+import { M, nav } from "../system/motion";
 
 /**
  * Case-study building blocks (VERDIGRIS frames 7–11 style).
@@ -192,7 +192,7 @@ export function People({ remaining = 9, style }: { remaining?: number; style?: C
           <motion.div
             key={i}
             initial={false}
-            animate={{ opacity: here ? 0.85 : 0, x: here ? 0 : -36 }}
+            animate={{ opacity: here ? 0.85 : 0, x: here || nav.reduced ? 0 : -36 }}
             transition={{ ...M.exitX, delay: here ? 0 : (8 - i) * 0.05 }}
           >
             <Person />

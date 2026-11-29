@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import {
   lazy,
   Suspense,
@@ -10,8 +10,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { M, nav } from "../system/motion";
-import { STAGE, surfaces, type SurfaceId } from "../system/tokens";
+import { nav, pushTransition } from "../system/motion";
+import { STAGE, surfaces } from "../system/tokens";
 import { RunningLabel, SectionNav } from "./Chrome";
 import { SceneContext } from "./scene";
 import type { SlideDef } from "./types";
@@ -43,6 +43,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   const slide = slides[pos.index];
   const sceneKey = slide.scene ?? slide.id;
   const surface = surfaces[slide.surface];
+  const stageStyle = { width: STAGE.width, height: STAGE.height, transform: `scale(${scale})` };
 
   /** Every move sets direction + axis first, so variants read them at start. */
   const move = useCallback(
@@ -52,6 +53,8 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
       nav.dir = dir;
       const later = slides[Math.max(to.index, from.index)];
       nav.axis = later.chapter === "case" ? "x" : "y";
+      const key = (i: number) => slides[i].scene ?? slides[i].id;
+      nav.cut = key(to.index) !== key(from.index);
       posRef.current = to;
       setPos(to);
     },
@@ -112,6 +115,8 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   return (
     <div
       className={`viewport${idle ? " is-idle" : ""}`}
+      // Behind the pages: the incoming colour, so a push that is interrupted
+      // mid-flight never opens a gap of another colour between pages.
       style={{ background: surface.bg }}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("a, button, .dialkit-root, [data-dialkit]")) return;
@@ -119,18 +124,24 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         else next();
       }}
     >
-      <div
-        className="stage"
-        style={{ width: STAGE.width, height: STAGE.height, transform: `scale(${scale})` }}
-        aria-roledescription="slide deck"
-        aria-label={`Slide ${pos.index + 1} of ${slides.length}`}
-      >
-        <Backdrop surface={slide.surface} />
-        <AnimatePresence initial>
-          <SceneFrame key={sceneKey} step={pos.step} ink={surface.ink}>
-            {slide.render({ step: pos.step })}
-          </SceneFrame>
-        </AnimatePresence>
+      {/* A cut PUSHES: the whole page (background + content) moves as one unit,
+          and the next page arrives joined to it, so there is never a seam. */}
+      <AnimatePresence initial={false}>
+        <Page key={sceneKey} bg={surface.bg}>
+          <div
+            className="stage"
+            style={stageStyle}
+            aria-roledescription="slide"
+            aria-label={`Slide ${pos.index + 1} of ${slides.length}`}
+          >
+            <SceneFrame step={pos.step} ink={surface.ink}>
+              {slide.render({ step: pos.step })}
+            </SceneFrame>
+          </div>
+        </Page>
+      </AnimatePresence>
+      {/* Persistent chrome sits above the pages and never moves with them. */}
+      <div className="stage stage--chrome" style={stageStyle}>
         <RunningLabel text={slide.label} ink={surface.ink} />
         <SectionNav active={slide.section} />
       </div>
@@ -146,8 +157,13 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
 /** One mounted scene. Its layer registry decides stagger order. */
 function SceneFrame({ step, ink, children }: { step: number; ink: string; children: ReactNode }) {
   const layers = useRef(new Set<number>()).current;
+  // True only while the scene's first render happens (it arrived with a cut).
+  const first = useRef(true);
+  useEffect(() => {
+    first.current = false;
+  }, []);
   return (
-    <SceneContext.Provider value={{ layers, step }}>
+    <SceneContext.Provider value={{ layers, step, fresh: first.current }}>
       <div className="scene" style={{ "--ink": ink } as CSSProperties}>
         {children}
       </div>
@@ -155,43 +171,35 @@ function SceneFrame({ step, ink, children }: { step: number; ink: string; childr
   );
 }
 
-/**
- * The background never cross-fades: a new surface wipes in from the side the
- * content is arriving from (below on the intro, the right in the case study).
- */
-function Backdrop({ surface }: { surface: SurfaceId }) {
-  const color = surfaces[surface].bg;
-  const [layers, setLayers] = useState([{ key: 0, color, from: undefined as string | undefined }]);
-  const last = layers[layers.length - 1];
-  if (last.color !== color) {
-    setLayers([...layers, { key: last.key + 1, color, from: wipeFrom() }]);
-  }
+/** A full-window page: the slide's background plus its centred stage. */
+function Page({ bg, children }: { bg: string; children: ReactNode }) {
   return (
-    <>
-      {layers.map((l) => (
-        <motion.div
-          key={l.key}
-          className="backdrop"
-          style={{ background: l.color }}
-          initial={l.from ? { clipPath: l.from } : false}
-          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          transition={nav.reduced ? { duration: 0 } : M.wipe}
-          onAnimationComplete={() =>
-            setLayers((ls) => {
-              const i = ls.findIndex((x) => x.key === l.key);
-              return i > 0 ? ls.slice(i) : ls;
-            })
-          }
-        />
-      ))}
-    </>
+    <motion.div
+      className="page"
+      style={{ background: bg, boxShadow: `0 0 0 2px ${bg}` }}
+      variants={pageVariants}
+      initial="ahead"
+      animate="here"
+      exit="behind"
+    >
+      {children}
+    </motion.div>
   );
 }
 
-function wipeFrom() {
-  if (nav.axis === "x") return nav.dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
-  return nav.dir > 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)";
-}
+const side = (s: 1 | -1) => {
+  const v = `${s * 100}%`;
+  return nav.axis === "x" ? { x: v, y: 0 } : { x: 0, y: v };
+};
+
+const pageVariants: Variants = {
+  ahead: () => (nav.reduced ? { opacity: 0 } : side(nav.dir)),
+  here: () => ({ x: 0, y: 0, opacity: 1, transition: pushTransition() }),
+  behind: () =>
+    nav.reduced
+      ? { opacity: 0, transition: pushTransition() }
+      : { ...side(nav.dir > 0 ? -1 : 1), transition: pushTransition() },
+};
 
 /** Fit the 1280 × 832 stage inside the window, letterboxed in the slide colour. */
 function useStageScale() {

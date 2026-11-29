@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
-import { M } from "../system/motion";
+import { M, nav } from "../system/motion";
 import { grid, STAGE } from "../system/tokens";
 import { Rise } from "./scene";
 
@@ -40,8 +40,12 @@ export function Rail({ groups, active }: { groups: RailStop[][]; active: number 
         className="abs"
         style={{ left: 0, top: 0, width: STAGE.width }}
         initial={false}
-        animate={{ y }}
-        transition={M.morph}
+        animate={nav.reduced ? { y, opacity: [1, 0, 1] } : { y }}
+        transition={
+          nav.reduced
+            ? { y: { duration: 0, delay: 0.22 }, opacity: { duration: 0.44, ease: "linear" } }
+            : M.morph
+        }
       >
         <Rise layer={2} item={0}>
           <div className="rail__line" style={{ left: LINE_X - 0.5, top: -1600, height: 6000 }} />

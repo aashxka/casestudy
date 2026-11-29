@@ -53,14 +53,18 @@ Every element declares a **layer**: 0 headline · 1 supporting text · 2 media, 
 - **Intro: everything travels up.** Content leaves through the top and arrives from below. Headline lines roll inside a mask that clips only top and bottom.
 - **Case study: everything drifts left.** Content leaves to the left and arrives from the right. Deeper layers travel further (+35 % per rank), and items inside a layer add 12 px each. That is the organic parallax.
 - **Persistent chrome never travels.** The section nav and the running label stay in place. Only the lit nav item changes (opacity, 0.45 s).
-- A transition between chapters uses the axis of the later slide. Going back is the exact mirror: content travels down or right, bottom layer first.
+- A transition between chapters uses the axis of the later slide. Going back is the exact mirror: pages travel down or right.
 
-### 4.2 Cut: a new scene
-1. The outgoing slide leaves top layer first, and the lower layers follow 90 ms apart. "The text slides up, then the bottom follows."
-2. The incoming slide starts after a **handoff** (240 ms on the intro, 260 ms in the case study) and enters top to bottom, 110 ms between layers. Items inside a layer are 60 ms apart.
-3. If the surface colour changes, the new colour **wipes in from the side the content arrives from** (bottom on the intro, right edge in the case study). The wipe is an ease-out over 0.75 s, so the new colour is already under the text when it lands. Colours never crossfade.
-
-Measured for slide 1 → 2: "Hi, Rebecca" leaves by 420 ms. "I'm Aashika." rises from 300 ms to 840 ms. The career rail rises from 460 ms to 900 ms.
+### 4.2 Cut: the next page PUSHES the current one
+- **The whole slide moves as one unit.** Each slide is a full-window page: its background, the letterbox and its content.
+  - On a cut, the incoming page pushes the outgoing one off: **up** on the intro, **left** in the case study.
+  - Both pages share one curve (0.85 s, `cubic-bezier(0.65,0,0.25,1)`), so they stay joined. A 0 px gap is measured at every frame.
+  - There is no wipe, no crossfade and no border between them. The window behind the pages takes the incoming colour, so even an interrupted push never shows a different colour.
+- **Organic, not rigid.** Inside the incoming page, each layer trails its page a little (70 px × layer rank, +10 px per item) and settles after the page lands. The outgoing page's content rides it rigidly.
+- **Chrome stays put.** The section nav and the running label sit above the pages and never move. Only the lit nav item changes.
+- **Measured:**
+  - Case study 8 → 9: the pages move 0 → −1440 / 1440 → 0 in about 0.85 s. Card 1 trails by 70 px and settles at about 1 s. The nav x stays 0 throughout.
+  - Intro 1 → 2: the bubblegum page slides up and away. The aubergine page rises from below with "I'm Aashika." at its bottom, and the rail trails in last.
 
 ### 4.3 Smart animate: a kept scene
 Consecutive slides with the same `scene` key keep one mounted scene. Nothing re-enters. What persists glides on a no-bounce spring (visual duration 0.8 s), and only what changed enters or leaves.
@@ -80,12 +84,18 @@ A build uses the chapter's enter motion with no layer delay. Stepping back un-bu
 | travel | lines 118 % of the line · blocks 72 px | 140 px, +35 % per layer rank |
 | handoff | 0.24 s | 0.26 s |
 
-Stagger is 90 ms between layers on exit, 110 ms on enter, and 60 ms between items. Smart animate uses a spring (0.8 s, bounce 0). The wipe is 0.75 s `cubic-bezier(0.22,1,0.36,1)`.
+Stagger is 90 ms between layers on exit, 110 ms on enter, and 60 ms between items. These apply inside a kept scene and to builds. Smart animate uses a spring (0.8 s, bounce 0).
+
+The push (between scenes) is 0.85 s `cubic-bezier(0.65,0,0.25,1)`, with a 70 px trail per layer. In the case study, an in-scene exit fades in 0.28 s while it drifts for 0.5 s, so two headings never overlap.
 
 ### 4.6 Screen-share and accessibility rules
-- Nothing that carries meaning is shorter than about 300 ms, and there is no blur. Full-screen colour changes are wipes with a hard edge, because a crossfade turns into compression blocks.
+- Nothing that carries meaning is shorter than about 300 ms, and there is no blur. Colour changes travel with their page; nothing crossfades full-screen, because a crossfade turns into compression blocks.
 - Interrupts: a key press during a transition jumps to the newest slide. Nothing queues.
-- **Reduced motion** (OS setting, or `?reduced`): opacity only, a 240 ms enter and a 200 ms exit, with no travel and an instant wipe.
+- **Reduced motion** (OS setting, or `?reduced`):
+  - Pages crossfade in 0.3 s instead of pushing.
+  - Elements fade with no travel. The incoming one waits 160 ms, so two headings never overlap.
+  - The rail jumps behind a quick opacity dip instead of scrolling.
+  - Morphs (criteria card, collage) jump instead of travelling.
 - The cursor hides after 2 s still, so it never sits on a slide while you share.
 
 ## 5. Presenting

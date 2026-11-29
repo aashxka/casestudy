@@ -28,7 +28,8 @@ export default function Tuner() {
       staggerItem: [D.staggerItem, 0, 0.2, 0.005],
     },
     morph: { type: "spring", visualDuration: 0.8, bounce: 0 },
-    wipe: { type: "easing", duration: D.wipe.duration, ease: D.wipe.ease },
+    push: { type: "easing", duration: D.push.duration, ease: D.push.ease },
+    pushTrail: [D.pushTrail, 0, 240, 2],
   });
 
   useEffect(() => {
@@ -50,7 +51,8 @@ export default function Tuner() {
     M.staggerEnter = v.timing.staggerEnter;
     M.staggerItem = v.timing.staggerItem;
     M.morph = v.morph as typeof M.morph;
-    M.wipe = ez(v.wipe);
+    M.push = ez(v.push);
+    M.pushTrail = v.pushTrail;
   }, [v]);
 
   return (
