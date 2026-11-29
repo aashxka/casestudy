@@ -681,3 +681,8 @@ button {
 [data-layer="Result cards"] [data-layer="Body"] > div { white-space: normal !important; }
 
 [data-layer="Features table"] { background: linear-gradient(115deg, #d3eef5, #e7f6fa); }
+[data-layer="Result cards"] [data-layer="Body"] { max-width: none; }
+[data-layer="Result cards"] [data-layer="Body"] > div { white-space: nowrap !important; }
+[data-layer="Context cards"], [data-layer="Context cards"] > div {
+  transition-duration: 520ms, 520ms, 350ms;
+}
