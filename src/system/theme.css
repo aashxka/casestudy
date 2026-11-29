@@ -674,13 +674,13 @@ button {
 [data-focus="3"] [data-layer="Context cards"] > :nth-child(4) { translate: 78px 0; }
 [data-reduced="true"] [data-layer="Context cards"], [data-reduced="true"] [data-layer="Context cards"] > div { transition: none; }
 
-[data-layer="Criteria table image"] { background-color: #d3eef5; background-blend-mode: multiply; }
+[data-layer="Criteria table image"] { background-color: rgba(211,238,245,0.502); background-blend-mode: multiply; }
 [data-layer="Result cards"] { max-width: 1200px; }
 [data-layer="Result cards"] > div { padding: 16px; min-width: 0; }
 [data-layer="Result cards"] [data-layer="Body"] { max-width: 280px; white-space: normal; }
 [data-layer="Result cards"] [data-layer="Body"] > div { white-space: normal !important; }
 
-[data-layer="Features table"] { background: linear-gradient(115deg, #d3eef5, #e7f6fa); }
+[data-layer="Features table"] { background: rgba(211,238,245,0.502); }
 [data-layer="Result cards"] [data-layer="Body"] { max-width: none; }
 [data-layer="Result cards"] [data-layer="Body"] > div { white-space: nowrap !important; }
 [data-layer="Context cards"], [data-layer="Context cards"] > div {
