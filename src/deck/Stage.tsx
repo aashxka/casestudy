@@ -61,7 +61,7 @@ export function Player({ nav, view, reduced }: { nav: Nav; view: View; reduced: 
   const name = slides[nav.index].name;
   const context = name === "16" || name === "17";
   const layers = useMemo(() => {
-    if (context) return slideLayers(slides[nav.index], view, "context");
+    if (context && !(name === "16" && nav.from != null && slides[nav.from].name === "9")) return slideLayers(slides[nav.index], view, "context");
     if (nav.from == null || nav.from === nav.index || settled) return staticLayers(nav.index, view);
     return buildTransition(nav.from, nav.index, reduced, view).layers;
   }, [nav.nonce, settled]); // eslint-disable-line react-hooks/exhaustive-deps
