@@ -71,6 +71,8 @@ export function useDeck(role: Role) {
   );
 
   const apply = useCallback((index: number, instant = false, step = 0) => {
+    if (!Number.isInteger(index)) return;
+    index = clamp(index);
     const cur = navRef.current;
     if (index === cur.index && step === cur.step) return;
     const next: Nav = { index, step, from: instant ? null : cur.index, nonce: cur.nonce + 1 };
@@ -139,7 +141,7 @@ export function useDeck(role: Role) {
   // #12 in the address bar = slide 12 (rehearsal deep links).
   useEffect(() => {
     const h = `#${nav.index + 1}`;
-    if (location.hash !== h) history.replaceState(null, "", `${location.pathname}${location.search}${h}`);
+    if (location.hash !== h) history.replaceState(null, "", h);
   }, [nav.index]);
   useEffect(() => {
     const on = () => goto(fromHash());

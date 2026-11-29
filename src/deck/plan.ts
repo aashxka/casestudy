@@ -483,6 +483,63 @@ function findTop(root: FNode, name: string): FNode | undefined {
 const referenceDestinations = new Set(["2", "3", "4", "13", "14", "7", "15", "9", "82", "84"]);
 
 export function buildTransition(from: number, to: number, reduced: boolean, view: View = FULL): Built {
+  const forward = to === from + 1;
+  const name = slides[to].name;
+  if (forward && !reduced && (name === "4" || name === "13")) {
+    const plan = referenceTransition(from, to, reduced, view);
+    const replaceText = (p: Plan) => {
+      if (p.node.k === "Headline" || p.node.k === "Design") {
+        const target = slides[to].root.c?.find(n => n.k === p.node.k);
+        if (target && target.tx === p.node.tx) {
+          const { x, y, h } = target;
+          Object.assign(p, staticPlan(target, p.id));
+          p.anims = [{ kf: [
+            { transform: tf(x, y + h), clipPath: "inset(0 0 100% 0)" },
+            { transform: tf(x, y), clipPath: "inset(0)" }
+          ], opt: { duration: 300, easing: "cubic-bezier(0,0,.2,1)" } }];
+        }
+      }
+      p.children?.forEach(replaceText);
+    };
+    plan.layers.forEach(replaceText);
+    return plan;
+  }
+  if (forward && !reduced && name === "23") {
+    const layers = staticLayers(to, view);
+    const row = layers[0].children?.[0].children?.find(p => p.node.k === "Frame 37");
+    const prior = slides[from].root.c?.find(n => n.k === "Frame 35");
+    row?.children?.forEach(p => {
+      const n = p.node, old = prior?.c?.find(c => c.k === n.k);
+      p.anims = [{ kf: [
+        { transform: tf(old?.x ?? n.x, old?.y ?? n.y + 24), opacity: old ? 1 : 0 },
+        { transform: tf(n.x, n.y), opacity: 1 }
+      ], opt: { duration: 350, easing: "cubic-bezier(0,0,.2,1)" } }];
+    });
+    return { layers, duration: 350 };
+  }
+  const carouselPush = [slides[from].name, name].sort().join("/") === "17/18";
+  const illustrationPush = [slides[from].name, name].sort().join("/") === "84/85";
+  if (!reduced && (carouselPush || illustrationPush)) {
+    const previous = staticLayers(from, view)[0].children![0].children!;
+    const next = staticLayers(to, view)[0];
+    const content = next.children![0].children!;
+    const duration = carouselPush ? 520 : 350;
+    const opt = { duration, easing: "cubic-bezier(.22,1,.36,1)" };
+    const offset = forward ? 1200 : -1200;
+    const slideContent = (p: Plan, incoming: boolean) => {
+      const n = p.node;
+      const x = n.x - (n.k === "Context cards" ? 482 : 0);
+      const at = tf(x, n.y);
+      p.anims = [{ kf: incoming ? [{ transform: tf(x + offset, n.y) }, { transform: at }]
+                                : [{ transform: at }, { transform: tf(x - offset, n.y) }], opt }];
+    };
+    content.filter(p => p.node.t !== "NAV").forEach(p => slideContent(p, true));
+    for (const p of previous.filter(p => p.node.t !== "NAV")) {
+      slideContent(p, false);
+      content.push(p);
+    }
+    return { layers: [next], duration };
+  }
   const destination = slides[Math.max(from, to)].name;
   if (Math.abs(to - from) === 1 && (referenceDestinations.has(destination) || destination.startsWith("83"))) {
     return referenceTransition(from, to, reduced, view);

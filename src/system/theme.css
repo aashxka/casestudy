@@ -686,3 +686,6 @@ button {
 [data-layer="Context cards"], [data-layer="Context cards"] > div {
   transition-duration: 520ms, 520ms, 350ms;
 }
+
+/* Keep moving rails and scaled cards inside the same safe area as slide content. */
+[data-layer="clip"] { clip-path: inset(40px); }

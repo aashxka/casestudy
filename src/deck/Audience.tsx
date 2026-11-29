@@ -35,30 +35,12 @@ export function Audience() {
           {(view) => (
             <>
               <Player nav={nav} view={view} reduced={reduced} />
-              {!clean && <Counter index={nav.index} ink={slide.ink} onPrev={prev} onNext={next} />}
             </>
           )}
         </Stage>
       </div>
       <Prototype url={proto} onClose={closeProto} />
     </>
-  );
-}
-
-function Counter({ index, ink, onPrev, onNext }: { index: number; ink: string; onPrev: () => void; onNext: () => void }) {
-  return (
-    <div className="counter" style={{ color: ink }} onClick={(e) => e.stopPropagation()}>
-      <button type="button" aria-label="Previous slide" onClick={onPrev} disabled={index === 0}>
-        <Chevron flip />
-      </button>
-      <span className="counter-num" aria-live="polite">
-        {index + 1}
-        <span className="counter-of"> / {slides.length}</span>
-      </span>
-      <button type="button" aria-label="Next slide" onClick={onNext} disabled={index === slides.length - 1}>
-        <Chevron />
-      </button>
-    </div>
   );
 }
 
