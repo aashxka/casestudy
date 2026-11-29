@@ -23,7 +23,7 @@ export type Kind =
   | { type: "smart"; walk?: boolean; intro?: boolean; collage?: boolean }
   | { type: "expand"; from: string };
 
-const SMART = new Set(["16", "22", "79", "80", "81", "82", "83", "41", "42"].map((s) => s));
+const SMART = new Set(["16", "21", "25", "22", "66", "79", "80", "81", "82", "83", "41", "42"].map((s) => s));
 
 export function kindOf(toIndex: number): Kind {
   const to = slides[toIndex];
@@ -42,7 +42,7 @@ export function kindOf(toIndex: number): Kind {
 
 /** 82 → 83 → 83.1 … 83.8 → 84 advance by themselves after this pause. */
 export const AUTO_DELAY_MS = 180;
-const AUTO_FROM = new Set(["82", "83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
+const AUTO_FROM = new Set([ "83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
 export const autoAdvances = (index: number) => AUTO_FROM.has(slides[index]?.name);
 
 /** Presenter filmstrip groups, in deck order (sections from the Figma nav). */

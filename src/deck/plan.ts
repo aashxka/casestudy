@@ -123,7 +123,6 @@ const pushOpt = (ctx: Ctx, extra = 0, delay = 0): KeyframeAnimationOptions =>
 
 /** Geometry + paint morph from a to b (b is what is rendered). */
 function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAbs: V2 = { x: 0, y: 0 }, opa = 1, opb = 1): Anim[] {
-  const opt = ctx.mode === "push" ? pushOpt(ctx) : track(ctx, M.morph());
   const kf: Keyframe[] = [{}, {}];
   const ax = a.x + aAbs.x - bAbs.x;
   const ay = a.y + aAbs.y - bAbs.y;
@@ -139,7 +138,7 @@ function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAb
   if (typeof a.r === "number" && typeof b.r === "number" && a.r !== b.r)
     [kf[0].borderRadius, kf[1].borderRadius] = [`${a.r}px`, `${b.r}px`];
   const anims: Anim[] = [];
-  if (Object.keys(kf[1]).length) anims.push({ kf, opt });
+  if (Object.keys(kf[1]).length) anims.push({ kf, opt: ctx.mode === "push" ? pushOpt(ctx) : track(ctx, M.morph()) });
   const oa = (a.o ?? 1) * opa;
   const ob = (b.o ?? 1) * opb;
   if (oa !== ob) anims.push({ kf: [{ opacity: oa }, { opacity: ob }], opt: track(ctx, { duration: 400, easing: "ease" }) });
@@ -248,6 +247,17 @@ function planChildren(aKids: FNode[] | undefined, bKids: FNode[] | undefined, id
     const pid = `${id}/${i}:${(b ?? a)!.k}`;
     if (a && b) {
       if (same(a, b)) return void out.push(staticPlan(b, pid));
+      const card = id.endsWith(":Cards") || /^(Card \/|Method \/)/.test(b.k);
+      if ((card && sig(a) !== sig(b)) || (a.t === "TEX" && b.t === "TEX" && a.tx !== b.tx && a.x === b.x && a.y === b.y)) {
+        const old = staticPlan(a, pid + "-out");
+        const next = staticPlan(b, pid + "-in");
+        const distance = ctx.dir * (card ? Math.max(a.w, b.w) : 12);
+        const opt = track(ctx, { duration: card ? 300 : 220, easing: "cubic-bezier(.22,1,.36,1)" });
+        old.anims = [{ kf: [{ transform: tf(a.x,a.y), opacity: a.o ?? 1 }, { transform: tf(a.x + distance,a.y), opacity: 0 }], opt }];
+        next.anims = [{ kf: [{ transform: tf(b.x - distance,b.y), opacity: 0 }, { transform: tf(b.x,b.y), opacity: b.o ?? 1 }], opt }];
+        out.push(old, next);
+        return;
+      }
       if (replaced(a, b)) {
         if (ctx.mode === "smart") return void out.push(...swapPlans(a, b, pid, ctx));
         out.push(exitPlan(a, `${pid}~a`, ctx), enterPlan(b, `${pid}~b`, ctx));
@@ -365,11 +375,22 @@ export function buildTransition(from: number, to: number, reduced: boolean, view
   const adjacent = Math.abs(to - from) === 1;
   const kind: Kind = kindOf(dir > 0 ? to : from);
 
-  if (reduced || !adjacent) {
+  if (reduced) return { layers: staticLayers(to, view), duration: 0 };
+  if (!adjacent) {
     const under = staticLayers(from, view);
     const over = staticLayers(to, view);
     over[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: { duration: adjacent ? 300 : 220, easing: "ease" } }];
     return { layers: [...under, ...over], duration: 300 };
+  }
+
+  if (slides[Math.min(from, to)].name === "63") {
+    const outgoing = staticLayers(from, view)[0];
+    const incoming = staticLayers(to, view)[0];
+    const move = (offset: number) => tf(view.x + offset, view.y, 0);
+    const opt = { duration: 300, easing: "cubic-bezier(.4,0,.2,1)" };
+    outgoing.anims = [{ kf: [{ transform: move(0) }, { transform: move(-dir * view.w) }], opt }];
+    incoming.anims = [{ kf: [{ transform: move(dir * view.w) }, { transform: move(0) }], opt }];
+    return { layers: [outgoing, incoming], duration: opt.duration };
   }
 
   if (kind.type === "expand") {

@@ -172,7 +172,7 @@ export function useKeys(next: () => void, prev: () => void, goto: (i: number) =>
       } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) {
         e.preventDefault();
         prev();
-      } else if (e.key === "Home") goto(0);
+      } else if (e.key === "Home" || e.key.toLowerCase() === "r") goto(0);
       else if (e.key === "End") goto(last);
       else if (e.key === "f" || e.key === "F") {
         if (document.fullscreenElement) document.exitFullscreen();

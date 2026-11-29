@@ -84,6 +84,7 @@ export function boxStyle(n: FNode): CSSProperties {
   if (n.r != null) s.borderRadius = radius(n.r);
   if (n.clip) s.overflow = "hidden";
   if (n.sh) s.boxShadow = n.sh;
+  if (n.whiteToAlpha) s.filter = "url(#paper-to-alpha)";
   if (n.blur) s.filter = `blur(${n.blur}px)`;
   if (n.bblur) s.backdropFilter = `blur(${n.bblur}px)`;
   if (n.t === "ELL") s.borderRadius = "50%";

@@ -40,6 +40,7 @@ export type FNode = {
   rot?: number;
   o?: number;
   bm?: string;
+  whiteToAlpha?: boolean;
   f?: Paint[];
   st?: { c: string; w: number | number[]; a: string };
   r?: number | number[];
