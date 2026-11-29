@@ -123,7 +123,8 @@ const pushOpt = (ctx: Ctx, extra = 0, delay = 0): KeyframeAnimationOptions =>
 
 /** Geometry + paint morph from a to b (b is what is rendered). */
 function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAbs: V2 = { x: 0, y: 0 }, opa = 1, opb = 1): Anim[] {
-  const opt = ctx.mode === "push" ? pushOpt(ctx) : track(ctx, M.morph());
+  // timing is only counted for an animation that actually runs (so an unchanged row doesn't hold up the auto-advance)
+  const opt = () => (ctx.mode === "push" ? pushOpt(ctx) : track(ctx, M.morph()));
   const kf: Keyframe[] = [{}, {}];
   const ax = a.x + aAbs.x - bAbs.x;
   const ay = a.y + aAbs.y - bAbs.y;
@@ -139,7 +140,7 @@ function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAb
   if (typeof a.r === "number" && typeof b.r === "number" && a.r !== b.r)
     [kf[0].borderRadius, kf[1].borderRadius] = [`${a.r}px`, `${b.r}px`];
   const anims: Anim[] = [];
-  if (Object.keys(kf[1]).length) anims.push({ kf, opt });
+  if (Object.keys(kf[1]).length) anims.push({ kf, opt: opt() });
   const oa = (a.o ?? 1) * opa;
   const ob = (b.o ?? 1) * opb;
   if (oa !== ob) anims.push({ kf: [{ opacity: oa }, { opacity: ob }], opt: track(ctx, { duration: 400, easing: "ease" }) });
@@ -481,26 +482,151 @@ function findTop(root: FNode, name: string): FNode | undefined {
 }
 
 /**
- * Every slide change is a crossfade (her rule, 2026-11-29). Two exceptions:
- *  - #10 → 11, the context cards: each click brings the next card forward
- *    (CSS in theme.css; Stage keeps that slide mounted);
- *  - 83 → 84, the usability study: participants walk off one by one, using
- *    the smart-animate engine above (`referenceTransition`).
- * Inside the crossfade, one thing leads: see `leadTheEye`.
+ * Every slide change is a crossfade (her rule, 2026-11-29), apart from the
+ * moments she set by hand:
+ *  - 1 → 2: the page pushes up; 2 → 3 (automatic, 180 ms later): the
+ *    timeline slides up from the bottom;
+ *  - 3 → 4 → 13: the timeline scrolls up (smart animate) and the headline
+ *    rises from its own baseline;
+ *  - 14 → 7: the case study zooms out of its card into the page, from 0.9×;
+ *  - 7 → 15: smart animate, the title stays, the image gives way to role / team;
+ *  - 22 → 23: the process row splits and pivot + co-design fit into the gap;
+ *  - 81 → 82: the usability-testing tile flies left and becomes the first card;
+ *  - 42 → 43: the collage makes room and the AI UX Playground card drifts in;
+ *  - #10 → 11: the context cards (CSS in theme.css);
+ *  - 83 → 84: participants walk off one by one.
+ * Inside a crossfade, one thing leads: see `leadTheEye`.
  */
 export function buildTransition(from: number, to: number, reduced: boolean, view: View = FULL): Built {
   const adjacent = Math.abs(to - from) === 1;
+  const forward = to > from;
+  const pair = `${slides[Math.min(from, to)].name}>${slides[Math.max(from, to)].name}`;
   const walk = [slides[from].name, slides[to].name].every((n) => n.startsWith("83") || n === "84");
-  if (!reduced && adjacent && walk) return referenceTransition(from, to, reduced, view);
+  if (!reduced && adjacent) {
+    if (walk || pair === "1>2" || pair === "14>7" || pair === "7>15") return referenceTransition(from, to, reduced, view);
+    if (pair === "3>4" || pair === "4>13") return timelineStep(from, to, view);
+    if (pair === "2>3" && forward) return timelineRise(to, view);
+    if (pair === "22>23" && forward) return processSplit(from, to, view);
+    if (pair === "81>82" && forward) return tileToCard(from, to, view);
+    if (pair === "42>43") return referenceTransition(from, to, reduced, view);
+  }
   const below = staticLayers(from, view);
   const above = staticLayers(to, view);
   above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
   let duration = Number(M.page.duration);
-  if (!reduced && adjacent) duration = Math.max(duration, leadTheEye(above[0].children![0].children!, slides[from], to > from && DIVIDERS.has(slides[to].name)));
+  if (!reduced && adjacent) duration = Math.max(duration, leadTheEye(above[0].children![0].children!, slides[from], forward && DIVIDERS.has(slides[to].name)));
   return { layers: [...below, ...above], duration };
 }
 
-/** A chapter title rises from behind a mask at its own baseline. */
+/** 2 → 3: "I'm Aashika." holds; the timeline slides up from the bottom of the page. */
+function timelineRise(to: number, view: View): Built {
+  const layers = staticLayers(to, view);
+  const rail = layers[0].children![0].children!.find((p) => p.node.k === "Rail");
+  if (rail) {
+    const { x, y } = rail.node;
+    rail.anims = [{ kf: [{ transform: tf(x, y + STAGE.height) }, { transform: tf(x, y) }], opt: { duration: M.push.duration, easing: M.push.ease } }];
+  }
+  return { layers, duration: M.push.duration };
+}
+
+/** 3 → 4 → 13: the timeline scrolls up (smart animate); going forward, the new headline rises from its baseline. */
+function timelineStep(from: number, to: number, view: View): Built {
+  const built = referenceTransition(from, to, false, view);
+  if (to < from) return built;
+  const B = slides[to];
+  const fresh = (k: string) => {
+    if (k !== "Headline" && k !== "Design") return undefined; // the headline lines only, not the "Aashika" label
+    const b = B.root.c?.find((n) => n.k === k);
+    const a = slides[from].root.c?.find((n) => n.k === k);
+    return b && (!a || a.tx !== b.tx) ? b : undefined;
+  };
+  const reveal = (p: Plan) => {
+    const target = p.node.t === "TEX" ? fresh(p.node.k) : undefined;
+    if (target && target.tx === p.node.tx) {
+      Object.assign(p, staticPlan(target, p.id));
+      p.anims = [riseFromMask(target)];
+    }
+    p.children?.forEach(reveal);
+  };
+  built.layers.forEach(reveal);
+  return { ...built, duration: Math.max(built.duration, Number(M.reveal.duration)) };
+}
+
+/** The plan drawing `node`, anywhere under `plans`. */
+function planOf(plans: Plan[] | undefined, node: FNode): Plan | undefined {
+  for (const p of plans ?? []) {
+    if (p.node === node) return p;
+    const hit = planOf(p.children, node);
+    if (hit) return hit;
+  }
+}
+
+/**
+ * 81 → 82 (smart animate): the usability-testing tile leaves its column, flies
+ * to the first slot of the card row and reshapes to the card; the laptop grows
+ * to fill it. Everything else crossfades.
+ */
+function tileToCard(from: number, to: number, view: View): Built {
+  const below = staticLayers(from, view);
+  const above = staticLayers(to, view);
+  above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
+  const col = slides[from].root.c?.find((n) => n.k === "Method / Usability testing");
+  const tile = col?.c?.find((n) => n.k === "Tile");
+  const icon = tile?.c?.find((n) => n.k === "Icon");
+  const laptop = icon?.c?.[0];
+  const card = slides[to].root.c?.find((n) => n.k === "Card / Usability testing");
+  const shot = card?.c?.[0];
+  const oldTile = tile && planOf(below, tile);
+  const newCard = card && planOf(above, card);
+  if (!col || !tile || !icon || !laptop || !card || !shot || !oldTile || !newCard) {
+    return { layers: [...below, ...above], duration: Number(M.page.duration) };
+  }
+  oldTile.node = { ...oldTile.node, o: 0 };
+  newCard.node = { ...newCard.node, o: 0 };
+  // its new neighbours wait until it has passed over them
+  const settle = { ...M.page, delay: M.fly.neighbours };
+  slides[to].root.c?.forEach((n) => {
+    const p = n.k.startsWith("Card /") && n !== card ? planOf(above, n) : undefined;
+    if (p) p.anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: settle }];
+  });
+  const move = M.fly.move;
+  const box = (x: number, y: number, w: number, h: number) => ({ transform: tf(x, y), width: `${w}px`, height: `${h}px` });
+  const fly: Plan = {
+    id: "fly:usability",
+    node: { ...card, c: undefined },
+    anims: [{ kf: [box(col.x + tile.x, col.y + tile.y, tile.w, tile.h), box(card.x, card.y, card.w, card.h)], opt: move }],
+    children: [
+      {
+        id: "fly:usability/laptop",
+        node: shot,
+        anims: [{ kf: [box(icon.x + laptop.x, icon.y + laptop.y, laptop.w, laptop.h), box(shot.x, shot.y, shot.w, shot.h)], opt: move }],
+      },
+    ],
+  };
+  return { layers: [...below, ...above, fly], duration: Math.max(Number(move.duration), M.fly.neighbours + Number(M.page.duration)) };
+}
+
+/**
+ * 22 → 23: the first three steps move left and the last two move right; pivot
+ * and co-design fade into the gap they leave.
+ */
+function processSplit(from: number, to: number, view: View): Built {
+  const layers = staticLayers(to, view);
+  const row = layers[0].children![0].children!.find((p) => p.node.k === "Frame 37");
+  const before = slides[from].root.c?.find((n) => n.k === "Frame 35");
+  const move = M.split.move;
+  const appear = { ...M.fadeIn, delay: M.split.delay };
+  row?.children?.forEach((p) => {
+    const n = p.node;
+    const old = before?.c?.find((c) => c.k === n.k);
+    p.anims = old
+      ? [{ kf: [{ transform: tf(old.x, old.y) }, { transform: tf(n.x, n.y) }], opt: move }]
+      : [{ kf: [{ opacity: 0, transform: tf(n.x + n.w * 0.015, n.y + n.h * 0.015, 0, 0.97, 0.97) }, { opacity: 1, transform: tf(n.x, n.y) }], opt: appear }];
+  });
+  return { layers, duration: Math.max(Number(move.duration), M.split.delay + Number(M.fadeIn.duration)) };
+}
+
+/** A title rises from behind a mask at its own baseline. */
 function riseFromMask(n: FNode, delay = 0): Anim {
   return {
     kf: [

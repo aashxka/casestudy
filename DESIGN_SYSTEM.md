@@ -19,12 +19,12 @@ Slide numbers below are the show numbers (`#7` in the address bar). The Figma fr
   - The title sits at (40, 40) and the section nav at (40, 768).
   - With a title, the content is centred on y 434, midway between the title row (ending at 100) and the nav.
   - Without a title, it is centred on y 404.
-  - Content keeps the 40 px left edge, so slide #33's illustration stays left-aligned.
+  - Content keeps the 40 px left edge, except where she asked for it centred: #23–33, #35 and #37–39 are centred on the slide.
 - **Builds: the first step is laid out, and each later step only adds.** Nothing already on screen moves.
   - #15 → 16: the question appears above the cards.
-  - #17 → 18: pivot and co-design appear above the row.
+  - #17 → 18: the row splits (the first three steps move left, the last two right) and pivot + co-design fit into the gap. The row sits in seven equal slots, so on #17 its five steps are centred.
   - #20 → 22: one more method each time.
-- **Usability study (#23–33):** the participants sit on the top row (y 40), and the cards or the table are centred below them.
+- **Usability study (#23–33):** the participants sit on the top row (y 40), and the cards or the table are centred below them. The people, the cards and the table share one 794 px column, centred.
 
 ### Spacing
 | Between | px |
@@ -51,7 +51,7 @@ Slide numbers below are the show numbers (`#7` in the address bar). The Figma fr
   - Prototype
   - Learnings and next steps
   - Thank you
-- **Cards, tables and screen trays use #D3EEF5 at 50 % with radius 4.** #24–32 keep their own tables exactly as they are.
+- **Cards, tables and screen trays use #D3EEF5 at 50 % with radius 4.**
 
 ### Type
 | Role | Font | Size / line | Weight | Tracking | Used on |
@@ -62,8 +62,9 @@ Slide numbers below are the show numbers (`#7` in the address bar). The Figma fr
 | Quote / statement | Bricolage Grotesque | 40 / 52 | Medium | −2 % | #13, #34, #40 |
 | Card title | Bricolage Grotesque | 32 / 32 | Medium | 0 | Context cards |
 | Card body | SF Pro Text | 20 / 28 | Regular | 0 | Text under a card title, lists |
-| Words in a card with no title | SF Pro Text | 24 / 30 | Regular | 0 | Icon cards (business goals, design principles), step cards (process, co-design), screen captions (#46–47) |
-| Lead-in sentence | SF Pro Text | 24 / 30 | Regular | 0 | A sentence above cards or a screen, at most 794 wide: #16, #50, #54 |
+| Words in a card with no title | SF Pro Text | 24 / 30 | Regular | 0 | Icon cards (business goals, design principles), step cards (process, co-design) |
+| Lead-in sentence | SF Pro Text | 24 / 30 | Regular | 0 | A sentence above cards or a screen: #16, #46 (16 px under the title), #51 (two lines, broken after "showed") |
+| Screen caption | SF Pro Text | 20 / 28 | Regular | 0 | #47–48 (concept and design iterations) |
 | Label / meta | SF Pro Text | 20 / 28 | Regular or Medium | 0 | Ink 50 %: dates, method labels, attribution |
 | Role / Team | SF Pro Text | 24 / 32 | Regular | 0 | #8 |
 | Table header | Bricolage Grotesque | 24 / 31 | Medium | 0 | Every table, as on "Criteria for success / Usability test results" |
@@ -82,32 +83,38 @@ Bricolage's optical size follows the font size, as it does in Figma. Figma's SF 
 - **Step card** (#17–18, #43):
   - The date (meta) is on top and the words 8 px below, 24 / 30.
   - Process chips hug their words. Co-design cards sit in a three-column grid (384 wide).
-- **Stat card** (#54):
+- **Stat card** (#51):
   - The stat (24 Medium) is followed by its words (20).
   - Padding 20, with 24 between cards.
-- **Table** (#37, #45, #51):
+- **Table** (#24–32, #37, #45):
   - The header (Bricolage 24) sits 24 px above the table.
   - Rows are 16 / 24 with 24 between them, and the table has padding 20.
   - There are no row lines.
-- **Screen card** (#46–47):
+- **Screen card** (#47–48):
   - Each screen sits in a card (fill, radius 4, padding 20) with its caption 16 px below it, inside the card.
   - Two cards sit side by side, 588 wide with 24 between.
-- **Participants card** (#23):
-  - It uses the card title and card body styles.
-  - Two cards sit side by side (385 + 24 + 385), the same width as the table below them on #24.
+- **Usability study cards** (#23):
+  - The laptop card (188 × 180, the drawing filling it 12 px in) is followed by Participants and Recruitment (279 each, card title and body styles).
+  - Together they span 794, the width of the table on #24.
 
 ## Motion
 
-**Every slide change is a crossfade.** There are two exceptions, at her ask:
-- the context cards on #10–11
-- the participants walking off on #24–33
+**Every slide change is a 300 ms crossfade**, except for the moments she set by hand.
 
 | Moment | Motion |
 |---|---|
-| Every slide change | 300 ms crossfade. Whatever is identical on both slides stays put. New content follows the title by 80 ms, so the eye lands on the title first. |
-| Into a chapter divider (#9, #12, #19, #36, #41, #44, #55, #58) | The crossfade, plus the chapter title rising from behind a mask, starting 80 ms in. |
+| Every other slide change | 300 ms crossfade. Whatever is identical on both slides stays put. New content follows the title by 80 ms, so the eye lands on the title first. |
+| #1 → 2 | The pink page slides up and out, and the aubergine page slides up in with "I'm Aashika." |
+| #2 → 3 | Automatic, 180 ms after #2 lands. "I'm Aashika." holds and the timeline slides up from the bottom. |
+| #3 → 4 → 5 | The timeline scrolls up (smart animate). The new headline rises from its own baseline, behind a mask, instead of coming from the edge of the screen. |
+| #6 → 7 | Clicking the Verdigris card zooms the case study out of it as a sheet, from 0.9× (never 0×), over 700 ms on the iOS sheet curve. The radius goes from 24 to 0 as it fills the screen. The Elastic Path card doesn't respond to clicks, because it has no slides in this deck. |
+| #7 → 8 | Smart animate. "Chatbot to investigative AI" and "Verdigris Technologies" don't move; only the image gives way to Role / Team. |
+| Into a chapter divider (#9, #12, #19, #36, #41, #44, #52, #55) | The crossfade, plus the chapter title rising from behind a mask, starting 80 ms in. |
 | #10 → 11 (context cards) | Each click brings the next card forward (1.2×, the others at 50 %) over 520 ms. |
-| #24 → 33 (usability study) | The standing participants walk off to the left one at a time. The slides advance on their own 180 ms apart. On #33 the four who stay cheer in place. |
+| #22 → 23 | The usability-testing tile leaves its column, flies to the first slot of the card row and reshapes into the laptop card (500 ms ease-out). Participants and Recruitment fade in once it has passed, 300 ms in. |
+| #17 → 18 (process) | The row opens over 500 ms: the first three steps move left and the last two move right. Pivot and co-design fade into the gap 280 ms in. |
+| #24 → 33 (usability study) | The standing participants walk off to the left one at a time (175 ms each). The slides advance on their own 90 ms apart, about 3 s for the whole run. On #33 the four who stay cheer in place. |
+| #38 → 39 (collage) | The table and logos glide left to make room, and the AI UX Playground card drifts in from the right. |
 
 ### Tokens (`src/deck/motion.ts`)
 | | value |
@@ -116,12 +123,17 @@ Bricolage's optical size follows the font size, as it does in Figma. Figma's SF 
 | lead | new content waits 80 ms after the title |
 | reveal (chapter title from a mask) | 300 ms, `cubic-bezier(0, 0, 0.2, 1)` |
 | context focus | 520 ms, `cubic-bezier(0.22, 1, 0.36, 1)` (theme.css) |
-| walk-off | 500 ms, `cubic-bezier(0.45, 0, 0.55, 1)`, 36 px |
-| auto-advance | 180 ms after each transition, #24 → 33 only |
+| walk-off | 175 ms, `cubic-bezier(0.45, 0, 0.55, 1)`, 36 px |
+| push (#1 → 2, #2 → 3) | 850 ms, `cubic-bezier(0.65, 0, 0.25, 1)` |
+| morph (timeline scroll, #7 → 8) | no-bounce spring that settles at 800 ms |
+| expand (#6 → 7) | 0.9 → 1 over 700 ms, `cubic-bezier(0.32, 0.72, 0, 1)`; fade 260 ms |
+| split (#17 → 18) | 500 ms, `cubic-bezier(0.23, 1, 0.32, 1)`; new steps after 280 ms |
+| fly (#22 → 23) | 500 ms, `cubic-bezier(0.23, 1, 0.32, 1)`; neighbours after 300 ms |
+| auto-advance | 180 ms after #2 lands (→ 3); 90 ms between the #24 → 33 steps |
 
-The push, morph, expand and collage tokens are still in `motion.ts` with the smart-animate engine (`referenceTransition` in plan.ts). Only the walk-off uses that engine now.
+The hand-set moments run on the smart-animate engine (`referenceTransition` in plan.ts) or on small helpers next to it (`timelineRise`, `timelineStep`, `processSplit`, `tileToCard`).
 
-- Everything runs on the Web Animations API and animates `opacity`, plus `transform` and `clip-path` for the reveal and the walk-off.
+- Everything runs on the Web Animations API and animates `opacity`, `transform` and `clip-path`.
 - A key press during a transition starts the next one from where the slide will land. Nothing queues.
 - **Reduced motion** (the OS setting, or `?reduced`) turns every transition into a 300 ms crossfade.
 - The audience cursor hides after 2 s without moving, so it never sits on a shared slide.
@@ -129,6 +141,10 @@ The push, morph, expand and collage tokens are still in `motion.ts` with the sma
 ## Other behaviour
 - **The intro timeline (#3–5) is one continuous rail**, so it can keep scrolling up between slides.
 - **Figma 54–59 are hidden** in the show (`HIDDEN` in slides.ts). They still show, dimmed, in the presenter filmstrip.
+- **Removed at her ask:** Figma 49 (Why these features?), 52 (Design iterations C) and 53 (Iterations – final design). `REMOVED` in deck-rules.py drops them. The design section after Prototype runs: Where AI belongs, Design system, Concept iterations, Design iterations, Trade-offs, then the two usability-test slides.
+- **#35's dotted leaders** reach their notes:
+  - The leaders in the screenshot stop at its edge, so short drawn dotted lines (`HLN` layers, 1.4 px dots on a 4.2 px pitch, measured from the picture) carry each one to its note. The picture is unchanged.
+  - Each note's first line sits on its leader.
 - **Links open inside the deck.** The "Prototype" link on #44 opens the live prototype full screen, with "Go back to slides" at the bottom-left.
 
 ## Presenter view (`/?presenter`)

@@ -3,7 +3,7 @@ import { Chevron, usePreload } from "./Audience";
 import { notesFor, notesMarkdown, notesSource, rawNotesFor, saveNote } from "./notes";
 import { Prototype } from "./Prototype";
 import { Player, Stage, Still } from "./Stage";
-import { AUTO_DELAY_MS, autoAdvances, sections, slides } from "./slides";
+import { autoAdvances, autoDelay, NO_CLICK, sections, slides } from "./slides";
 import { useDeck, useKeys, useSlideLinks } from "./useDeck";
 
 /**
@@ -47,7 +47,7 @@ export function Presenter() {
           <div
             className="pv-slide"
             onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a")) return;
+              if ((e.target as HTMLElement).closest(`a, ${NO_CLICK}`)) return;
               if (e.shiftKey) prev();
               else next();
             }}
@@ -69,7 +69,7 @@ export function Presenter() {
                 </button>
               </span>
             ) : autoAdvances(i) ? (
-              <span className="pv-auto">Advances by itself after {AUTO_DELAY_MS} ms</span>
+              <span className="pv-auto">Advances by itself after {autoDelay(i)} ms</span>
             ) : null}
           </div>
         </section>

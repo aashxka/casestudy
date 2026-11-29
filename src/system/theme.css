@@ -60,7 +60,8 @@ button {
   position: absolute;
   inset: 0;
 }
-.layers [data-link] {
+.layers [data-link],
+.layers [data-layer="Card 1"] {
   cursor: pointer;
 }
 

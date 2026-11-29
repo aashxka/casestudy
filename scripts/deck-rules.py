@@ -194,10 +194,15 @@ kids(content)[0].update(y=0, h=180)
 icon_cards(find(content, 'Cards'))
 
 # ── step cards: date (meta) + words 24 / 30, padding 20 ──────────────────
-# hug widths measured in the browser (SF Pro Text 24 Regular)
-WORD_W = {'Project kickoff': 164, 'Usability study': 168, 'Synthesize evidence': 233,
-          'Design hypothesis': 209, 'Test & hand off': 173, 'Pivot': 57, 'Co-design': 119}
-STEP_H = PAD + 28 + 8 + 30 + PAD   # 106
+# Process (22 → 23): seven equal slots across the 1200 width. On 22 the five
+# steps sit in the middle five; on 23 the first three step left and the last
+# two step right, and pivot + co-design fit into the gap they open (her ask).
+SLOT = (1200 - 6 * CHIP) / 7          # 164.57: "Synthesize" / "hypothesis" are 124 px at 24 px
+STEP_H = PAD + 28 + 8 + 60 + PAD      # 136 (words wrap to two lines)
+SLOTS = {'22': {'Project kickoff': 1, 'Usability study': 2, 'Synthesize evidence': 3,
+                'Design hypothesis': 4, 'Test & hand off': 5},
+         '23': {'Project kickoff': 0, 'Usability study': 1, 'Synthesize evidence': 2, 'Pivot': 3,
+                'Co-design': 4, 'Design hypothesis': 5, 'Test & hand off': 6}}
 
 
 def step_card(holder, w):
@@ -211,27 +216,15 @@ def step_card(holder, w):
     restyle(date, META)
     date.update(x=PAD, y=PAD, w=w - 2 * PAD, h=28)
     restyle(words, WORDS)
-    words.update(x=PAD, y=PAD + 28 + 8, w=w - 2 * PAD, h=30)
+    words.update(x=PAD, y=PAD + 28 + 8, w=w - 2 * PAD, h=60, ar='H', va='T')
 
 
-# 22 → 23: the row is identical on both (centred on 22); pivot + co-design appear above it
-ROW_Y = centre(STEP_H)
-widths = {k: WORD_W[k] + 2 * PAD for k in WORD_W}
-lefts, x = {}, 0
-for k in ['Project kickoff', 'Usability study', 'Synthesize evidence', 'Design hypothesis', 'Test & hand off']:
-    lefts[k] = x
-    x += widths[k] + CHIP
-seam = (lefts['Synthesize evidence'] + widths['Synthesize evidence'] + lefts['Design hypothesis']) / 2
-lefts['Pivot'] = round(seam - (widths['Pivot'] + CHIP + widths['Co-design']) / 2)
-lefts['Co-design'] = lefts['Pivot'] + widths['Pivot'] + CHIP
 for name, row_name in [('22', 'Frame 35'), ('23', 'Frame 37')]:
     row = find(root(name), row_name)
-    row.update(x=EDGE, y=ROW_Y, w=1200, h=STEP_H)
+    row.update(x=EDGE, y=centre(STEP_H), w=1200, h=STEP_H)
     for holder in kids(row):
-        k = holder['k']
-        holder['x'] = lefts[k]
-        holder['y'] = -(STEP_H + GRID) if k in ('Pivot', 'Co-design') else 0
-        step_card(holder, widths[k])
+        holder.update(x=round(SLOTS[name][holder['k']] * (SLOT + CHIP), 2), y=0)
+        step_card(holder, round(SLOT, 2))
 
 # co-design: 3 × 2 grid of step cards
 steps = find(root('47'), 'Steps')
@@ -260,26 +253,7 @@ for row in kids(find(table41, 'Rows')):
         n = len(' '.join(count))
         t['sg'] = [[0, n, styled(TABLE_COUNT)], [n, len(t['tx']), styled(TABLE_ROW)]]
 table41['y'] = centre(table41['h'], heading=False)
-
-# why these features (49)
-frame = find(root('49'), 'Frame 2087324838')
-for t in kids(find(frame, 'Header')):
-    restyle(t, TABLE_HEAD)
-table_wrap = find(frame, 'Content')
-table_wrap['y'] = 31 + GRID
-table = find(frame, 'Features table')
-rows = find(table, 'Rows')
-rows['y'] = PAD
-for i, r in enumerate(kids(rows)):
-    r['y'] = i * (28 + GRID)
-    for t in kids(r):
-        restyle(t, TABLE_ROW)
-n = len(kids(rows))
-rows['h'] = n * 28 + (n - 1) * GRID
-table['h'] = table_wrap['h'] = rows['h'] + 2 * PAD
-table['c'] = [c for c in kids(table) if c['k'] != 'Rule']
-frame['h'] = table_wrap['y'] + table['h']
-frame['y'] = centre(frame['h'])
+table41['x'] = EDGE + (1200 - table41['w']) // 2
 
 # where AI belongs (61)
 frame = find(root('61'), 'Frame 2087324839')
@@ -307,11 +281,13 @@ content = find(root('62'), 'Content')
 cards = find(content, 'Cards')
 cards['y'] = 0
 y = 0
+LABEL_W = 333                      # "Full scope vs. one critical workflow", the longest label (measured)
+BODY_X = LABEL_W + round((554 - LABEL_W) / 2)   # the gap to the text column, halved (her ask)
 for r in kids(cards):
     title, body = kids(r, 'Title')[0], kids(r, 'Body')[0]
     h = lines(body) * 28
     title.update(y=0, h=28)
-    body.update(y=0, h=h)
+    body.update(x=BODY_X, y=0, h=h)
     r.update(y=y, h=h)
     y += h + GRID
 cards['h'] = content['h'] = y - GRID
@@ -326,7 +302,9 @@ for name in ['66', '67']:
 content = find(root('64'), 'Content')
 statement = find(content, 'Statement')
 restyle(statement, LEAD)
-statement.update(y=0, w=LEAD_W, h=60)
+# her break: "…inspectable evidence showed / promise in helping technicians investigate faults more independently."
+set_text(statement, statement['tx'].replace('\n', ' ').replace('showed ', 'showed\n'))
+statement.update(y=0, w=1200, h=60)
 results = find(content, 'Result cards')
 results['y'] = statement['h'] + 48
 content['h'] = results['y'] + results['h']
@@ -335,10 +313,10 @@ content['y'] = centre(content['h'])
 # ── concept / design iterations (50, 51): each screen in a card, caption under it ──
 HALF = (1200 - GRID) // 2   # 588
 SHOT_W = HALF - 2 * PAD     # 548
-for name, shot_h, cap_lines in [('50', 349, 1), ('51', 345, 2)]:
+for name, shot_h, cap_role, cap_lines in [('50', 349, BODY, 1), ('51', 345, BODY, 2)]:
     content = find(root(name), 'Content')
     screens = find(content, 'Screens')
-    cap_h = cap_lines * WORDS['lh']
+    cap_h = cap_lines * cap_role['lh']
     card_h = PAD + shot_h + 16 + cap_h + PAD
     for i, col in enumerate(kids(screens)):
         col.update(x=i * (HALF + GRID), y=0, w=HALF, h=card_h, r=4, f=[{'c': CARD_FILL}])
@@ -347,13 +325,13 @@ for name, shot_h, cap_lines in [('50', 349, 1), ('51', 345, 2)]:
         for img in kids(screen):
             img.update(x=0, y=0, w=SHOT_W, h=shot_h)
         cap = kids(col, 'Caption')[0]
-        restyle(cap, WORDS)
+        restyle(cap, cap_role)
         cap.update(x=PAD, y=PAD + shot_h + 16, w=SHOT_W, h=cap_h, va='T')
     screens.update(y=0, w=1200, h=card_h)
     content.update(y=centre(card_h), w=1200, h=card_h)
 
 # ── single screens ──────────────────────────────────────────────────────
-for name in ['53', '63', '54', '55', '56', '57', '58', '59']:
+for name in ['63', '54', '55', '56', '57', '58', '59']:
     content = find(root(name), 'Content')
     content['y'] = centre(content['h'])
 for name in ['54', '55', '56', '57', '58', '59']:
@@ -363,31 +341,68 @@ for name in ['54', '55', '56', '57', '58', '59']:
 summary = find(root('60'), 'Summary')
 content = find(root('60'), 'Content')
 restyle(summary, LEAD)
-summary.update(h=30)
-top = centre(30 + GRID + content['h'])
-summary['y'] = top
-content['y'] = top + 30 + GRID
+summary.update(y=EDGE + 60 + 16, h=30)
+below = summary['y'] + summary['h']
+content['y'] = round((below + 768) / 2 - content['h'] / 2)
 
-# design iterations C (52): the screenshot and its notes move together
-content = find(root('52'), 'Content')
-image = kids(content)[0]
-dy = centre(image['h']) - content['y']
-content['y'] += dy
-for note in kids(root('52'), 'Note'):
-    note['y'] += dy
-    note['h'] = lines(note) * 28
+# design iterations C (52) was removed from the deck at her ask (see ORDER below)
 
 # annotated chatbot (39) and competitor analysis (79–81): no heading
 group = find(root('39'), 'Group 33066')
 group['y'] = centre(group['h'], heading=False)
+group['x'] = EDGE + (1200 - group['w']) / 2
+# The dotted leaders are drawn in the screenshot and stop at its edge (x 639.4 in the group);
+# measured at 3x: their centre lines, relative to the group, and where each one ends.
+LEADERS = [(41.7, 641.5), (104.8, 639.5), (185.7, 639.5), (245.5, 637.5), (395.2, 639.5)]
+NOTE_LH = 23
+group['c'] = [c for c in kids(group) if not c['k'].startswith('Leader')]
+for i, (ly, lx) in enumerate(LEADERS):
+    note = kids(group, f'Note {i + 1}')[0]
+    note['y'] = round(ly - NOTE_LH / 2, 1)                 # first line sits on its leader
+    group['c'].append({'k': f'Leader {i + 1}', 't': 'HLN', 'x': lx, 'y': round(ly - 0.7, 1),
+                       'w': round(note['x'] - 6 - lx, 1), 'h': 1.4, 'color': INK, 'dash': 1.4})
 for name in ['79', '80', '81']:
     for col in kids(root(name)):
         if col['k'].startswith('Method /'):
             tile = kids(col, 'Tile')[0]
             col['y'] = centre(tile['y'] + tile['h'], heading=False)
 
+# ── pivot collage (42, 43): nothing covers the logos; each slide centred ──
+def bbox(n):
+    """Axis-aligned box of a layer rotated about its top-left corner (CSS rotate, origin 0 0)."""
+    a = math.radians(n.get('rot', 0))
+    pts = [(n['x'] + px * math.cos(a) - py * math.sin(a), n['y'] + px * math.sin(a) + py * math.cos(a))
+           for px, py in [(0, 0), (n['w'], 0), (0, n['h']), (n['w'], n['h'])]]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+# the collage as Figma laid it out (42's table + logos; 43 adds the AI UX Playground card)
+COLLAGE = {'Criteria table image': (117, 319), 'Logo image 18': (403, 458.5),
+           'Logo image 17': (534.9, 456.8), 'Logo image 19': (664.1, 454.2)}
+for name in ['42', '43']:
+    layers = [c for c in kids(root(name)) if c['t'] != 'NAV']
+    for c in layers:
+        if c['k'] in COLLAGE:
+            c['x'], c['y'] = COLLAGE[c['k']]
+    card = find(root(name), 'AI UX Playground')
+    if card:
+        # 85 % of its Figma size, 24 px clear of the logos (its lowest-left corner), level with them
+        card.update(w=363, h=190)
+        logos_right = max(bbox(c)[2] for c in layers if c['k'].startswith('Logo'))
+        card['x'] = 0
+        card['x'] = round(logos_right + GRID - bbox(card)[0], 1)
+        card['y'] = 365
+    boxes = [bbox(c) for c in layers]
+    dx = 640 - (min(b[0] for b in boxes) + max(b[2] for b in boxes)) / 2
+    dy = 404 - (min(b[1] for b in boxes) + max(b[3] for b in boxes)) / 2
+    for c in layers:
+        c['x'] = round(c['x'] + dx, 1)
+        c['y'] = round(c['y'] + dy, 1)
+
 # ── usability study (82, 83 – 83.8, 84): participants on the top row ────
 # (her mocks): the people sit at the top-left; the cards / table are centred below.
+ROW_X = EDGE + (1200 - 794) // 2   # centred (her ask, #23–33)
 SIT_X = {'Sitting 1': 0, 'Sitting 2': 45, 'Sitting 3': 90, 'Sitting 4': 134}
 STAND_X = {f'Standing {i + 1}': x for i, x in enumerate([472, 509, 547, 584, 621, 658, 695, 732, 771])}
 ROW_W = 794
@@ -395,7 +410,7 @@ ROW_W = 794
 
 def people(name):
     p = find(root(name), 'Participants')
-    p.update(x=EDGE, y=EDGE, w=ROW_W, h=75)
+    p.update(x=ROW_X, y=EDGE, w=ROW_W, h=75)
     for k in kids(p):
         if k['k'] in SIT_X:
             k.update(x=SIT_X[k['k']], y=5, w=34, h=70)
@@ -410,11 +425,19 @@ def nav(name):
 
 CARD_H = 180
 BODY_H = 56
-cards82 = []
+# The usability-testing tile from 81 becomes the first card: the laptop fills it, 12 px in.
+laptop81 = find(find(root('81'), 'Method / Usability testing'), 'image 47')
+SHOT_PAD = 12
+shot_h = CARD_H - 2 * SHOT_PAD
+shot_w = round(laptop81['w'] / laptop81['h'] * shot_h)
+test_w = shot_w + 2 * SHOT_PAD
+cards82 = [{'k': 'Card / Usability testing', 't': 'FRA', 'x': ROW_X, 'y': centre(CARD_H), 'w': test_w, 'h': CARD_H,
+            'r': 4, 'f': [{'c': CARD_FILL}],
+            'c': [dict(copy.deepcopy(laptop81), x=SHOT_PAD, y=SHOT_PAD, w=shot_w, h=shot_h)]}]
+w = (ROW_W - test_w - 2 * GRID) // 2
 for i, (title, body) in enumerate([('Participants', '9 HVAC technicians and data centre operators'),
                                    ('Recruitment', 'LinkedIn, Reddit, calling Facebook ads')]):
-    w = (ROW_W - GRID) // 2   # 385
-    cards82.append({'k': f'Card / {title}', 't': 'FRA', 'x': EDGE + i * (w + GRID), 'y': centre(CARD_H),
+    cards82.append({'k': f'Card / {title}', 't': 'FRA', 'x': ROW_X + test_w + GRID + i * (w + GRID), 'y': centre(CARD_H),
                     'w': w, 'h': CARD_H, 'r': 4, 'f': [{'c': CARD_FILL}], 'c': [
                         text('Title', title, PAD, PAD, w - 2 * PAD, CARD_TITLE['lh'], CARD_TITLE),
                         text('Body', body, PAD, CARD_H - PAD - BODY_H, w - 2 * PAD, BODY_H, BODY, va='B')]})
@@ -422,7 +445,7 @@ root('82')['c'] = [nav('82'), people('82'), *cards82]
 
 for name in ['83'] + [f'83.{i}' for i in range(1, 9)]:
     table = copy.deepcopy(table41)
-    table.update(x=EDGE, y=centre(table['h']))
+    table.update(x=ROW_X, y=centre(table['h']))
     root(name)['c'] = [nav(name), people(name), table]
 
 root('84')['c'] = [nav('84'), people('84')]
@@ -433,6 +456,29 @@ if how['tx'] == 'How':
     how['tx'] = 'How and why'
     how['sg'] = [[0, len(how['tx']), how['sg'][0][2]]]
 how.update(w=815, h=122)
+
+# ── intro: slide 5's three images, about the same height ────────────────
+# The pink drawing matches the "Outside of design" headline (550 → 792);
+# the two photos share the space above it, 24 apart.
+rail = find(root('13'), 'Rail')
+head_top, head_bottom = 550, 792
+PHOTO_H = (head_top - GRID - EDGE - GRID) // 2          # 231
+column_mid = 1240 - round(272 / 178 * (head_bottom - head_top)) / 2
+for k, top, h in [('G3E2 Image', EDGE, PHOTO_H),                  # croissant
+                  ('G3E0 Image', EDGE + PHOTO_H + GRID, PHOTO_H), # tablet
+                  ('G3E1 Image', head_top, head_bottom - head_top)]:  # pink drawing
+    img = find(rail, k)
+    w = round(img['w'] / img['h'] * h, 1)
+    img.update(x=round(column_mid - w / 2, 1), y=top - rail['y'], w=w, h=h)
+
+# ── deck order: the design section, and the slides she removed ──────────
+REMOVED = {'49', '52', '53'}          # Why these features, Design iterations C, Iterations – final design
+DESIGN = ['45', '46', '47', '48', '61', '60', '50', '51', '54', '55', '56', '57', '58', '59', '62', '63', '64']
+names = [s['name'] for s in deck['slides'] if s['name'] not in REMOVED]
+first = names.index('45')
+rest = [n for n in names[first:] if n not in DESIGN]
+order = names[:first] + DESIGN + rest
+deck['slides'] = [by_name[n] for n in order]
 
 json.dump(deck, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
 print('styles', len(styles))

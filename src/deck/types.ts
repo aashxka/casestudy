@@ -31,7 +31,7 @@ export type Paint = {
 export type FNode = {
   /** layer name — smart animate matches on it, like Figma */
   k: string;
-  /** FRA GRO INS REC ELL TEX NAV IMG ICON VLN */
+  /** FRA GRO INS REC ELL TEX NAV IMG ICON VLN HLN */
   t: string;
   x: number;
   y: number;

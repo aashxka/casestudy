@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildTransition } from "./plan";
-import { AUTO_DELAY_MS, autoAdvances, slides } from "./slides";
+import { autoAdvances, autoDelay, slides } from "./slides";
 
 /**
  * Where the deck is, shared by every open window (presenter + audience) over a
@@ -149,7 +149,7 @@ export function useDeck(role: Role) {
     return () => removeEventListener("hashchange", on);
   }, [goto]);
 
-  // 82 → 84 plays by itself. Only one window drives it: the presenter when it
+  // 2 → 3 and 83 → 84 play by themselves. Only one window drives it: the presenter when it
   // is open, otherwise the audience window.
   useEffect(() => {
     const { index, from } = nav;
@@ -158,7 +158,7 @@ export function useDeck(role: Role) {
     if (!forward || !autoAdvances(index)) return;
     const leader = role === "presenter" || Date.now() - presenterSeen.current > 2500;
     if (!leader) return;
-    const ms = buildTransition(from, index, reduced).duration + AUTO_DELAY_MS;
+    const ms = buildTransition(from, index, reduced).duration + autoDelay(index);
     const t = window.setTimeout(() => goto(index + 1), ms);
     return () => clearTimeout(t);
   }, [nav, role, goto, reduced]);

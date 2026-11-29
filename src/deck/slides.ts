@@ -7,6 +7,11 @@ export const styles = deck.styles;
 /** Hidden slides stay in Figma and in the presenter filmstrip (dimmed), but are skipped in the show. */
 export const HIDDEN = new Set(["54", "55", "56", "57", "58", "59"]);
 export const allSlides = deck.slides;
+/**
+ * Layers a click should not advance from: on Case studies (Figma 14) only the
+ * Verdigris card opens its case study; the Elastic Path one has no slides here.
+ */
+export const NO_CLICK = '[data-layer="Card 2"]';
 /** Chapter dividers (Figma names): #E1EEF1, the chapter title rises from a mask as it fades in. */
 export const DIVIDERS = new Set(["9", "18", "24", "40", "45", "48", "65", "68"]);
 export const slides = deck.slides.filter((s) => !HIDDEN.has(s.name));
@@ -36,15 +41,18 @@ export function kindOf(toIndex: number): Kind {
   if (f === "3" || f === "4" || f === "12") return { type: "smart", intro: true };
   if (f === "13") return { type: "push", axis: "y", lateCards: true };
   if (f === "14") return { type: "expand", from: "Card 1" };
+  if (f === "7") return { type: "smart" };
   if (f.startsWith("83") || f === "82") return { type: "smart", walk: to.name !== "83" };
   if (f === "41" || f === "42") return { type: "smart", collage: true };
   if (SMART.has(f)) return { type: "smart" };
   return { type: "push", axis: "x" };
 }
 
-/** 82 → 83 → 83.1 … 83.8 → 84 advance by themselves after this pause. */
+/** 2 → 3 and 83 → 83.1 … 83.8 → 84 advance by themselves after a pause:
+ *  180 ms after "I'm Aashika." lands; 90 ms between participants (her ask: twice as quick). */
 export const AUTO_DELAY_MS = 180;
-const AUTO_FROM = new Set([ "83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
+export const autoDelay = (index: number) => (slides[index]?.name === "2" ? AUTO_DELAY_MS : AUTO_DELAY_MS / 2);
+const AUTO_FROM = new Set(["2", "83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
 export const autoAdvances = (index: number) => AUTO_FROM.has(slides[index]?.name);
 
 /** Presenter filmstrip groups, in deck order (sections from the Figma nav). */

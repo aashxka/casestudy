@@ -300,6 +300,17 @@ export function PlanView({ plan }: { plan: Plan }) {
         style={{ display: "block", width: "100%", height: "100%", borderRadius: radius(n.r) }}
       />
     );
+  else if (n.t === "HLN")
+    // a dotted leader: round dots `dash` wide, three dashes apart (matches the leaders in the screenshot on 39)
+    inner = (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          background: `radial-gradient(circle, ${n.color} 0 ${(n.dash ?? 1) / 2}px, transparent ${(n.dash ?? 1) / 2 + 0.5}px) 0 50% / ${3 * (n.dash ?? 1)}px 100% repeat-x`,
+        }}
+      />
+    );
   else if (n.t === "VLN")
     inner = (
       <div

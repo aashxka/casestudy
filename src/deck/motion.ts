@@ -26,7 +26,11 @@ export const MOTION = {
   page: { duration: 300, easing: "cubic-bezier(0.4, 0, 0.2, 1)" } as KeyframeAnimationOptions,
   /** One thing leads: new content waits this long after the heading, so the eye lands on the heading first. */
   lead: 80,
-  /** A chapter title rising from behind a mask as its divider fades in. */
+  /** Process 22 → 23: the row opens on a quick ease-out; the new steps fade into the gap once it has opened. */
+  split: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, delay: 280 },
+  /** 81 → 82: the usability tile flies to its card slot; the other two cards fade in once it has passed. */
+  fly: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, neighbours: 300 },
+  /** A title rising from behind a mask: chapter dividers and the intro headlines (3 → 4 → 13). */
   reveal: { duration: 300, easing: "cubic-bezier(0, 0, 0.2, 1)" } as KeyframeAnimationOptions,
   /** Page push: both pages share one curve, so they stay joined. */
   push: { duration: 850, ease: "cubic-bezier(0.65, 0, 0.25, 1)" },
@@ -35,7 +39,7 @@ export const MOTION = {
   /** Smart animate: what persists glides on a no-bounce spring. */
   morph: () => spring(800),
   /** Participants step out to the left as they fade (live deck, slide 20). */
-  walk: { duration: 500, easing: "cubic-bezier(0.45, 0, 0.55, 1)" } as KeyframeAnimationOptions,
+  walk: { duration: 175, easing: "cubic-bezier(0.45, 0, 0.55, 1)" } as KeyframeAnimationOptions,
   fadeOut: { duration: 200, easing: EASE_OUT } as KeyframeAnimationOptions,
   fadeIn: { duration: 420, easing: EXPO_OUT, delay: 90 } as KeyframeAnimationOptions,
   /** Collage layers (41 → 43) drift in from the right, staggered. */

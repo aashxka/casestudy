@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Prototype } from "./Prototype";
 import { Player, Stage } from "./Stage";
-import { allImages, slides } from "./slides";
+import { allImages, NO_CLICK, slides } from "./slides";
 import { useDeck, useKeys, useSlideLinks } from "./useDeck";
 
 /**
@@ -26,7 +26,7 @@ export function Audience() {
         className={`audience${idle ? " is-idle" : ""}${clean ? " is-clean" : ""}`}
         style={{ background: slide.bg }}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest("a, button")) return;
+          if ((e.target as HTMLElement).closest(`a, button, ${NO_CLICK}`)) return;
           if (e.shiftKey) prev();
           else next();
         }}
