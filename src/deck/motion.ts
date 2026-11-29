@@ -22,6 +22,12 @@ const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EXPO_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 export const MOTION = {
+  /** Default page change: a crossfade. Whatever is identical on both slides stays put. */
+  page: { duration: 300, easing: "cubic-bezier(0.4, 0, 0.2, 1)" } as KeyframeAnimationOptions,
+  /** One thing leads: new content waits this long after the heading, so the eye lands on the heading first. */
+  lead: 80,
+  /** A chapter title rising from behind a mask as its divider fades in. */
+  reveal: { duration: 300, easing: "cubic-bezier(0, 0, 0.2, 1)" } as KeyframeAnimationOptions,
   /** Page push: both pages share one curve, so they stay joined. */
   push: { duration: 850, ease: "cubic-bezier(0.65, 0, 0.25, 1)" },
   /** Inside an arriving case-study page, lower layers trail a little and settle. */

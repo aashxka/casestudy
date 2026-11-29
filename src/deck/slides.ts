@@ -7,6 +7,8 @@ export const styles = deck.styles;
 /** Hidden slides stay in Figma and in the presenter filmstrip (dimmed), but are skipped in the show. */
 export const HIDDEN = new Set(["54", "55", "56", "57", "58", "59"]);
 export const allSlides = deck.slides;
+/** Chapter dividers (Figma names): #E1EEF1, the chapter title rises from a mask as it fades in. */
+export const DIVIDERS = new Set(["9", "18", "24", "40", "45", "48", "65", "68"]);
 export const slides = deck.slides.filter((s) => !HIDDEN.has(s.name));
 export const STAGE = { width: 1280, height: 832 } as const;
 

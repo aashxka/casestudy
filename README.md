@@ -26,7 +26,7 @@ npm run build    # static site in dist/ (Vercel builds this automatically)
 
 **Hidden slides** — Figma 54–59 (the feature screenshots) are skipped in the show. They still appear, dimmed, in the presenter filmstrip. Edit `HIDDEN` in [`src/deck/slides.ts`](src/deck/slides.ts) to bring them back.
 
-Slides 82 → 84 play by themselves: each one waits 180 ms after its transition, then moves on. Going back never restarts that run. The delay is `AUTO_DELAY_MS` in [`src/deck/slides.ts`](src/deck/slides.ts).
+Slides 83 → 84 play by themselves: each one waits 180 ms after its transition, then moves on. Going back never restarts that run. The delay is `AUTO_DELAY_MS` in [`src/deck/slides.ts`](src/deck/slides.ts).
 
 ## Notes and timer
 

@@ -629,18 +629,23 @@ button {
   filter: grayscale(1);
 }
 
-[data-layer="Result cards"],
+/* Stat cards (#54): stat + words, padding 20, 24 apart. DESIGN_SYSTEM.md → Components. */
+[data-layer="Result cards"] {
+  display: flex;
+  gap: 24px;
+  width: max-content !important;
+  max-width: 1200px;
+}
 [data-layer="Result cards"] > div {
   display: flex;
   align-items: center;
   gap: 16px;
   width: max-content !important;
-}
-[data-layer="Result cards"] > div {
+  min-width: 0;
+  height: auto !important;
+  padding: 20px;
   position: relative !important;
   transform: none !important;
-  padding: 20px;
-  height: auto !important;
 }
 [data-layer="Result cards"] :is([data-layer="Stat"], [data-layer="Body"]) {
   position: static !important;
@@ -649,12 +654,19 @@ button {
   height: auto !important;
   white-space: nowrap;
 }
+[data-layer="Result cards"] [data-layer="Body"] > div { white-space: nowrap !important; }
 
+/* Context cards (#10–11): each click brings the next card forward (1.2×, the rest at 50 %).
+   Cards are 389 wide and 24 apart; a focused card grows by 78 px, so the cards after it step right by 78. */
 [data-layer="Context cards"], [data-layer="Context cards"] > div {
-  transition: translate 360ms cubic-bezier(.22,1,.36,1), scale 360ms cubic-bezier(.22,1,.36,1), opacity 280ms ease-out;
+  transition: translate 520ms cubic-bezier(.22,1,.36,1), scale 520ms cubic-bezier(.22,1,.36,1), opacity 350ms ease-out;
 }
-[data-focus="3"] [data-layer="Context cards"] { translate: -86px 0; }
-[data-focus="4"] [data-layer="Context cards"] { translate: -482px 0; }
+[data-layer="Context cards"] > div { transform: none !important; }
+[data-layer="Context cards"] > :nth-child(2) { left: 413px !important; }
+[data-layer="Context cards"] > :nth-child(3) { left: 826px !important; }
+[data-layer="Context cards"] > :nth-child(4) { left: 1239px !important; }
+[data-focus="3"] [data-layer="Context cards"] { translate: -102px 0; }
+[data-focus="4"] [data-layer="Context cards"] { translate: -506px 0; }
 :is([data-focus="1"],[data-focus="2"],[data-focus="3"],[data-focus="4"]) [data-layer="Context cards"] > div { opacity: .5; }
 [data-focus="1"] [data-layer="Context cards"] > :nth-child(1),
 [data-focus="2"] [data-layer="Context cards"] > :nth-child(2),
@@ -665,27 +677,13 @@ button {
   translate: 0 -30px;
   transform-origin: 0 0;
 }
-[data-layer="Context cards"] > div { transform: none !important; }
-[data-layer="Context cards"] > :nth-child(2) { left: 405px !important; }
-[data-layer="Context cards"] > :nth-child(3) { left: 810px !important; }
-[data-layer="Context cards"] > :nth-child(4) { left: 1215px !important; }
 [data-focus="1"] [data-layer="Context cards"] > :nth-child(n+2),
 [data-focus="2"] [data-layer="Context cards"] > :nth-child(n+3),
 [data-focus="3"] [data-layer="Context cards"] > :nth-child(4) { translate: 78px 0; }
 [data-reduced="true"] [data-layer="Context cards"], [data-reduced="true"] [data-layer="Context cards"] > div { transition: none; }
 
 [data-layer="Criteria table image"] { background-color: rgba(211,238,245,0.502); background-blend-mode: multiply; }
-[data-layer="Result cards"] { max-width: 1200px; }
-[data-layer="Result cards"] > div { padding: 16px; min-width: 0; }
-[data-layer="Result cards"] [data-layer="Body"] { max-width: 280px; white-space: normal; }
-[data-layer="Result cards"] [data-layer="Body"] > div { white-space: normal !important; }
-
 [data-layer="Features table"] { background: rgba(211,238,245,0.502); }
-[data-layer="Result cards"] [data-layer="Body"] { max-width: none; }
-[data-layer="Result cards"] [data-layer="Body"] > div { white-space: nowrap !important; }
-[data-layer="Context cards"], [data-layer="Context cards"] > div {
-  transition-duration: 520ms, 520ms, 350ms;
-}
 
 /* Keep moving rails and scaled cards inside the same safe area as slide content. */
 [data-layer="clip"] { clip-path: inset(40px); }

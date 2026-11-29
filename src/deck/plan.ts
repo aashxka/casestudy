@@ -1,5 +1,5 @@
 import { staticPlan, tf, type Anim, type Plan } from "./render";
-import { kindOf, slides, STAGE, type Kind } from "./slides";
+import { DIVIDERS, kindOf, slides, STAGE, type Kind } from "./slides";
 import type { FNode, SlideData } from "./types";
 import { MOTION as M } from "./motion";
 
@@ -480,124 +480,58 @@ function findTop(root: FNode, name: string): FNode | undefined {
   }
 }
 
-const referenceDestinations = new Set(["2", "3", "4", "13", "14", "7", "15", "9", "82", "84"]);
-
+/**
+ * Every slide change is a crossfade (her rule, 2026-11-29). Two exceptions:
+ *  - #10 → 11, the context cards: each click brings the next card forward
+ *    (CSS in theme.css; Stage keeps that slide mounted);
+ *  - 83 → 84, the usability study: participants walk off one by one, using
+ *    the smart-animate engine above (`referenceTransition`).
+ * Inside the crossfade, one thing leads: see `leadTheEye`.
+ */
 export function buildTransition(from: number, to: number, reduced: boolean, view: View = FULL): Built {
-  const forward = to === from + 1;
-  const name = slides[to].name;
-  if (forward && !reduced && (name === "4" || name === "13")) {
-    const plan = referenceTransition(from, to, reduced, view);
-    const replaceText = (p: Plan) => {
-      if (p.node.k === "Headline") {
-        const target = slides[to].root.c?.find(n => n.k === p.node.k);
-        if (target && target.tx === p.node.tx) {
-          const { x, y, h } = target;
-          Object.assign(p, staticPlan(target, p.id));
-          p.anims = [{ kf: [
-            { transform: tf(x, y + h), clipPath: "inset(0 0 100% 0)" },
-            { transform: tf(x, y), clipPath: "inset(0)" }
-          ], opt: { duration: 300, easing: "cubic-bezier(0,0,.2,1)" } }];
-        }
-      }
-      p.children?.forEach(replaceText);
-    };
-    plan.layers.forEach(replaceText);
-    return plan;
-  }
-  if (forward && !reduced && name === "23") {
-    const layers = staticLayers(to, view);
-    const row = layers[0].children?.[0].children?.find(p => p.node.k === "Frame 37");
-    const prior = slides[from].root.c?.find(n => n.k === "Frame 35");
-    row?.children?.forEach(p => {
-      const n = p.node, old = prior?.c?.find(c => c.k === n.k);
-      p.anims = [{ kf: [
-        { transform: tf(old?.x ?? n.x, old?.y ?? n.y + 24), opacity: old ? 1 : 0 },
-        { transform: tf(n.x, n.y), opacity: 1 }
-      ], opt: { duration: 350, easing: "cubic-bezier(0,0,.2,1)" } }];
-    });
-    return { layers, duration: 350 };
-  }
-  const pair = [slides[from].name, name];
-  if ((pair.includes("9") && pair.includes("16")) || (pair.includes("17") && pair.includes("18"))) {
-    const above = staticLayers(to, view);
-    above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: { duration: 300, easing: "cubic-bezier(.4,0,.2,1)" } }];
-    return { layers: [...staticLayers(from, view), ...above], duration: 300 };
-  }
-  const illustrationPush = [slides[from].name, name].sort().join("/") === "84/85";
-  if (!reduced && illustrationPush) {
-    const previous = staticLayers(from, view)[0].children![0].children!;
-    const next = staticLayers(to, view)[0];
-    const content = next.children![0].children!;
-    const duration = 350;
-    const opt = { duration, easing: "cubic-bezier(.22,1,.36,1)" };
-    const offset = forward ? 1200 : -1200;
-    const slideContent = (p: Plan, incoming: boolean) => {
-      const n = p.node;
-      const x = n.x - (n.k === "Context cards" ? 482 : 0);
-      const at = tf(x, n.y);
-      p.anims = [{ kf: incoming ? [{ transform: tf(x + offset, n.y) }, { transform: at }]
-                                : [{ transform: at }, { transform: tf(x - offset, n.y) }], opt }];
-    };
-    content.filter(p => p.node.t !== "NAV").forEach(p => slideContent(p, true));
-    for (const p of previous.filter(p => p.node.t !== "NAV")) {
-      slideContent(p, false);
-      content.push(p);
-    }
-    return { layers: [next], duration };
-  }
-  const destination = slides[Math.max(from, to)].name;
-  if (Math.abs(to - from) === 1 && (referenceDestinations.has(destination) || destination.startsWith("83"))) {
-    return referenceTransition(from, to, reduced, view);
-  }
+  const adjacent = Math.abs(to - from) === 1;
+  const walk = [slides[from].name, slides[to].name].every((n) => n.startsWith("83") || n === "84");
+  if (!reduced && adjacent && walk) return referenceTransition(from, to, reduced, view);
   const below = staticLayers(from, view);
   const above = staticLayers(to, view);
-  const standard = { duration: 300, easing: "cubic-bezier(.4,0,.2,1)" };
-  above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: standard }];
-  const entering = above[0].children?.[0].children ?? [];
-  let duration = 300;
-  if (!reduced && to === from + 1) {
-    const incoming = slides[to].name;
-    const outgoing = below[0].children?.[0].children ?? [];
-    const move = (p: Plan | undefined, dx: number, dy: number, scale = 1, exit = false, delay = 0) => {
-      if (!p) return;
-      const { x, y } = p.node;
-      const frames = [{ transform: tf(x + dx, y + dy, 0, scale, scale) }, { transform: tf(x, y) }];
-      p.anims = [{ kf: exit ? frames.reverse() : frames, opt: { duration: 350, delay, easing: "cubic-bezier(0,0,.2,1)" } }];
-      duration = Math.max(duration, delay + 350);
-    };
-    if (incoming === "2") {
-      move(below[0], 0, -view.h, 1, true);
-      move(above[0], 0, view.h);
-    } else if (incoming === "3") {
-      move(entering.find(p => p.node.k === "Rail"), 0, STAGE.height, 1, false, 180);
-    } else if (incoming === "14") {
-      outgoing.filter(p => ["Headline", "Design"].includes(p.node.k)).forEach(p => move(p, 0, -100, 1, true));
-      move(above[0], 0, view.h);
-    } else if (incoming === "7") {
-      move(above[0], view.w * .05, view.h * .05, .9);
-      above[0].anims!.push({ kf: [{ opacity: 0 }, { opacity: 1 }], opt: standard });
-    } else if (incoming === "16") {
-      move(entering.find(p => p.node.t !== "NAV"), -STAGE.width, 0);
-    } else if (incoming === "82") {
-      const method = outgoing.find(p => p.node.k === "Method / Usability testing");
-      const oldTile = method?.children?.find(p => p.node.k === "Tile");
-      const tile = entering.find(p => p.node.k === "Tile");
-      if (method && oldTile && tile) {
-        const a = oldTile.node, b = tile.node;
-        tile.anims = [{ kf: [
-          { transform: tf(method.node.x + a.x, method.node.y + a.y, 0, a.w / b.w, a.h / b.h) },
-          { transform: tf(b.x, b.y) }
-        ], opt: { duration: 350, easing: "cubic-bezier(0,0,.2,1)" } }];
-        oldTile.node = { ...a, o: 0 };
-        above[0].anims = undefined;
-        const details = entering.find(p => p.node.k === "Frame 2087324837");
-        if (details) details.anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: { ...standard, delay: 300 } }];
-        duration = 600;
-      }
-    } else {
-      const builds: Record<string, string> = { "79": "Method / Competitor analysis", "80": "Method / Secondary research", "81": "Method / Usability testing", "25": "Goal question" };
-      move(entering.find(p => p.node.k === builds[incoming]), 0, 24);
-    }
-  }
+  above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
+  let duration = Number(M.page.duration);
+  if (!reduced && adjacent) duration = Math.max(duration, leadTheEye(above[0].children![0].children!, slides[from], to > from && DIVIDERS.has(slides[to].name)));
   return { layers: [...below, ...above], duration };
 }
+
+/** A chapter title rises from behind a mask at its own baseline. */
+function riseFromMask(n: FNode, delay = 0): Anim {
+  return {
+    kf: [
+      { transform: tf(n.x, n.y + n.h), clipPath: "inset(0 0 100% 0)" },
+      { transform: tf(n.x, n.y), clipPath: "inset(0)" },
+    ],
+    opt: { ...M.reveal, delay },
+  };
+}
+
+/**
+ * One thing leads (DESIGN_SYSTEM.md → Motion). Whatever is identical on both
+ * slides stays as it is. Arriving at a divider (`reveal`), its chapter title
+ * rises from a mask. Otherwise new content, everything below the heading row,
+ * follows the heading by `M.lead`. Returns how long the lead takes.
+ */
+function leadTheEye(entering: Plan[], from: SlideData, reveal: boolean): number {
+  const before = new Set((from.root.c ?? []).map((n) => JSON.stringify(n)));
+  let end = 0;
+  for (const p of entering) {
+    const n = p.node;
+    if (p.anims?.length || n.t === "NAV" || before.has(JSON.stringify(n))) continue;
+    if (reveal && (n.k === "Chapter title" || findTop(n, "Chapter title"))) {
+      p.anims = [riseFromMask(n, M.lead)];
+    } else if (n.y > HEADING_ROW) {
+      p.anims = [{ kf: [{ opacity: 0 }, { opacity: n.o ?? 1 }], opt: { ...M.page, delay: M.lead } }];
+    } else continue;
+    end = M.lead + Number(M.page.duration);
+  }
+  return end;
+}
+
+/** Headings sit at y 40 (DESIGN_SYSTEM.md → Canvas). */
+const HEADING_ROW = 40;
