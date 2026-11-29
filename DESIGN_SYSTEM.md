@@ -138,6 +138,14 @@ The hand-set moments run on the smart-animate engine (`referenceTransition` in p
 - **Reduced motion** (the OS setting, or `?reduced`) turns every transition into a 300 ms crossfade.
 - The audience cursor hides after 2 s without moving, so it never sits on a shared slide.
 
+## Second case study: Elastic Path (#58–80)
+
+"Making product status impossible to miss" sits between Verdigris "What I learned" and "Thank you". It follows every slide rule above, with nothing new in the type, spacing, colour or motion.
+- **Its own file.** [`scripts/elastic-path.py`](scripts/elastic-path.py) writes `src/deck/elastic-path.json`, which [`src/deck/cases.ts`](src/deck/cases.ts) merges in front of Figma 68. frames.json and the Verdigris slides are not touched.
+- **Its own nav:** context · research · design · outcomes · reflection. It uses the same component and the same slot rule (20 px label + 18, 30 apart).
+- **Image placeholders.** Each image slot is a dashed tile (layer type `PH`) that says which image goes there. To drop one in, give that layer `t: "REC"` and `f: [{ "src": "/deck/img/<file>", "mode": "FILL" }]` in the script, keep its box, and run the script again.
+- **Still to write:** #79, "What I would improve next time", is a text placeholder.
+
 ## Other behaviour
 - **The intro timeline (#3–5) is one continuous rail**, so it can keep scrolling up between slides.
 - **Figma 54–59 are hidden** in the show (`HIDDEN` in slides.ts). They still show, dimmed, in the presenter filmstrip.

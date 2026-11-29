@@ -1,0 +1,4029 @@
+{
+ "before": "68",
+ "dividers": [
+  "EP3",
+  "EP7",
+  "EP12",
+  "EP19",
+  "EP21"
+ ],
+ "sections": {
+  "ep title": "Elastic Path",
+  "ep context": "EP · Context",
+  "ep research": "EP · Research",
+  "ep design": "EP · Design",
+  "ep outcomes": "EP · Outcomes",
+  "ep reflection": "EP · Reflection"
+ },
+ "styles": [
+  {
+   "f": "b",
+   "sz": 72,
+   "w": 500,
+   "opsz": 14,
+   "lh": 78.48,
+   "ls": "-0.01em",
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "sf",
+   "sz": 20,
+   "w": 400,
+   "lh": 28,
+   "c": "rgba(27,27,27,0.502)"
+  },
+  {
+   "f": "sf",
+   "sz": 24,
+   "w": 400,
+   "lh": 32,
+   "c": "rgba(27,27,27,0.502)"
+  },
+  {
+   "f": "sf",
+   "sz": 24,
+   "w": 400,
+   "lh": 32,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "b",
+   "sz": 72,
+   "w": 600,
+   "opsz": 14,
+   "lh": 78.48,
+   "ls": "-0.02em",
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "b",
+   "sz": 48,
+   "w": 500,
+   "opsz": 14,
+   "lh": 60,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "b",
+   "sz": 32,
+   "w": 500,
+   "opsz": 14,
+   "lh": 32,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "sf",
+   "sz": 20,
+   "w": 400,
+   "lh": 28,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "sf",
+   "sz": 24,
+   "w": 400,
+   "lh": 30,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "sf",
+   "sz": 16,
+   "w": 400,
+   "lh": 24,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "b",
+   "sz": 24,
+   "w": 500,
+   "opsz": 14,
+   "lh": 31,
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "b",
+   "sz": 40,
+   "w": 500,
+   "opsz": 14,
+   "lh": 52,
+   "ls": "-0.02em",
+   "c": "#1b1b1b"
+  },
+  {
+   "f": "sf",
+   "sz": 24,
+   "w": 500,
+   "lh": 30,
+   "c": "#1b1b1b"
+  }
+ ],
+ "slides": [
+  {
+   "name": "EP1",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep title",
+   "root": {
+    "k": "EP1",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Title row",
+      "t": "FRA",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 157,
+      "c": [
+       {
+        "k": "Case title",
+        "t": "TEX",
+        "x": 0,
+        "y": 0,
+        "w": 800,
+        "h": 157,
+        "tx": "Making product status\nimpossible to miss",
+        "ar": "H",
+        "va": "C",
+        "sg": [
+         [
+          0,
+          40,
+          0
+         ]
+        ]
+       },
+       {
+        "k": "Company",
+        "t": "TEX",
+        "x": 700,
+        "y": 0,
+        "w": 500,
+        "h": 28,
+        "tx": "Elastic Path · 2024 · Shipped",
+        "ar": "W",
+        "va": "T",
+        "sg": [
+         [
+          0,
+          29,
+          1
+         ]
+        ],
+        "ha": "R"
+       }
+      ]
+     },
+     {
+      "k": "Hero",
+      "t": "PH",
+      "x": 40,
+      "y": 252,
+      "w": 1200,
+      "h": 540,
+      "r": 16,
+      "tx": "Hero image: the redesigned product page",
+      "f": [
+       {
+        "c": "rgba(211,238,245,0.502)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP2",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep title",
+   "root": {
+    "k": "EP2",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Title row",
+      "t": "FRA",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 157,
+      "c": [
+       {
+        "k": "Case title",
+        "t": "TEX",
+        "x": 0,
+        "y": 0,
+        "w": 800,
+        "h": 157,
+        "tx": "Making product status\nimpossible to miss",
+        "ar": "H",
+        "va": "C",
+        "sg": [
+         [
+          0,
+          40,
+          0
+         ]
+        ]
+       },
+       {
+        "k": "Company",
+        "t": "TEX",
+        "x": 700,
+        "y": 0,
+        "w": 500,
+        "h": 28,
+        "tx": "Elastic Path · 2024 · Shipped",
+        "ar": "W",
+        "va": "T",
+        "sg": [
+         [
+          0,
+          29,
+          1
+         ]
+        ],
+        "ha": "R"
+       }
+      ]
+     },
+     {
+      "k": "Role and team",
+      "t": "FRA",
+      "x": 40,
+      "y": 716,
+      "w": 1200,
+      "h": 76,
+      "c": [
+       {
+        "k": "Row",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 32,
+        "c": [
+         {
+          "k": "Label",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 70,
+          "h": 32,
+          "tx": "Role",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            4,
+            2
+           ]
+          ]
+         },
+         {
+          "k": "Value",
+          "t": "TEX",
+          "x": 78,
+          "y": 0,
+          "w": 1122,
+          "h": 32,
+          "tx": "Sole UX Researcher + Designer",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            29,
+            3
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "k": "Row",
+        "t": "FRA",
+        "x": 0,
+        "y": 44,
+        "w": 1200,
+        "h": 32,
+        "c": [
+         {
+          "k": "Label",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 70,
+          "h": 32,
+          "tx": "Team",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            4,
+            2
+           ]
+          ]
+         },
+         {
+          "k": "Value",
+          "t": "TEX",
+          "x": 78,
+          "y": 0,
+          "w": 1122,
+          "h": 32,
+          "tx": "Product Manager, Developers, Tech Lead",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            38,
+            3
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP3",
+   "bg": "#e1eef1",
+   "ink": "#1b1b1b",
+   "section": "ep context",
+   "root": {
+    "k": "EP3",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Chapter title",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 79,
+      "tx": "Context",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        7,
+        4
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "context",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP4",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep context",
+   "root": {
+    "k": "EP4",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "How this became a priority",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        26,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Story cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 294,
+      "w": 1200,
+      "h": 280,
+      "c": [
+       {
+        "k": "Card / Signal",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 282,
+        "h": 280,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 242,
+          "h": 32,
+          "tx": "Signal",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            6,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 120,
+          "w": 242,
+          "h": 140,
+          "tx": "Repeated Slack support tickets: products not appearing on merchant storefronts, costing revenue.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            96,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Card / Root cause",
+        "t": "FRA",
+        "x": 306,
+        "y": 0,
+        "w": 282,
+        "h": 280,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 242,
+          "h": 32,
+          "tx": "Root cause",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            10,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 120,
+          "w": 242,
+          "h": 140,
+          "tx": "The UI gave false confidence. Backend state and status indicators were out of sync.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            83,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Card / History",
+        "t": "FRA",
+        "x": 612,
+        "y": 0,
+        "w": 282,
+        "h": 280,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 242,
+          "h": 32,
+          "tx": "History",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            7,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 148,
+          "w": 242,
+          "h": 112,
+          "tx": "Past Jira tickets showed the issue had been backlogged multiple times.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            70,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Card / Pitch",
+        "t": "FRA",
+        "x": 918,
+        "y": 0,
+        "w": 282,
+        "h": 280,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 242,
+          "h": 32,
+          "tx": "Pitch",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            5,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 148,
+          "w": 242,
+          "h": 112,
+          "tx": "I brought it to the design team and influenced product to prioritize it for the next quarter.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            93,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "context",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP5",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep context",
+   "root": {
+    "k": "EP5",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Why it was timely",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        17,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Story cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 334,
+      "w": 1200,
+      "h": 200,
+      "c": [
+       {
+        "k": "Card / PLG rebrand",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 588,
+        "h": 200,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 32,
+          "tx": "PLG rebrand",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            11,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 124,
+          "w": 548,
+          "h": 56,
+          "tx": "The company was modernizing its UI as part of a product-led growth rebrand.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            75,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Card / Lost demos",
+        "t": "FRA",
+        "x": 612,
+        "y": 0,
+        "w": 588,
+        "h": 200,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 32,
+          "tx": "Lost demos",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            10,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 124,
+          "w": 548,
+          "h": 56,
+          "tx": "Sales was losing demos to competitors with cleaner, more modern interfaces.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            75,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "context",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP6",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep context",
+   "root": {
+    "k": "EP6",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Business goals",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        14,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Goal cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 329,
+      "w": 1200,
+      "h": 210,
+      "c": [
+       {
+        "k": "Enable rapid customer value",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 210,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 130,
+          "w": 344,
+          "h": 60,
+          "tx": "Enable rapid customer value through product-led growth",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            54,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Rival competitors",
+        "t": "FRA",
+        "x": 408,
+        "y": 0,
+        "w": 384,
+        "h": 210,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 130,
+          "w": 344,
+          "h": 60,
+          "tx": "Create a user interface that rivals competitors",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            47,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Make the power visible",
+        "t": "FRA",
+        "x": 816,
+        "y": 0,
+        "w": 384,
+        "h": 210,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 100,
+          "w": 344,
+          "h": 90,
+          "tx": "Make the power of the software readily visible to users and prospects",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            69,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "context",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP7",
+   "bg": "#e1eef1",
+   "ink": "#1b1b1b",
+   "section": "ep research",
+   "root": {
+    "k": "EP7",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Chapter title",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 79,
+      "tx": "Research",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        8,
+        4
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "research",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP8",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep research",
+   "root": {
+    "k": "EP8",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "How I approached the problem",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        28,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Methods",
+      "t": "FRA",
+      "x": 40,
+      "y": 266,
+      "w": 1200,
+      "h": 335,
+      "c": [
+       {
+        "k": "Header",
+        "t": "FRA",
+        "x": 20,
+        "y": 0,
+        "w": 1160,
+        "h": 31,
+        "c": [
+         {
+          "k": "Method",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 300,
+          "h": 31,
+          "tx": "Method",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            6,
+            10
+           ]
+          ]
+         },
+         {
+          "k": "Purpose",
+          "t": "TEX",
+          "x": 324,
+          "y": 0,
+          "w": 512,
+          "h": 31,
+          "tx": "Purpose",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            7,
+            10
+           ]
+          ]
+         },
+         {
+          "k": "Sample",
+          "t": "TEX",
+          "x": 860,
+          "y": 0,
+          "w": 300,
+          "h": 31,
+          "tx": "Sample",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            6,
+            10
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "k": "Table",
+        "t": "FRA",
+        "x": 0,
+        "y": 55,
+        "w": 1200,
+        "h": 280,
+        "c": [
+         {
+          "k": "Rows",
+          "t": "FRA",
+          "x": 20,
+          "y": 20,
+          "w": 1160,
+          "h": 240,
+          "c": [
+           {
+            "k": "Row 1",
+            "t": "FRA",
+            "x": 0,
+            "y": 0,
+            "w": 1160,
+            "h": 24,
+            "c": [
+             {
+              "k": "Method",
+              "t": "TEX",
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "Heuristic analysis",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                18,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Purpose",
+              "t": "TEX",
+              "x": 324,
+              "y": 0,
+              "w": 512,
+              "h": 24,
+              "tx": "Track and rank usability issues by how critical they were.",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                58,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Sample",
+              "t": "TEX",
+              "x": 860,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "The legacy product creation flow",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                32,
+                9
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "k": "Row 2",
+            "t": "FRA",
+            "x": 0,
+            "y": 48,
+            "w": 1160,
+            "h": 24,
+            "c": [
+             {
+              "k": "Method",
+              "t": "TEX",
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "Session replays",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                15,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Purpose",
+              "t": "TEX",
+              "x": 324,
+              "y": 0,
+              "w": 512,
+              "h": 24,
+              "tx": "Find the friction points in how merchandisers actually worked.",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                62,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Sample",
+              "t": "TEX",
+              "x": 860,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "50+ PostHog sessions",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                20,
+                9
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "k": "Row 3",
+            "t": "FRA",
+            "x": 0,
+            "y": 96,
+            "w": 1160,
+            "h": 24,
+            "c": [
+             {
+              "k": "Method",
+              "t": "TEX",
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "Stakeholder interviews",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                22,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Purpose",
+              "t": "TEX",
+              "x": 324,
+              "y": 0,
+              "w": 512,
+              "h": 24,
+              "tx": "Learn how the system worked. The UI predated me.",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                48,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Sample",
+              "t": "TEX",
+              "x": 860,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "Technical partners",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                18,
+                9
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "k": "Row 4",
+            "t": "FRA",
+            "x": 0,
+            "y": 144,
+            "w": 1160,
+            "h": 24,
+            "c": [
+             {
+              "k": "Method",
+              "t": "TEX",
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "Contextual inquiries",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                20,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Purpose",
+              "t": "TEX",
+              "x": 324,
+              "y": 0,
+              "w": 512,
+              "h": 24,
+              "tx": "See how customers use the interface day to day.",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                47,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Sample",
+              "t": "TEX",
+              "x": 860,
+              "y": 0,
+              "w": 300,
+              "h": 24,
+              "tx": "5 remote sessions on Zoom",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                25,
+                9
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "k": "Row 5",
+            "t": "FRA",
+            "x": 0,
+            "y": 192,
+            "w": 1160,
+            "h": 48,
+            "c": [
+             {
+              "k": "Method",
+              "t": "TEX",
+              "x": 0,
+              "y": 0,
+              "w": 300,
+              "h": 48,
+              "tx": "Competitive analysis",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                20,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Purpose",
+              "t": "TEX",
+              "x": 324,
+              "y": 0,
+              "w": 512,
+              "h": 48,
+              "tx": "Find patterns and opportunities in other product creation flows.",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                64,
+                9
+               ]
+              ]
+             },
+             {
+              "k": "Sample",
+              "t": "TEX",
+              "x": 860,
+              "y": 0,
+              "w": 300,
+              "h": 48,
+              "tx": "Shopify, Salesforce, Commerce Tools and Wix",
+              "ar": "H",
+              "va": "T",
+              "sg": [
+               [
+                0,
+                43,
+                9
+               ]
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "research",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP9",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep research",
+   "root": {
+    "k": "EP9",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "What I found",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        12,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Lead",
+      "t": "TEX",
+      "x": 40,
+      "y": 295,
+      "w": 794,
+      "h": 30,
+      "tx": "Two types of merchandisers, with different workflows.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        53,
+        8
+       ]
+      ]
+     },
+     {
+      "k": "Type cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 373,
+      "w": 1200,
+      "h": 200,
+      "c": [
+       {
+        "k": "Card / Small companies",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 588,
+        "h": 200,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 32,
+          "tx": "Small companies",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            15,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 124,
+          "w": 548,
+          "h": 56,
+          "tx": "One person handles the entire product lifecycle. They need simplicity and reliability.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            86,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Card / Larger companies",
+        "t": "FRA",
+        "x": 612,
+        "y": 0,
+        "w": 588,
+        "h": 200,
+        "c": [
+         {
+          "k": "Title",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 32,
+          "tx": "Larger companies",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            16,
+            6
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 96,
+          "w": 548,
+          "h": 84,
+          "tx": "Specialized roles split the work: product info, hierarchies, pricing. They need coordination, visibility and error prevention.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            126,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "research",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP10",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep research",
+   "root": {
+    "k": "EP10",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "What I found",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        12,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Lead",
+      "t": "TEX",
+      "x": 40,
+      "y": 330,
+      "w": 794,
+      "h": 30,
+      "tx": "Different workflows, the same pain points.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        42,
+        8
+       ]
+      ]
+     },
+     {
+      "k": "Pain cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 408,
+      "w": 1200,
+      "h": 130,
+      "c": [
+       {
+        "k": "Pain 1",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 130,
+        "c": [
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 344,
+          "h": 60,
+          "tx": "The process felt inefficient and time-consuming.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            48,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Pain 2",
+        "t": "FRA",
+        "x": 408,
+        "y": 0,
+        "w": 384,
+        "h": 130,
+        "c": [
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 344,
+          "h": 90,
+          "tx": "Low trust: fear of losing work or making irreversible mistakes.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            63,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Pain 3",
+        "t": "FRA",
+        "x": 816,
+        "y": 0,
+        "w": 384,
+        "h": 130,
+        "c": [
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 344,
+          "h": 90,
+          "tx": "Unclear whether a product was actually ready and visible on the storefront.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            75,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "research",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP11",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep research",
+   "root": {
+    "k": "EP11",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Job to be done",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        14,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Statement",
+      "t": "TEX",
+      "x": 40,
+      "y": 356,
+      "w": 1100,
+      "h": 156,
+      "tx": "Merchandisers need a fast, reliable way to prepare and launch products, so they can get them to market quickly without disrupting revenue.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        138,
+        11
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "research",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP12",
+   "bg": "#e1eef1",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP12",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Chapter title",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 79,
+      "tx": "Design",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        6,
+        4
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP13",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP13",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Design challenge",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        16,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Statement",
+      "t": "TEX",
+      "x": 40,
+      "y": 356,
+      "w": 1200,
+      "h": 156,
+      "tx": "How might we optimize the product creation process to help all users efficiently create products and swiftly start selling them on their storefronts?",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        149,
+        11
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP14",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP14",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Design principles",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        17,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Principle cards",
+      "t": "FRA",
+      "x": 40,
+      "y": 344,
+      "w": 1200,
+      "h": 180,
+      "c": [
+       {
+        "k": "Different mindsets",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 180,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 100,
+          "w": 344,
+          "h": 60,
+          "tx": "Design for different mindsets: generalist and specialist.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            57,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Trust",
+        "t": "FRA",
+        "x": 408,
+        "y": 0,
+        "w": 384,
+        "h": 180,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 130,
+          "w": 344,
+          "h": 30,
+          "tx": "Design trust into the process.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            30,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Flexibility",
+        "t": "FRA",
+        "x": 816,
+        "y": 0,
+        "w": 384,
+        "h": 180,
+        "c": [
+         {
+          "k": "Icon",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 60,
+          "h": 60,
+          "r": 4,
+          "tx": ""
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 20,
+          "y": 130,
+          "w": 344,
+          "h": 30,
+          "tx": "Design for flexibility.",
+          "ar": "H",
+          "va": "B",
+          "sg": [
+           [
+            0,
+            23,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP15",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP15",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Problems with the legacy experience",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        35,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Content",
+      "t": "FRA",
+      "x": 40,
+      "y": 204,
+      "w": 1200,
+      "h": 460,
+      "c": [
+       {
+        "k": "Screen",
+        "t": "PH",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 460,
+        "r": 4,
+        "tx": "Annotated screenshot: the legacy product creation UI",
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ]
+       },
+       {
+        "k": "List",
+        "t": "FRA",
+        "x": 688,
+        "y": 114,
+        "w": 512,
+        "h": 232,
+        "c": [
+         {
+          "k": "Item 1",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 28,
+          "tx": "Didn’t follow the merchandiser workflow.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            40,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 2",
+          "t": "TEX",
+          "x": 0,
+          "y": 44,
+          "w": 512,
+          "h": 28,
+          "tx": "Status indicators were misleading or easy to miss.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            50,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 3",
+          "t": "TEX",
+          "x": 0,
+          "y": 88,
+          "w": 512,
+          "h": 56,
+          "tx": "No clear signal of whether a product would\nappear on the storefront.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            68,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 4",
+          "t": "TEX",
+          "x": 0,
+          "y": 160,
+          "w": 512,
+          "h": 28,
+          "tx": "High risk of incomplete or invisible products.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            46,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 5",
+          "t": "TEX",
+          "x": 0,
+          "y": 204,
+          "w": 512,
+          "h": 28,
+          "tx": "Created support tickets and lost revenue.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            41,
+            7
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP16",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP16",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "New navigation and information architecture",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        43,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Content",
+      "t": "FRA",
+      "x": 40,
+      "y": 204,
+      "w": 1200,
+      "h": 460,
+      "c": [
+       {
+        "k": "Screen",
+        "t": "PH",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 460,
+        "r": 4,
+        "tx": "Screenshot: the new navigation, grouped by type of work",
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ]
+       },
+       {
+        "k": "List",
+        "t": "FRA",
+        "x": 688,
+        "y": 130,
+        "w": 512,
+        "h": 200,
+        "c": [
+         {
+          "k": "Item 1",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 56,
+          "tx": "Navigation grouped by type of work, the way teams\nactually split responsibilities.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            82,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 2",
+          "t": "TEX",
+          "x": 0,
+          "y": 72,
+          "w": 512,
+          "h": 56,
+          "tx": "One progressive structure that works for\ngeneralists and specialists.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            69,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 3",
+          "t": "TEX",
+          "x": 0,
+          "y": 144,
+          "w": 512,
+          "h": 56,
+          "tx": "Product status persistently visible at the\ntop of the experience.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            65,
+            7
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP17",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP17",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Status you can’t miss",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        21,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Lead",
+      "t": "TEX",
+      "x": 40,
+      "y": 172,
+      "w": 794,
+      "h": 60,
+      "tx": "Goal: make it impossible to miss whether a product\nis actually live and visible to shoppers.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        92,
+        8
+       ]
+      ]
+     },
+     {
+      "k": "Screens",
+      "t": "FRA",
+      "x": 40,
+      "y": 280,
+      "w": 1200,
+      "h": 416,
+      "c": [
+       {
+        "k": "Live / Draft",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 588,
+        "h": 416,
+        "c": [
+         {
+          "k": "Screen",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 300,
+          "r": 4,
+          "tx": "Screenshot: the Live / Draft pill"
+         },
+         {
+          "k": "Caption",
+          "t": "TEX",
+          "x": 20,
+          "y": 336,
+          "w": 548,
+          "h": 60,
+          "tx": "The Live / Draft pill is the most\nimportant status indicator.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            61,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       },
+       {
+        "k": "Not ready for storefront",
+        "t": "FRA",
+        "x": 612,
+        "y": 0,
+        "w": 588,
+        "h": 416,
+        "c": [
+         {
+          "k": "Screen",
+          "t": "PH",
+          "x": 20,
+          "y": 20,
+          "w": 548,
+          "h": 300,
+          "r": 4,
+          "tx": "Screenshot: the “Not ready for storefront” hover"
+         },
+         {
+          "k": "Caption",
+          "t": "TEX",
+          "x": 20,
+          "y": 336,
+          "w": 548,
+          "h": 60,
+          "tx": "A “Not ready for storefront” state,\nexplained on hover.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            55,
+            8
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP18",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep design",
+   "root": {
+    "k": "EP18",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Form design decisions",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        21,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Content",
+      "t": "FRA",
+      "x": 40,
+      "y": 204,
+      "w": 1200,
+      "h": 460,
+      "c": [
+       {
+        "k": "Screen",
+        "t": "PH",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 460,
+        "r": 4,
+        "tx": "Before / after: the product form",
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ]
+       },
+       {
+        "k": "List",
+        "t": "FRA",
+        "x": 688,
+        "y": 108,
+        "w": 512,
+        "h": 244,
+        "c": [
+         {
+          "k": "Item 1",
+          "t": "TEX",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 56,
+          "tx": "Re-architected the form to follow the real\nmerchandiser workflow.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            65,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 2",
+          "t": "TEX",
+          "x": 0,
+          "y": 72,
+          "w": 512,
+          "h": 56,
+          "tx": "Progressive disclosure that still supports\nspecialized roles.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            61,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 3",
+          "t": "TEX",
+          "x": 0,
+          "y": 144,
+          "w": 512,
+          "h": 28,
+          "tx": "Stronger visual hierarchy and clearer required fields.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            54,
+            7
+           ]
+          ]
+         },
+         {
+          "k": "Item 4",
+          "t": "TEX",
+          "x": 0,
+          "y": 188,
+          "w": 512,
+          "h": 56,
+          "tx": "Status and readiness always present\nand understandable.",
+          "ar": "H",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            55,
+            7
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "design",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP19",
+   "bg": "#e1eef1",
+   "ink": "#1b1b1b",
+   "section": "ep outcomes",
+   "root": {
+    "k": "EP19",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Chapter title",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 79,
+      "tx": "Outcomes",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        8,
+        4
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "outcomes",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP20",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep outcomes",
+   "root": {
+    "k": "EP20",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Outcomes",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        8,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Lead",
+      "t": "TEX",
+      "x": 40,
+      "y": 298,
+      "w": 794,
+      "h": 60,
+      "tx": "Shipped. Higher confidence during product creation,\nand a modern UI that supports PLG and sales demos.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        102,
+        8
+       ]
+      ]
+     },
+     {
+      "k": "Stats",
+      "t": "FRA",
+      "x": 40,
+      "y": 406,
+      "w": 1200,
+      "h": 164,
+      "c": [
+       {
+        "k": "Stat / fewer support tickets",
+        "t": "FRA",
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 52,
+          "h": 30,
+          "tx": "57%",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            3,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 88,
+          "y": 21,
+          "w": 276,
+          "h": 28,
+          "tx": "fewer support tickets",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            21,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Stat / faster task completion",
+        "t": "FRA",
+        "x": 408,
+        "y": 0,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 54,
+          "h": 30,
+          "tx": "33%",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            3,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 90,
+          "y": 21,
+          "w": 274,
+          "h": 28,
+          "tx": "faster task completion",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            22,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Stat / task completion",
+        "t": "FRA",
+        "x": 816,
+        "y": 0,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 65,
+          "h": 30,
+          "tx": "100%",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            4,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 101,
+          "y": 21,
+          "w": 263,
+          "h": 28,
+          "tx": "task completion",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            15,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Stat / SUS score",
+        "t": "FRA",
+        "x": 0,
+        "y": 94,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 139,
+          "h": 30,
+          "tx": "64.3 → 88.5",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            11,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 175,
+          "y": 21,
+          "w": 189,
+          "h": 28,
+          "tx": "SUS score",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            9,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Stat / new customers after redesign",
+        "t": "FRA",
+        "x": 408,
+        "y": 94,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 16,
+          "h": 30,
+          "tx": "4",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            1,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 52,
+          "y": 21,
+          "w": 312,
+          "h": 28,
+          "tx": "new customers after redesign",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            28,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       },
+       {
+        "k": "Stat / reusable components",
+        "t": "FRA",
+        "x": 816,
+        "y": 94,
+        "w": 384,
+        "h": 70,
+        "c": [
+         {
+          "k": "Stat",
+          "t": "TEX",
+          "x": 20,
+          "y": 20,
+          "w": 14,
+          "h": 30,
+          "tx": "7",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            1,
+            12
+           ]
+          ]
+         },
+         {
+          "k": "Body",
+          "t": "TEX",
+          "x": 50,
+          "y": 21,
+          "w": 314,
+          "h": 28,
+          "tx": "reusable components",
+          "ar": "W",
+          "va": "T",
+          "sg": [
+           [
+            0,
+            19,
+            7
+           ]
+          ]
+         }
+        ],
+        "f": [
+         {
+          "c": "rgba(211,238,245,0.502)"
+         }
+        ],
+        "r": 4,
+        "clip": 1
+       }
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "outcomes",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP21",
+   "bg": "#e1eef1",
+   "ink": "#1b1b1b",
+   "section": "ep reflection",
+   "root": {
+    "k": "EP21",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Chapter title",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 79,
+      "tx": "Reflection",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        10,
+        4
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "reflection",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP22",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep reflection",
+   "root": {
+    "k": "EP22",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "What I would improve next time",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        30,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Notes to add",
+      "t": "PH",
+      "x": 40,
+      "y": 376,
+      "w": 794,
+      "h": 116,
+      "r": 4,
+      "tx": "Add two or three things you would improve next time",
+      "icon": "text"
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "reflection",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "EP23",
+   "bg": "#ffffff",
+   "ink": "#1b1b1b",
+   "section": "ep reflection",
+   "root": {
+    "k": "EP23",
+    "t": "FRA",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 832,
+    "clip": 1,
+    "c": [
+     {
+      "k": "Label",
+      "t": "TEX",
+      "x": 40,
+      "y": 40,
+      "w": 1200,
+      "h": 60,
+      "tx": "Biggest learning",
+      "ar": "W",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        16,
+        5
+       ]
+      ]
+     },
+     {
+      "k": "Statement",
+      "t": "TEX",
+      "x": 40,
+      "y": 328,
+      "w": 1100,
+      "h": 104,
+      "tx": "Design systems are strongest when they make complex workflows easier to trust.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        78,
+        11
+       ]
+      ]
+     },
+     {
+      "k": "Lead",
+      "t": "TEX",
+      "x": 40,
+      "y": 480,
+      "w": 794,
+      "h": 60,
+      "tx": "Encoding product logic, not just visual consistency, gave\nevery team a shared language for draft, ready and live.",
+      "ar": "H",
+      "va": "T",
+      "sg": [
+       [
+        0,
+        113,
+        8
+       ]
+      ]
+     },
+     {
+      "k": "Section navigation",
+      "t": "NAV",
+      "x": 40,
+      "y": 768,
+      "w": 614,
+      "h": 24,
+      "active": "reflection",
+      "items": [
+       [
+        "context",
+        0,
+        91
+       ],
+       [
+        "research",
+        121,
+        101
+       ],
+       [
+        "design",
+        252,
+        82
+       ],
+       [
+        "outcomes",
+        364,
+        112
+       ],
+       [
+        "reflection",
+        506,
+        108
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

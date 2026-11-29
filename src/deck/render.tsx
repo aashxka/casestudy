@@ -201,6 +201,30 @@ function Icon({ name }: { name: string }) {
   );
 }
 
+/**
+ * An image slot (layer type PH): a dashed tile saying what goes there.
+ * `icon: "text"` marks a slot for words still to be written.
+ */
+function Placeholder({ n }: { n: FNode }) {
+  const small = n.w < 120;
+  return (
+    <div className="placeholder" data-small={small || undefined} style={{ borderRadius: radius(n.r) }}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {n.icon === "text" ? (
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        ) : (
+          <>
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+            <circle cx="9" cy="10" r="1.75" />
+            <path d="M20.5 16l-5-5L5 19.5" />
+          </>
+        )}
+      </svg>
+      {!small && n.tx && <span>{n.tx}</span>}
+    </div>
+  );
+}
+
 /** Section nav: lit item 100 % Medium, the rest 50 % Regular (Figma component 1885:779). */
 function Nav({ plan }: { plan: Plan }) {
   const lit = plan.node.active;
@@ -225,7 +249,7 @@ function Nav({ plan }: { plan: Plan }) {
   }, [from, lit]);
   return (
     <div ref={ref}>
-      {NAV_ITEMS.map(([label, x, w]) => (
+      {(plan.node.items ?? NAV_ITEMS).map(([label, x, w]) => (
         <div
           key={label}
           data-item={label}
@@ -291,6 +315,7 @@ export function PlanView({ plan }: { plan: Plan }) {
   if (n.t === "TEX") inner = <TextBody n={n} />;
   else if (n.t === "NAV") inner = <Nav plan={plan} />;
   else if (n.t === "ICON") inner = <Icon name={n.icon ?? "fail16"} />;
+  else if (n.t === "PH") inner = <Placeholder n={n} />;
   else if (n.t === "IMG")
     inner = (
       <img
