@@ -1,0 +1,382 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+
+/* Inks transition when a kept scene changes surface (e.g. cover → detail). */
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b1b1b;
+}
+
+:root {
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Public Sans", system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+
+  --bubblegum: #ffb5ee;
+  --aubergine: #4c0b3a;
+  --pink: #ffc4fc;
+  --graphite: #1b1b1b;
+  --teal: #0b4846;
+  --mint: #c9f4e4;
+  --placeholder: #eef0ef;
+  --well: #f2f4f3;
+  --fail: #d93a3a;
+
+  --inset: 40px;
+  --margin: 60px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: var(--font-ui);
+  font-feature-settings: "kern";
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--teal);
+}
+
+/* ── Stage ─────────────────────────────────────────── */
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: background-color 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  cursor: default;
+  user-select: none;
+}
+.viewport.is-idle {
+  cursor: none;
+}
+.stage {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  transform-origin: center;
+}
+.backdrop,
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene {
+  color: var(--ink);
+  transition: --ink 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Type tokens (tokens.ts → type) ────────────────── */
+.t-display,
+.t-title,
+.t-heading,
+.t-quote,
+.t-card {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  text-wrap: balance;
+}
+.t-display {
+  font-size: 120px;
+  line-height: 1.01;
+  font-weight: 800;
+  font-variation-settings: "opsz" 96, "wdth" 100;
+}
+.t-title {
+  font-size: 60px;
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+}
+.t-heading {
+  font-size: 40px;
+  line-height: 1.09;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+}
+.t-quote {
+  font-size: 30px;
+  line-height: 1.34;
+  letter-spacing: -0.005em;
+  font-weight: 500;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+}
+.t-card {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 500;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+}
+.t-subtitle {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 510;
+}
+.t-label {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.t-body {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.t-meta {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 510;
+}
+
+/* Headline lines: the mask clips only top and bottom, so a line can still
+   drift sideways in the case study without being cut off. */
+.lines {
+  display: flex;
+  flex-direction: column;
+}
+.line-mask {
+  display: block;
+  clip-path: inset(-0.04em -100vw -0.18em -100vw);
+  padding-bottom: 0.04em;
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Swap: old and new versions share one grid cell, so nothing reflows. */
+.swap {
+  display: grid;
+}
+.swap-cell {
+  grid-area: 1 / 1;
+}
+
+/* ── Chrome ────────────────────────────────────────── */
+.running-label {
+  position: absolute;
+  left: var(--margin);
+  top: 60px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1;
+  z-index: 5;
+  transition: color 0.6s;
+}
+.section-nav {
+  position: absolute;
+  left: var(--inset);
+  bottom: var(--inset);
+  display: flex;
+  gap: 30px;
+  z-index: 5;
+  color: var(--teal);
+}
+.section-nav__item {
+  padding: 6px 9px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  text-transform: lowercase;
+  opacity: 0.16;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.section-nav__item[data-active] {
+  opacity: 1;
+}
+
+/* ── Building blocks ───────────────────────────────── */
+.abs {
+  position: absolute;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.placeholder {
+  background: var(--placeholder);
+  border-radius: 6px;
+}
+.panel {
+  background: var(--placeholder);
+  border-radius: 16px;
+}
+.muted {
+  opacity: 0.5;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px;
+  border-radius: 5px;
+  background: var(--teal);
+  color: var(--mint);
+}
+.card--step {
+  background: var(--mint);
+  color: var(--teal);
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+.card--step.is-key {
+  background: var(--teal);
+  color: var(--mint);
+}
+.card ul {
+  padding-left: 1.2em;
+}
+.card .glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.step-tag {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.table th {
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0 24px 14px 0;
+}
+.table td {
+  padding: 13px 24px 13px 0;
+  vertical-align: top;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.table td:first-child {
+  font-weight: 600;
+}
+.fail-mark {
+  display: block;
+  color: var(--fail);
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.note__leader {
+  flex: 1;
+  height: 1px;
+  margin-top: 12px;
+  background-image: linear-gradient(90deg, currentColor 50%, transparent 0);
+  background-size: 6px 1px;
+  opacity: 0.6;
+}
+.note__dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+a.inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ── Intro timeline rail ───────────────────────────── */
+.rail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rail__line {
+  position: absolute;
+  width: 1px;
+  background-image: linear-gradient(180deg, var(--pink) 50%, transparent 0);
+  background-size: 1px 3px;
+}
+.rail__stop {
+  position: relative;
+}
+.rail__dot {
+  position: absolute;
+  width: 11.5px;
+  height: 11.5px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.rail__label {
+  position: absolute;
+  width: 294px;
+  text-align: right;
+  color: var(--pink);
+}
+.rail__label .year {
+  display: block;
+  margin-top: 18px;
+  font-weight: 400;
+}
+.rail__media {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.rail__media--photo {
+  border-radius: 4.6px;
+  box-shadow: 0 2.2px 4.4px rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .viewport,
+  .section-nav__item {
+    transition-duration: 0.01s;
+  }
+}
