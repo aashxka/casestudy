@@ -1,14 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Deck } from "./deck/Deck";
-import { introSlides } from "./slides/intro";
-import { verdigrisSlides } from "./slides/verdigris";
+import { Audience } from "./deck/Audience";
+import { Presenter } from "./deck/Presenter";
+import { Sheet } from "./deck/Sheet";
 import "./system/theme.css";
 
-const slides = [...introSlides, ...verdigrisSlides];
+/** /            → the deck (share this window)
+ *  /?presenter  → presenter view: notes, next slide, timer, every slide
+ *  /?sheet      → every slide on one page (checking against Figma) */
+const q = new URLSearchParams(location.search);
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Deck slides={slides} />
-  </StrictMode>,
+  <StrictMode>{q.has("presenter") ? <Presenter /> : q.has("sheet") ? <Sheet /> : <Audience />}</StrictMode>,
 );

@@ -1,30 +1,78 @@
-import type { ReactNode } from "react";
-import type { SurfaceId } from "../system/tokens";
+/**
+ * Slide data, generated from the VERDIGRIS Figma file (section "new",
+ * 1870:49704) by scripts/normalize.py. Every number is stage pixels on the
+ * 1280 × 832 Figma frame.
+ */
 
-export type SlideRenderProps = {
-  /** Current build step inside this slide (0 = just arrived). */
-  step: number;
+export type TextStyle = {
+  /** b = Bricolage Grotesque, sf = SF Pro (system font on macOS) */
+  f: "b" | "sf";
+  sz: number;
+  w: number;
+  opsz?: number;
+  /** line height in px; null = normal */
+  lh: number | null;
+  ls?: string;
+  c: string;
+  u?: 1;
+  href?: string;
+  li?: "ORDERED" | "UNORDERED";
 };
 
-export type Chapter = "intro" | "case";
-
-export type SlideDef = {
-  id: string;
-  /** intro travels up (vertical); the case study drifts left (horizontal). */
-  chapter: Chapter;
-  surface: SurfaceId;
-  /**
-   * Consecutive slides with the same scene key SMART-ANIMATE: the scene stays
-   * mounted and only what changed moves. A new key = a CUT.
-   */
-  scene?: string;
-  /** Extra clicks inside the slide (builds). */
-  steps?: number;
-  /** Persistent case-study nav: which section is lit. */
-  section?: SectionId;
-  /** Persistent running label, top-left (intro). */
-  label?: string;
-  render: (props: SlideRenderProps) => ReactNode;
+export type Paint = {
+  c?: string;
+  src?: string;
+  mode?: string;
+  /** Figma imageTransform for CROP: [a, b, tx, c, d, ty] */
+  crop?: number[];
+  o?: number;
 };
 
-export type SectionId = "context" | "problem" | "research" | "pivot" | "solution" | "learnings";
+export type FNode = {
+  /** layer name — smart animate matches on it, like Figma */
+  k: string;
+  /** FRA GRO INS REC ELL TEX NAV IMG ICON VLN */
+  t: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot?: number;
+  o?: number;
+  bm?: string;
+  f?: Paint[];
+  st?: { c: string; w: number | number[]; a: string };
+  r?: number | number[];
+  clip?: 1;
+  sh?: string;
+  blur?: number;
+  bblur?: number;
+  tx?: string;
+  /** text auto-resize: W = hug width, H = fixed width, N = fixed box */
+  ar?: string;
+  ha?: string;
+  va?: string;
+  ps?: number;
+  sg?: [number, number, number][];
+  /** first number of an ordered list */
+  start?: number;
+  /** NAV: lit section */
+  active?: string;
+  src?: string;
+  icon?: string;
+  color?: string;
+  dash?: number;
+  c?: FNode[];
+};
+
+export type SlideData = {
+  /** Figma frame name, e.g. "83.4" */
+  name: string;
+  bg: string;
+  /** colour for chrome drawn over the slide (counter, arrows) */
+  ink: string;
+  section: string;
+  root: FNode;
+};
+
+export type DeckData = { styles: TextStyle[]; slides: SlideData[] };

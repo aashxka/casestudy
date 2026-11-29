@@ -7,7 +7,7 @@
 web
 
 ## Stack
-React (her choice) on Vite + TypeScript, Motion (`motion/react`) for animation, DialKit behind `?tune` (delegated: Vite chosen for a static, offline-capable deck).
+React (her choice) on Vite + TypeScript. Slides are her Figma layers rendered 1:1 from generated data; transitions run on the Web Animations API (delegated: Vite chosen for a static, offline-capable deck).
 
 ## Users
 Aashika presenting her portfolio live to interviewers (Rebecca and Terence; an earlier version was for DoorDash) over a **Zoom / Meet screen share** from a browser tab.
@@ -19,7 +19,7 @@ A case-study presentation that introduces her (background timeline, why design, 
 Keyboard-driven presenting, one person talking over it. The stream is compressed, so motion must read at 15–30 fps.
 
 ## Evidence on Hand
-Slide design and assets: Figma VERDIGRIS file, section 1860:5132 (frames 1–7). Exported images are in `public/media/`. Case-study facts come from her existing deck (Figma Slides "doordash"); invent nothing beyond those.
+Slide design, content and assets: Figma VERDIGRIS file, page "presentaionn", section "new" (1870:49704), 65 frames. Exported images are in `public/deck/`. Invent nothing beyond what the frames say.
 
 ## Product Principles
 - Her Figma frames are the visual authority; the code follows them.
