@@ -651,9 +651,13 @@ ppl = find(s['root'], 'Participants')
 ppl['c'] = [k for k in ppl['c'] if k['k'].startswith('Sitting')]
 # 2026-11-30: back to her black pixel drawing (the cheering one had white paper), and the table stays
 cheer = find(OLD['84']['root'], 'Sitting 1')['f']
+# the four sit centred on the page (her ask, 2026-11-30). They stay inside the row, whose page-colour
+# fill is what `multiply` blends the white paper into: the first one sat 40 px outside it and showed white.
+x0 = min(k['x'] for k in ppl['c'])
+span = max(k['x'] + k['w'] for k in ppl['c']) - x0
 for k in ppl['c']:
     k['f'] = copy.deepcopy(cheer)
-    k['x'] = round(k['x'] - 40, 2)
+    k['x'] = round(k['x'] - x0 + (ppl['w'] - span) / 2, 2)
 VS_SLIDES['84'] = s
 
 # the collage (42, 43) showed a picture of the old light table: it is the live dark table now,
