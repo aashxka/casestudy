@@ -68,6 +68,8 @@ export type FNode = {
   items?: [string, number, number][];
   src?: string;
   icon?: string;
+  /** DS: a live design-system part (DesignSystem.tsx), by name */
+  ds?: string;
   /** VLN / HLN line colour; NAV text colour */
   color?: string;
   dash?: number;

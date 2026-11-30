@@ -653,7 +653,7 @@ button {
 /* Stat cards (results after the redesign): stat + words, padding 24, 24 apart. DESIGN_SYSTEM.md → Components. */
 [data-layer="Result cards"] {
   display: flex;
-  align-items: stretch;      /* the three cards share the tallest one's height */
+  align-items: flex-start;   /* each card hugs its own words (her ask, 2026-11-30) */
   gap: 24px;
   width: 1200px !important;
   height: auto !important;

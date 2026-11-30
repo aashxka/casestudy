@@ -438,7 +438,7 @@ def role_rows(rows, ST, RR):
 
 def title_pages(T, ST, RR, names, title, sub, company, panel, rows, section, sub_box=None):
     """Title page (image panel on the right) → role / team (bottom right). Title and company stay put."""
-    head = text('Title', title, EDGE, EDGE, 580, 236 if len(title) > 30 else 157, ST.add(RR['title_page']))
+    head = text('Title', title, EDGE, EDGE, 580, 157, ST.add(RR['title_page']))      # two lines of 78.48
     comp = text('Company', company, EDGE, 760, 400, 32, ST.add(RR['title_meta']))
     kept = [head, comp]
     if sub:
@@ -450,10 +450,13 @@ def title_pages(T, ST, RR, names, title, sub, company, panel, rows, section, sub
     return a, b
 
 
-s7, s15 = title_pages(V, VS, R, ('7', '15'), 'Chatbot to investigative AI', None, 'Verdigris Technologies',
+# subtitle 24 under the title (her ask, 2026-11-30: 24 between them; Verdigris gets one in the style of EP's)
+SUB_Y = EDGE + 157 + 24
+s7, s15 = title_pages(V, VS, R, ('7', '15'), 'Chatbot to investigative AI',
+                      'Designing a 0-1 AI assistant so data centre technicians can resolve issues faster', 'Verdigris Technologies',
                       '/deck/asset/1-10977.png', [('Role', 'Product Designer, Prototyper'),
                       ('Team', '3 graduate teammates, Head of Product, Developer, CTO'), ('Project', 'Industry Sponsored'),
-                      ('Timeline', '3 months')], 'case studies', (EDGE, 236, 300, 28))
+                      ('Timeline', '3 months')], 'case studies', (EDGE, SUB_Y, 580, 64))
 
 # ── Verdigris: her theme on every slide that stays ───────────────────────
 KEEP = ['9', '16', '17', '18', '20', '19', '21', '22', '79', '80', '81', '83'] + [f'83.{i}' for i in range(1, 9)] + ['84', '85', '39', '41', '42', '43', '44', '23',
@@ -518,6 +521,8 @@ for name in ['16', '17']:
         restyle(b, R['card_body'], VS)
         top = PAD + 31 + 16
         b.update(x=PAD, y=top, w=389 - 2 * PAD, h=CTX_H - top - PAD, va='B')
+        if any('li' in VS.list[i] for _, _, i in b['sg']):
+            b['ps'] = 16          # list items 16 apart (her ask, 2026-11-30)
     row.update(h=CTX_H, y=centre(CTX_H, EDGE))
 
 # 20 · the original chatbot: her frame (on the dark page)
@@ -849,10 +854,10 @@ V_COPY = {
     'Iterate iterate iterate': 'Iterate, iterate, iterate',
     'Our task was to reduce and make the immense amount of information usable, intuitively.':
         'Our task was to reduce the immense amount of information and make it intuitive to use.',
-    'Quickly identify root cause of an issue': 'Quickly identify the root cause of an issue',
+    'Quickly identify root cause of an issue': 'Quickly identify the root cause',
     'Figure out course of action ': 'Figure out a course of action',
     'Perform action expecting success': 'Perform an action, expecting success',
-    'Deciphering what data means is cumbersome': 'Hard to tell what the data means',
+    'Deciphering what data means is cumbersome': 'Hard to read and decipher what the data means',
     'in a large building or data centre, identifying the right course of action is not eeasy':
         'Hard to pick the right action in a large building',
     'MS Human Centered Design + Engineering ': 'MS Human Centered Design + Engineering',
@@ -877,6 +882,22 @@ for name in ['66', '67']:
     lst['h'] = len(kids(lst)) * 48 - 16
     find(root(name), 'Content').update(h=lst['h'], y=centre(lst['h']))
 
+# DS · Design system (her ask, 2026-11-30): the prototype's own parts, live, in a hairline grid — three
+# cells over two, no outer frame (her sketch); each part centred in its cell, 24 in from every edge
+GRID_H = 600
+gy = centre(GRID_H)
+ROW = GRID_H // 2
+rule = lambda k, x, y, w, h: box(k, x, y, w, h, rgba(V['ink'], 0.2))
+part = lambda name, x, y, w: {'k': f'Part / {name}', 't': 'DS', 'ds': name, 'x': x + PAD, 'y': y + PAD, 'w': w - 2 * PAD, 'h': ROW - 2 * PAD}
+VS_SLIDES['DS'] = slide('DS', V['light'], V['ink'], 'design', [
+    text('Label', 'Design system', EDGE, EDGE, 1200, 60, VS.add(R['heading'])),
+    rule('Rule / middle', EDGE, gy + ROW, 1200, 1),
+    rule('Rule / top 1', EDGE + 400, gy, 1, ROW), rule('Rule / top 2', EDGE + 800, gy, 1, ROW),
+    rule('Rule / bottom', EDGE + 600, gy + ROW, 1, ROW),
+    part('thinking', EDGE, gy, 400), part('investigate', EDGE + 400, gy, 400), part('cause', EDGE + 800, gy, 400),
+    part('composer', EDGE, gy + ROW, 600), part('simulate', EDGE + 600, gy + ROW, 600),
+    nav('design', V, False)])
+
 # prototype (48): a divider whose title opens the live prototype
 # results (64): the stat cards are dark (padding in theme.css); words 24 / 32 like every card (2026-11-30)
 for c in kids(find(root('64'), 'Result cards')):
@@ -885,6 +906,7 @@ for c in kids(find(root('64'), 'Result cards')):
 # 85, 44 statements, 39 notes, 62, 66, 67 lists: recoloured by theme()
 
 ORDER = ['1', '2', '4', '13', '14', '7', '15'] + KEEP
+ORDER.insert(ORDER.index('48') + 1, 'DS')       # after Prototype (show #41)
 built = {'1': s1, '2': s2, '4': s4, '13': s13, '14': s14, '7': s7, '15': s15, **VS_SLIDES}
 # every nav: ink on the pale pages, the accent on the dark ones (theme() sets it; this keeps it true for rebuilt slides)
 for s in built.values():
@@ -974,7 +996,7 @@ slides['165'], slides['166'] = title_pages(
     EP, ES, E, ('165', '166'), 'Improved product creation workflow',
     'Redesigning a core merchandising flow for speed, reliability and growth.', 'Elastic Path',
     '/deck/asset/18-19195.png', [('Role', 'End-to-end UX Researcher and Designer'), ('Team', 'PM, Developers, Tech Lead'),
-                                 ('Platform', 'B2B Commerce SaaS'), ('Timeline', '3 months')], 'ep title', (EDGE, 314, 467, 68))
+                                 ('Platform', 'B2B Commerce SaaS'), ('Timeline', '3 months')], 'ep title', (EDGE, SUB_Y, 467, 64))
 for s in (slides['165'], slides['166']):
     s['section'] = 'ep title'
 

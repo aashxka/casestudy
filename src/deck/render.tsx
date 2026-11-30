@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { FNode, Paint, TextStyle } from "./types";
 import { styles } from "./slides";
+import { DesignSystemPart } from "./DesignSystem";
 
 /**
  * Renders Figma nodes 1:1 on the 1280 × 832 stage. Every layer is absolutely
@@ -331,6 +332,7 @@ export function PlanView({ plan }: { plan: Plan }) {
   else if (n.t === "NAV") inner = <Nav plan={plan} />;
   else if (n.t === "ICON") inner = <Icon name={n.icon ?? "fail16"} />;
   else if (n.t === "PH") inner = <Placeholder n={n} />;
+  else if (n.t === "DS") inner = <DesignSystemPart name={n.ds ?? ""} />;
   else if (n.t === "IMG")
     inner = (
       <img

@@ -1,0 +1,139 @@
+/* ─────────────────────────────────────────────────────────
+ * The Verdigris design-system parts on the "Design system" slide.
+ * Values are the prototype's (verdigris-demo app/globals.css and its
+ * components), so the parts look as they do in the product. Type is
+ * the deck's SF Pro in place of the product's Inter.
+ * ───────────────────────────────────────────────────────── */
+.vds {
+  --vg: #0fc8c3;
+  --vg-ink: #007571;
+  --vg-50: #ecfbfa;
+  --vg-border: #abecea;
+  --fg: #09090b;
+  --fg-2: #27272a;
+  --fg-3: #52525b;
+  --muted: #71717b;
+  --subtle: #9f9fa9;
+  --border: #e4e4e7;
+  --secondary: #f4f4f5;
+  --red: #ff6361;
+  --red-ink: #e7000b;
+  --red-bg: #fff0f0;
+  --ease-reveal: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  font-family: var(--font-ui);
+  color: var(--fg);
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  -webkit-font-smoothing: antialiased;
+}
+.vds * { box-sizing: border-box; }
+.vds .mono { font-family: ui-monospace, "SF Mono", monospace; font-variant-numeric: tabular-nums; }
+.vds .tab { font-variant-numeric: tabular-nums; }
+
+/* Badges (DS Badge): 22 tall, r6, 12 / 500 */
+.vds .badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; transition: background-color 300ms var(--ease-standard), color 300ms var(--ease-standard); }
+.vds .badge.danger { background: var(--red-bg); color: var(--red-ink); }
+.vds .badge.warning { background: #fff4d6; color: #8a5a00; }
+.vds .badge.teal { background: var(--vg-50); color: var(--vg-ink); }
+
+/* Search loader: generative-loaders "matrix", each dot in the ring's teal → blue → green */
+.vds .matrix { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); place-items: center; flex-shrink: 0; }
+.vds .matrix i { display: block; border-radius: 50%; animation: vds-matrix 1.2s ease-in-out infinite; }
+@keyframes vds-matrix { 0%, 100% { opacity: 0.22; transform: scale(0.48); } 48% { opacity: 1; transform: scale(1); } }
+
+/* ── 1 · Show thinking: the investigation trace, one step at a time ── */
+.vds-thinking { width: 352px; display: flex; flex-direction: column; gap: 16px; }
+.vds-thinking h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+.vds-thinking ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vds-thinking li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 12px; padding-bottom: 12px; position: relative; opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease-reveal), transform 400ms var(--ease-reveal); }
+.vds-thinking li:last-child { padding-bottom: 0; }
+.vds-thinking li.in { opacity: 1; transform: none; }
+.vds-thinking .rail { position: absolute; left: 4px; top: 24px; bottom: -24px; width: 2px; border-radius: 1px; background: var(--border); }
+.vds-thinking li:last-child .rail { display: none; }
+.vds-thinking .dot { position: absolute; left: 0; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--vg); box-shadow: 0 0 0 3px #e1eef1; }
+.vds-thinking article { grid-column: 2; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.vds-thinking .t { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 22px; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vds-thinking .t.live { color: var(--muted); }
+.vds-thinking .time { font-size: 13px; line-height: 20px; color: var(--muted); }
+
+/* ── 2 · Investigate with AI (1251:107): ring at rest, conic sweep while loading ── */
+@property --vds-sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.vds-investigate { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; height: 34px; border: 0; padding: 0; overflow: hidden; border-radius: 8px; background: #fff; font: inherit; transform: scale(1.5);
+  transition: width 300ms var(--ease-reveal);
+  filter: drop-shadow(-1px 0 1.5px rgba(0, 0, 0, 0.06)) drop-shadow(-12px 0 16px rgba(0, 0, 0, 0.08)); }
+.vds-investigate .label { position: absolute; white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--vg-ink); transition: opacity 300ms var(--ease-reveal), transform 300ms var(--ease-reveal); }
+.vds-investigate .label.out-up { opacity: 0; transform: translateY(-6px); }
+.vds-investigate .label.out-down { opacity: 0; transform: translateY(6px); }
+.vds-investigate .ring { position: absolute; inset: 0; z-index: 1; border: 2px solid transparent; border-radius: inherit; pointer-events: none; background-origin: border-box; background-clip: border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); transition: opacity 200ms; }
+.vds-investigate .rest { background: linear-gradient(90deg, #0fc8c3 0%, #00a7bb 4.17%, #0086ae 28.365%, #0065a5 57.692%, #85da7b 91.67%, #44d4a5 95.83%, #0fc8c3 100%); }
+.vds-investigate .sweep { background: conic-gradient(from calc(var(--vds-sweep) + 270deg), #0fc8c3 0%, #00a7bb 4.17%, #0086ae 8.33%, #0065a5 12.5%, #10539d 14.585%, #214196 16.67%, #374193 20.836%, #4c428f 25.003%, #784288 33.335%, #a44381 41.668%, #d0447a 50%, #9f658c 62.5%, #6f869f 75%, #3fa7b1 87.5%, #27b7ba 93.75%, #0fc8c3 100%);
+  animation: vds-sweep 1.6s linear infinite; }
+@keyframes vds-sweep { to { --vds-sweep: 360deg; } }
+
+/* ── 3 · The selected root-cause tile: accent border + soft verdigris glow ── */
+.vds-cause { width: 352px; border: 1px solid var(--vg-border); border-radius: 10px; background: #fff; padding: 20px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--vg) 12%, transparent), 0 0 16px 2px color-mix(in oklab, var(--vg) 26%, transparent);
+  display: flex; flex-direction: column; gap: 8px; }
+.vds-cause header { display: flex; align-items: flex-start; gap: 12px; }
+.vds-cause .rank { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; background: var(--secondary); color: #18181b; font-size: 13px; font-weight: 500; line-height: 16px; }
+.vds-cause h4 { margin: 0; flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 24px; text-wrap: pretty; }
+.vds-cause p { margin: 0; font-size: 14px; line-height: 22px; color: var(--fg-3); text-wrap: pretty; }
+.vds-cause .odds { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border); display: grid; gap: 4px; }
+.vds-cause .fig { font-size: 24px; font-weight: 600; line-height: 28px; }
+.vds-cause .fig .now { color: var(--red-ink); }
+.vds-cause .fig .arrow { color: var(--subtle); font-weight: 400; margin: 0 6px; }
+.vds-cause .fig .after { color: var(--vg-ink); }
+.vds-cause .line { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── 4 · The chat box while it searches: Border Beam in the colour foundation's teal → purple ── */
+@property --vds-beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.vds-composer { position: relative; width: 552px; }
+.vds-composer .field { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05); }
+.vds-composer .status { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.vds-composer .stop { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; }
+.vds-composer .stop i { width: 10px; height: 10px; border-radius: 2.5px; background: var(--subtle); }
+/* the beam: a bright arc travelling the border, and its bloom outside */
+.vds-composer .beam, .vds-composer .bloom { position: absolute; inset: -1px; border-radius: 9px; pointer-events: none; animation: vds-beam 2.4s linear infinite; }
+.vds-composer .beam { z-index: 2; padding: 1.5px;
+  background: conic-gradient(from var(--vds-beam), transparent 0%, transparent 58%, oklch(0.753 0.128 191.6) 66%, oklch(0.64 0.13 216) 70%, oklch(0.52 0.14 240.5) 74%, oklch(0.41 0.15 264.9) 78%, oklch(0.39 0.16 313) 81%, transparent 84%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.vds-composer .bloom { z-index: 0; inset: -4px; border-radius: 12px;
+  background: conic-gradient(from var(--vds-beam), transparent 0%, transparent 60%, oklch(0.753 0.128 191.6 / 0.5) 68%, oklch(0.52 0.14 240.5 / 0.6) 72%, transparent 80%, transparent 100%);
+  filter: blur(6px); }
+@keyframes vds-beam { to { --vds-beam: 360deg; } }
+
+/* ── 5 · Simulate (What-if 1560:5036): Now / After, and the lever that lowers the odds ── */
+.vds-sim { width: 552px; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: #fff; display: flex; flex-direction: column; gap: 24px; }
+.vds-sim .boxes { display: flex; gap: 8px; }
+.vds-sim .box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.vds-sim .box .k { font-size: 13px; font-weight: 500; line-height: 20px; color: var(--muted); }
+.vds-sim .box .k.on { color: var(--fg); }
+.vds-sim .box .v { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.vds-sim .num { font-size: 32px; font-weight: 600; line-height: 36px; transition: color 300ms; }
+.vds-sim .num.High { color: var(--red); }
+.vds-sim .num.Medium { color: #8a5a00; }
+.vds-sim .num.Low { color: var(--vg-ink); }
+.vds-sim .chips { display: flex; gap: 6px; }
+.vds-sim .lever { display: flex; flex-direction: column; gap: 12px; }
+.vds-sim .lever h5 { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; }
+.vds-sim .row { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; }
+.vds-sim .row .name { flex: 1; font-weight: 500; color: var(--fg-2); }
+.vds-sim .row .val { color: var(--vg-ink); transition: color 200ms; }
+.vds-sim .row .val.zero { color: var(--fg); }
+.vds-sim .track { position: relative; height: 16px; width: 485px; margin-top: 8px; }
+.vds-sim .track .bar, .vds-sim .track .fill { position: absolute; left: 0; top: 6px; height: 4px; border-radius: 2px; }
+.vds-sim .track .bar { width: 485px; background: var(--secondary); }
+.vds-sim .track .fill { background: var(--vg-ink); transition: width 520ms cubic-bezier(0.2, 0.9, 0.25, 1.06); }
+.vds-sim .track .tick { position: absolute; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: #d4d4d8; }
+.vds-sim .track .knob { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1.5px solid var(--vg-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 520ms cubic-bezier(0.2, 0.9, 0.25, 1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vds .matrix i, .vds-investigate .sweep, .vds-composer .beam, .vds-composer .bloom { animation: none; }
+}
