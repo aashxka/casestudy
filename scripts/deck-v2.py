@@ -63,7 +63,7 @@ def roles(T):
     return {
         'chapter': dict(f='b', sz=72, w=600, lh=78.48, ls='-0.02em', c=a, opsz=14),
         'title_page': dict(f='b', sz=72, w=500, lh=78.48, ls='-0.02em', c=a, opsz=14),
-        'title_sub': dict(f='sf', sz=24, w=510, lh=34, c=a),
+        'title_sub': dict(f='sf', sz=24, w=400, lh=32, c=a),          # regular (her ask, 2026-11-30)
         'title_meta': dict(f='sf', sz=24, w=400, lh=32, c=a),
         'role_label': dict(f='sf', sz=20, w=510, lh=28, c=rgba(a, 0.7)),
         'role_value': dict(f='sf', sz=20, w=510, lh=28, c=a),
