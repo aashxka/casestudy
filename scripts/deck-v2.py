@@ -788,7 +788,12 @@ for name in ['63', '54', '55', '56', '57', '58', '59']:
 
 # user goals → user pains (her 163, 164): the heading that is not lit sits at 24 %; cards 24 apart
 # 2026-11-30: pains use the goals' card size (her ask), words 24 / 32 up to three lines under the icon
-GOALS_W = conv(next(c for c in RAW['163']['c'] if c['n'] == 'Frame 35'), '163', VS)['w']
+# her words (dictated 2026-11-30; she confirmed the goals one opens "They wanted", the pains one "Technicians struggle")
+USER_GOALS_LEAD = ('They wanted a quick way to find the root cause, decide what action to take, do it with '
+                   'confidence, and clearly hand off what’s done and what’s still pending.')
+USER_PAINS_LEAD = ('Technicians struggle to quickly interpret complex data, decide the right next action in '
+                   'large facilities, and hand off or reuse past fixes effectively.')
+GOALS_W =conv(next(c for c in RAW['163']['c'] if c['n'] == 'Frame 35'), '163', VS)['w']
 for name, frame_ in [('163', '163'), ('164', '164')]:
     fr = RAW[frame_]
     group = conv(next(c for c in fr['c'] if c['n'] == 'Frame 35'), frame_, VS)
@@ -814,10 +819,21 @@ for name, frame_ in [('163', '163'), ('164', '164')]:
     # the cards sit loose on the page (not in one group), so going goals → pains they swap
     # (crossfade) instead of one group morphing into the other
     shift(cards_, 1240 - gw, centre(gh, EDGE))
-    goals = text('User Goals', 'User goals', EDGE, EDGE, 600, 60, VS.add(R['heading']))
-    pains = text('User Pains', 'User pains', EDGE, EDGE + 60 + 16, 600, 60, VS.add(R['heading']))
-    (pains if name == '163' else goals)['o'] = 0.24
-    VS_SLIDES[name] = slide(name, V['light'], V['ink'], 'design', [goals, pains, *cards_, nav('design', V, False)])
+    # 2026-11-30 (her ask): a lead under each heading, 16 below it; 48 between the goals and pains blocks;
+    # the block not lit (heading AND lead) sits at 24 %. The column stops 48 short of the cards.
+    col_w = round(1240 - gw - 48 - EDGE, 2)
+    y = EDGE
+    left = []
+    for key, head, lead, n_lines in [('User Goals', 'User goals', USER_GOALS_LEAD, 4),
+                                     ('User Pains', 'User pains', USER_PAINS_LEAD, 4)]:
+        h_ = text(key, head, EDGE, y, col_w, 60, VS.add(R['heading']))
+        l_ = text(f'{key} lead', lead, EDGE, y + 60 + 16, col_w, 32 * n_lines, VS.add(R['lead']))
+        lit = (key == 'User Goals') == (name == '163')
+        if not lit:
+            h_['o'] = l_['o'] = 0.24
+        left += [h_, l_]
+        y = l_['y'] + l_['h'] + 48
+    VS_SLIDES[name] = slide(name, V['light'], V['ink'], 'design', [*left, *cards_, nav('design', V, False)])
 
 # ── copy (her round 2: clarify, fix spelling and stray words; nothing she claims changes) ──
 def fix_copy(slides_, fixes, ST):
@@ -1099,6 +1115,10 @@ for name in ['172', '173']:
             restyle(t, E['pill'], ES)
             t.update(x=0, y=0, w=n['w'], h=n['h'], ha='C', va='C')
     rings = next(n for n in nodes if n['k'] == 'Rings')
+    if name == '173':
+        # 2026-11-30 (her ask): the core takes the light fill of this slide's pills
+        pill = next(n for n in nodes if n['k'].startswith('Source / '))
+        next(k for k in rings['c'] if k['k'] == 'Core')['f'] = copy.deepcopy(pill['f'])
     dx = 297.5 - rings['x']
     shift(nodes, dx, 0)
     shift(nodes, 0, centre(592, EDGE) - 68)

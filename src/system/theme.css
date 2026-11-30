@@ -709,6 +709,8 @@ button {
 
 /* Keep moving rails and scaled cards inside the same safe area as slide content. */
 [data-layer="clip"] { clip-path: inset(40px); }
+/* Her exception (DESIGN_SYSTEM.md → Canvas): the Elastic Path purse drawing runs off the right edge (2026-11-30: 0 px). */
+[data-layer="clip"]:has([data-layer="Purse"]) { clip-path: inset(40px 0 40px 40px); }
 
 /* ── Image placeholders (layer type PH) ────────────────
    A dashed tile saying which image goes there, until she drops the real one in. */
