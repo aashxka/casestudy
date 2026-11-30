@@ -47,66 +47,54 @@ there gives you this file back with your edits.
 [Click a card — it opens that case study. Each one ends on Thank you, and the next click comes back here.]
 
 ## 7 · Chatbot to investigative AI
-- The plan: a little **context**, what we **learned**, then the **pivot** and the **design** that came out of it.
+- Imagine you’re on shift at a data centre and an alert comes in about the backup power system. You need to decide what to check and whether to escalate it. Verdigris had built a chatbot to help. Our project started by watching what happened when technicians actually tried to use it.
 
 ## 15 · Role and team
 ⏱ 20 s
-- A **three-month** project with **three other master's students**, who mostly focused on research.
-- I contributed to **usability research** and owned **product design and React prototyping** as the scope grew.
-- We worked remotely with the **CTO, Head of Product and a developer**.
+- I worked on this for three months with three other master’s students. I helped recruit participants and run usability sessions. As the project grew, I took on the product design and built the working prototype in React. We worked remotely with Verdigris’s CTO, Head of Product and a developer.
 
 ## 9 · Context
-- So, a little context on Verdigris first.
+- Let me put you in the technician’s shoes for a minute.
 
 ## 16 · Company, users, scope
 ⏱ 25 s
-- Verdigris helps teams **monitor electrical equipment** — in places like data centres, a failure can **interrupt operations**.
-- We focused on **technicians investigating equipment issues**.
-- It started as a usability study and grew into **designing and building** the new assistant.
+- Verdigris monitors electrical equipment in buildings like data centres. A technician might be responsible for a whole facility. When equipment behaves unusually, they have to work out what changed, how urgent it is and what they can safely do next.
 
 ## 17 · Impact
-- The work helped shape a **product pivot** — the assistant is now in **founder's beta** with existing customers.
-- I added **24 new design-system components**.
-→ But first, here's how we got there.
+- The work helped shape the product pivot. The assistant went into founder’s beta with existing customers, and I contributed 24 components to the design system. To explain how we got there, I want to show you what a technician saw at the start.
 
 ## 18 · Problem space
-[Divider — advance.]
+[Advance to the original chatbot.]
 
 ## 20 · The original chatbot (FDD Copilot)
 ⏱ 15 s
-- Verdigris had prototyped an **AI chatbot** to make technicians' workflows easier — this is it: ask about the equipment, get an explanation back.
-→ Here's how their Head of Product framed the need.
+- This is the first version. You could ask a question about your equipment and get back an explanation. On paper, that sounded like a good way to make dense equipment data easier to use.
 
 ## 19 · Quote: Jimit Shah, Head of Product
 ⏱ 20 s
-- His framing: technicians don't want to analyse charts — **they want the building to run efficiently**.
+- When we spoke to Jimit, the Head of Product, he put it in terms of the technician’s actual job. They want to keep the building running efficiently. Working through charts is one of the things they have to do to get there.
 
 ## 21 · Business goals
 ⏱ 25 s
-- Verdigris wanted **faster fault resolution**, **differentiation**, **more adoption**, and AI customers could **trust**.
-- So we asked: can the chatbot support **day-to-day work**? Can technicians **understand** the response, **check its source**, and **take a next step**?
+- Verdigris wanted to help customers resolve faults faster and give them a reason to adopt the AI. For the study, we turned that into something we could observe. After reading the answer, could someone check where it came from and decide what to do?
 
 ## 22 · Process
-- The original plan: **test the chatbot** and hand over **usability recommendations**.
+- Our original plan was to test the chatbot and hand back usability recommendations.
 
 ## 79 · Competitor analysis
 ⏱ 20 s (79–81)
-- For research we combined three things. First, how **other tools support investigations** — directions to explore.
+- I started by looking at how other tools helped people investigate an issue. I paid attention to what they showed first and how someone got from the issue to the evidence.
 
 ## 80 · Secondary research
-- Then **secondary research** — cognitive load in chatbot responses and AI design playbooks.
+- We also looked at research on cognitive load and AI interaction patterns. That gave us a few ideas about what might be making the responses harder to use.
 
 ## 81 · Usability testing
-- And **usability testing**, to see where people actually got stuck.
-- We still had to work out what made sense for someone **troubleshooting physical equipment**.
-[Next click shows the results, then a short run plays by itself (~3 s): the participants walk off. Keep talking over it.]
+- Then we put the chatbot in front of people who troubleshoot equipment. I wanted to see what they did when they had a real task to work through.
 
 ## 83 · Criteria and results (plays by itself)
 ⏱ 40 s — plays by itself, keep talking
-- We tested with **nine participants** across HVAC and data-centre operations, recruited through LinkedIn, Reddit and Facebook ads. I helped with **recruitment and testing**.
-- Our criteria: know **where to start**, understand a **next step**, **check the evidence**, **recover** when unsure.
-- The chatbot **fell short across all of them**. **8 of 9** couldn't scan the response well enough to act. **All 9** wanted the next step named and asked **where the answer came from**.
-[Don't read every row. Have the task and participant breakdown ready if asked.]
+- We tested with nine people across HVAC and data-centre operations. Eight struggled to scan the response well enough to act. All nine wanted the next step spelled out and asked where the answer came from. That was the moment we started questioning how much of the investigation the chatbot was leaving to the technician.
+[Keep speaking as the results animate.]
 
 ## 83.1
 = 83
@@ -133,115 +121,80 @@ there gives you this file back with your edits.
 = 83
 
 ## 84 · What the results meant
-- A small study, but a **clear pattern** and a direction to explore.
-- The opportunity: make **interpretation easier** — what might be happening, what supports it, what to check next.
+- They had an explanation on screen. They still had to work out what evidence backed it up and what they should check first. That gap kept coming up across the sessions.
 
 ## 85 · The chatbot didn't fit their workflow.
 ⏱ 15 s
-- We went in expecting to recommend **usability fixes**. The problems went **beyond the interface**.
+- I went in expecting to recommend changes to the chatbot. After the sessions, I wanted to revisit how the investigation started.
 
 ## 39 · The chatbot, annotated
 ⏱ 25 s
-- It asked technicians to **leave their workflow**, **work out a prompt**, and translate a long answer back into the equipment problem.
-- Even with an explanation, they still had to figure out **what it meant and what to do**.
+- Here’s what we were asking someone to do. Leave the alert, turn an equipment problem into a prompt, read the response, then bring it all back to the original issue. Every one of those steps happened while they were trying to figure out what was wrong.
 
 ## 41 · Criteria and results
-- So I questioned the **starting point**.
-- The technician **already has an alert** and an equipment problem.
-- The chatbot made them turn that into a **question**, then **interpret** the answer and bring it back.
-- Shorter answers and better citations would help, but they **wouldn't close that gap**.
+- I went back to the alert. Verdigris already knew which piece of equipment was involved and what had triggered the alert. Could we carry that context into the investigation and give the technician somewhere concrete to begin?
 
 ## 42 · How other tools do it
 ⏱ 10 s
-- I looked at **Datadog, Rootly and AWS** — how they connect an **issue → evidence → next action**. That relationship is what I adapted.
+- I looked at Datadog, Rootly and AWS. The pattern I took from them was the short distance between an issue, its evidence and the next action.
 
 ## 43 · AI UX patterns
 ⏱ 10 s
-- And **AI interface patterns** — which made me question whether using AI has to **start with a conversation**.
-- There were other ways to bring the same capability **into the task**.
+- That also changed how I thought about chat. It made sense for follow-up questions once someone had a starting point and knew what they wanted to ask.
 
 ## 44 · How might we
 ⏱ 25 s
-- That led to the pivot: **how might we help someone move from an alert to an informed next step — inside the workflow they already use?**
-- Hypothesis: an assistant that has the **alert context**, organised around **causes, evidence and next steps**.
+- So I brought the team a different question. How could we help someone go from an alert to an informed next step inside the workflow they already use? I proposed an assistant that starts with the alert and organizes the investigation around possible causes, evidence and next steps.
 
 ## 23 · Process, with the pivot
-- That changed the plan: there was a **bigger interaction problem** to explore.
-- We added the **pivot and co-design**, and expanded the scope to **product design and prototyping**.
-→ Into design.
+- That changed the scope. We took the idea into co-design with Verdigris, and I developed it into a working prototype we could put back in front of technicians.
 
 ## 45 · Design
-[Divider — advance.]
+[Advance to the design principles.]
 
 ## 46 · Design principles
 ⏱ 25 s
-- **Start with the task.** **Keep people in control.** **Don't show every detail at once.** **Make the evidence easy to check.**
-- The balance: keep the first view **simple**, but give enough to **question the suggestion**.
+- I wanted the first view to give a technician a place to start without asking them to read everything. The evidence needed to be close enough to check, and the technician needed to decide what to do with it.
 
 ## 47 · Co-design
 ⏱ 30 s
-- We didn't know the domain well enough to design alone — so we brought the **hypothesis and an empty journey map** into co-design with people who knew the work.
-- I showed where the chatbot fell short and proposed a **different interaction model**. Co-design let stakeholders **shape it with us** and built **agreement around the pivot**.
+- We brought an empty journey map into co-design because we needed people who knew the domain to show us what happened between receiving an alert and closing it. I shared where people got stuck in testing and used the map to discuss where the assistant could help.
 
 ## 163 · User goals
 ⏱ 20 s
-- What came out of co-design, starting with what technicians are trying to do:
-- **Quickly identify the root cause** of an issue, **figure out a course of action**, **perform an action expecting success**, and **communicate** what's been done and what's pending.
-[Next click lights up user pains.]
+- The investigation continues after someone finds a possible cause. They have to choose a response, act on it and tell the next person what’s been done and what’s still open.
 
 ## 164 · User pains
 ⏱ 20 s
-- And what gets in the way:
-- **Deciphering what the data means** is cumbersome.
-- In a large building or data centre, **identifying the right course of action** isn't easy.
-- Figuring out whether the **same issue was resolved before**, and **handoff**, are tricky.
-→ That's what the prototype is built around.
+- That last part can be difficult when the data is spread out or someone has to find out how the same issue was handled last time. I used those moments to decide what to build into the prototype. Let me show you one investigation.
 
 ## 48 · Prototype — live demo
 ⏱ 3 min 45 s — live demo
-[Click "Prototype" — it opens full screen. "Go back to slides" is bottom-left.]
-[0:00 · Open the critical UPS alert → Investigate with AI]
-- The chatbot made them work out what to ask. The new assistant **starts from the alert** they're already looking at — **causes, evidence, next steps**.
-- This alert is about the **UPS — the backup power system**.
-[0:45 · Possible-cause cards]
-- Organised into **possible causes**: the suggestion, a short explanation, the supporting data. Still **hypotheses** — but a clearer place to start.
-[1:10 · Show thinking → inspect the evidence → close]
-- To check a suggestion I can go deeper. The first view stays **scannable** — an explanation alone **doesn't make the AI correct**.
-[1:35 · One simulation + recommended actions]
-- I can explore a next step and compare the scenario. The **percentages are prototype examples**, not validated predictions. **Nothing changes the equipment** automatically.
-[2:15 · Related issues]
-- Similar issues add context — **similar isn't the same cause**, but it's something else to check.
-[2:40 · Log → preview Handoff (don't send)]
-- The **log** keeps the investigation together. The **handoff** drafts a summary for the next shift, reviewed before it's shared.
-[3:10 · Point to chat → Go back to slides]
-- **Chat is still there** for follow-ups — just not the only way in. I also cut next steps down to **one recommendation**, alternatives on demand.
-[If it stalls, explain the flow from the slides. Don't debug live.]
+[Open Prototype. Choose the critical UPS alert, then Investigate with AI.]
+- I’m the technician on shift, and I’ve just opened an alert about our backup power system. The assistant already has the alert context, so I can start with a few possible causes.
+[Open a cause and show its evidence.]
+- Before I follow this suggestion, I want to know why it’s here. I can open the evidence from the card and see what supports that cause.
+[Explore one simulation and show the recommended action.]
+- If I’m considering this next step, I can explore a scenario first. These numbers are examples for the demo. The technician decides what action to take on the equipment.
+[Open Related issues, then Log. Preview Handoff.]
+- I can look at what happened the last time a similar alert came in. If my shift ends here, I can review a draft for the next technician with what I checked and what’s still open.
+[Point out chat for follow-up questions, then choose Go back to slides.]
 
 ## 61 · Where AI belongs
 ⏱ 30 s
-- AI is useful for **bringing information together**, suggesting causes and drafting summaries — the technician still **checks the evidence and decides**.
-- Permissions, thresholds and navigation **don't need an LLM**.
-- The prototype shows the interaction — it **doesn't establish diagnostic accuracy**.
-[The * on this slide has no footnote yet — be ready if asked.]
+- I used AI for the parts where it could help pull information together. It can suggest a cause, surface supporting data and draft a handoff. Permissions and alert thresholds can stay rule-based. This prototype let us test how people worked through the investigation. Measuring diagnostic accuracy would take a separate study.
 
 ## 62 · Trade-offs
 ⏱ 30 s
-- The main trade-off was **structure vs. flexibility**: a clearer starting point, but **chat kept** for follow-ups.
-- **Detail on demand** keeps the first view light — but uncertainty still has to stay **visible**.
-- In three months I focused on **one investigation journey**: evidence and next steps before expanding simulation.
+- The trade-off was how much structure to give the technician. A small set of possible causes gets them started, and chat gives them space to follow a different lead. I kept the first view short and kept the evidence close so someone could question a suggestion before acting.
 
 ## 50 · Concept iterations
 ⏱ 30 s
-- From co-design: we moved away from a **contextual chatbot** — still too **open-ended**.
-- And from a **standalone alert app** — it **pulled the investigation out of the workflow** and missed the business goals.
-- We landed on an **assistant inside the alert**, with more structure.
+- We tried a chatbot with more context first, but the technician still had to decide what to ask. We also explored a separate app for alerts, which added a place to go during an investigation. Putting the assistant inside the alert let us carry the context forward and give people a more concrete starting point.
 
 ## 51 · Design iterations
 ⏱ 25 s
-- The first directions showed how easily this becomes **another wall of information**.
-- I worked back from what the technician needs **first** — less content, detail on demand.
-- Using their design system still meant decisions about **hierarchy** — what you notice first, how close the **evidence sits to the claim**. I added **24 components**, including **loading states**, and building in **React** let me judge the flow, not just static screens.
-[Point to the difference in hierarchy and density.]
+- My early screens showed too much at once. I pulled the suggested cause and its supporting evidence closer together, then moved the deeper explanation behind a disclosure. Building in React let me feel what it was like to go back and forth between those views. I added 24 components to support the redesign, including loading states.
 
 ## 54 · Investigate within the alert (hidden)
 [Hidden slide.]
@@ -265,156 +218,132 @@ there gives you this file back with your edits.
 
 ## 63 · Usability test after redesign
 ⏱ 15 s
-- Then we **tested the redesigned journey**: could people connect a possible cause to its **evidence** and work out a **next step** — not just whether they liked it.
+- We took the redesigned journey back into testing. I wanted to see if someone could connect a possible cause to its evidence and find something they could do next on their own.
 
 ## 64 · Results: 3 of 3
 ⏱ 35 s
-- All **three** follow-up participants identified the root cause, trusted the evidence and found next steps **independently**.
-- But **confidence in those steps varied** — understanding isn't the same as feeling ready to act.
-- With three people it's a **promising signal, not proof**. The task had a defined correct cause; we **didn't validate the model**.
+- All three follow-up participants found the intended cause, trusted the evidence they saw and identified a next step independently. Their confidence in taking that step still varied. That gave me a much more specific question for another round. What would someone need to see before they felt comfortable acting?
 
 ## 65 · Learnings and next steps
-[Divider — advance.]
+[Advance to next steps.]
 
 ## 66 · What I would do next
 ⏱ 30 s
-- Test **realistic scenarios** — missing data, or none of the suggested causes being right — in a controlled setting first. Test the **model**, not just the interface.
-- Measure **time to a verified diagnosis**, appropriate next actions, and **handoff completeness**.
-- Watch **where people fall back to chat**.
+- I’d test scenarios where the data is incomplete or the right cause is missing from the suggestions. I’d look at time to a verified diagnosis, whether the next action was appropriate and whether the next shift could pick up the handoff. I’d also watch when someone reaches for chat, because that could show where the guided steps stop helping.
 
 ## 67 · What I learned
 ⏱ 30 s
-- People can **understand an AI answer and still struggle to use it** — the **workflow** changes its value.
-- Following that problem took this from a usability study to a **redesign and a working prototype**.
-- Next time I'd test the move from **understanding → choosing an action** earlier.
+- I started this project asking why people struggled to read the chatbot’s answers. I came out asking what someone needed in order to make a decision about a piece of equipment. That changed where we put the assistant, what we showed first and what we tested. If I did it again, I’d test the point where someone commits to a next step much earlier.
 
 ## 68 · Thank you for listening!
-- Thank you, Rebecca and Terence.
-- Happy to go deeper on the **pivot**, the **interaction decisions**, or how I **used AI to design and build** the prototype.
-[Pause — let them choose. The next click goes back to the case-study cards.]
+- Thanks, Rebecca and Terence. I’m happy to go back into the prototype or talk through how I worked with the team to change the direction of the project.
+[Pause for questions.]
 
 ## 165 · Improved product creation workflow
 ⏱ 15 s
-- My second case study is from **Elastic Path**, a B2B e-commerce platform where merchandisers create products and publish them to storefronts.
-- **Redesigning a core merchandising flow** for speed, reliability and growth — and it **shipped**.
+- This project started with a toggle. A merchandiser could mark a product Live, go to their storefront and find nothing there. I’ll walk through how that support issue led us to redesign the way people create and launch products.
 
 ## 166 · Role and team
 ⏱ 15 s
-- I was the **end-to-end UX researcher and designer**.
-- I worked with a **product manager, developers and a tech lead**, over about **three months**.
+- I owned the research and design over three months, working with a PM, developers and a tech lead. My PM and I also worked together to get the redesign onto the roadmap.
 
 ## 167 · Context
-- How this project started.
+- First, a little context on who used this every day.
 
 ## 168 · Company
 ⏱ 15 s
-- Elastic Path is an **enterprise e-commerce platform** — merchandisers build and manage digital storefronts.
-- Customers include brands like **T-Mobile, UGG, Pokémon and Breville**.
+- Elastic Path powers commerce for brands like Breville and T-Mobile. The person using this screen is the merchandiser. They set up the product information, pricing and catalog placement behind what a shopper sees.
 
 ## 169 · The problem(s)
-[Divider — advance.]
+[Advance to the support issue.]
 
 ## 170 · Live on the platform, missing from the storefront
 ⏱ 25 s
-- I kept seeing the **same support tickets in Slack**: a product was marked **Live** on the platform, but it **wasn't showing up** on the merchant's storefront.
-- The **root cause**: the UI gave **false confidence** — backend state and the status indicators were out of sync.
+- That January, our design director brought me a spike in support tickets. Merchandisers had checked the obvious thing. Their product said Live. The toggle accepted that choice even when the backend requirements hadn’t been met. From their side, the screen had just confirmed they were done.
 
 ## 171 · Missing products cost sales
 ⏱ 15 s
-- A product that looks live but isn't there is **lost revenue** for the merchant.
-- Old **Jira tickets** showed it had been backlogged several times.
+- Imagine finding out after a launch, when people are already shopping. The item they came for is missing. When I looked through older tickets, I found complaints about the surrounding form too. My PM and I wanted to see where people were getting stuck.
 
 ## 177 · Research
-[Divider — advance.]
+[Advance to how we investigated.]
 
 ## 172 · Research: merchandisers, PostHog, competitors
 ⏱ 25 s
-- **Interviews with merchandisers**, including **5 contextual inquiries** over Zoom.
-- **50+ session replays** in PostHog to see where people got stuck.
-- **Competitive analysis** of Shopify, Salesforce, Commerce Tools and Wix.
+- I reviewed more than 50 PostHog replays. Repeated clicks showed me where to look, and five contextual inquiries let me ask what people expected to happen. I also looked at how other commerce tools handled creating, editing and saving products.
 
 ## 173 · Research: engineering, support, sales
 ⏱ 20 s
-- **Engineering interviews** with the technical partners — the UI predated me.
-- **Support tickets**, and **sales interviews**: sales was **losing demos** to competitors with cleaner, more modern interfaces.
+- The interface predated me, so I asked engineering how the status worked and support what customers tried before contacting them. Sales gave us another angle. Prospects were struggling to follow a workflow they’d understood more quickly in competing products.
 
 ## 174 · The cost of the legacy experience
 ⏱ 25 s
-- For **merchandisers**, inefficient workflows were a **quality-of-life and trust** issue.
-- For **existing customers**, products that weren't available meant **missed sales**.
-- For **Elastic Path**, we were **losing prospective customers** to competitors.
+- For merchandisers, this was a screen they came back to every morning. Having to double-check their work wore on them. A missing product meant missed sales for the merchant. And for our sales team, the same experience made the platform harder to demo.
 
 ## 178 · Roadmap alignment
-[Divider — advance.]
+- My PM and I had a case for a redesign. We still had to find room for it.
 
 ## 175 · Getting it prioritized
 ⏱ 30 s
-- The challenge wasn't just designing it — it was **getting it on the roadmap**.
-- I brought the **research and evidence**, worked through **engineering pushback**, and aligned the **CXOs** — and product **prioritized it for the next quarter**.
-- It was timely: the company was modernizing the UI as part of a **product-led growth rebrand**.
+- Once we scoped it with engineering, we could see that reliable status and saving depended on backend work, and the team already had a full backlog. My PM and I brought the customer research and sales feedback to the CXO leading product-led growth. We could show what customers were encountering in their first session. The team prioritized the redesign for the next quarter.
 
 ## 179 · Users
-[Divider — advance.]
+- Getting it prioritized raised a question about whose workflow we were designing for.
 
 ## 180 · Two ways of working
 ⏱ 20 s
-- **Small businesses**: one person handles the whole lifecycle — orders, pricing, cataloging.
-- **Enterprises**: specialized roles for each part.
+- At an enterprise, one person might write the product details and hand it off to someone else for pricing. At a smaller merchant, the same person might do both jobs before lunch. I needed a flow that made sense end to end and let a specialist jump straight to their part.
 
 ## 181 · The same frustrations
 ⏱ 20 s
-- Different workflows, **the same pain points**: creating products was **slow**, people **feared losing work** or making irreversible mistakes, and there was **no way to tell whether a product was ready to sell**.
+- Both groups described the same moment of uncertainty. After spending time on a product, they still had to ask whether it had saved and whether it was ready to sell.
 
 ## 182 · Design
-[Divider — advance.]
+[Advance to the design question.]
 
 ## 183 · How might we
 ⏱ 15 s
-- **How might we help merchandisers get products to market faster, with confidence?**
+- I kept coming back to one question. How could we help someone get a product to market faster and feel confident walking away from it?
 
 ## 184 · Design principles
 ⏱ 20 s
-- **Accommodate different mindsets** — generalists and specialists.
-- **Build trust into the process.**
-- **Keep workflows flexible and clear.**
+- I used three checks. Could a first-time user see where to begin? Could a specialist go straight to the part they own? And could either of them tell what had been saved and what still stood between them and launch?
 
 ## 185 · Product-led growth
 ⏱ 20 s
-- Onboarding that gets a new user to their **first product** quickly: one question — what are you creating — then straight into the form.
+- We used to rely on instructional content to explain product creation. I moved that first decision into the experience. A merchandiser chooses what they’re creating before they see the form, which matters when they’re trying the platform on their own.
 
 ## 186 · New form and navigation layout
 ⏱ 25 s
-- Navigation **grouped by type of work**, the way teams actually split it — one progressive structure for **generalists and specialists**.
-- The form follows the **real merchandiser workflow**, with clearer hierarchy and required fields.
+- I grouped the form around jobs like product information and pricing. A wizard would give a first-time user a sequence, but it would make a pricing specialist step through someone else’s work. With grouped navigation, both can get to where they need to go.
 
 ## 187 · Making the system trustworthy
 ⏱ 25 s
-- The goal: making product status **impossible to miss** — is this product live or not?
-- The **Live / Draft** status sits at the top; **"Not catalog ready"** says what's missing, and **"Ready to appear in a catalog"** confirms it.
+- Coming back to the original ticket, Draft tells me the product’s current status. Catalog readiness tells me what still needs attention. Live becomes available once the requirements are complete, and I can choose when to change the status.
 
 ## 188 · Prototype
-[Click "Prototype" — it opens the live prototype full screen. "Go back to slides" is bottom-left.]
-[Walk one product: create it → onboarding → the form. Point at the status and what's still missing.]
+[Open Prototype. Choose the first-time user flow and create a Product.]
+- I’m setting up one product for my store. I’ll start with its name and SKU.
+[Save and show the status and readiness feedback.]
+- This is the moment that used to generate the support ticket. I can see that my work is saved, the product is still a draft, and there are steps left before I can make it live.
+[If Live is available in this demo, complete the remaining requirements and show the change. Use Go back to slides to return.]
 
 ## 189 · Outcomes and impact
 ⏱ 30 s
-- It **shipped**, with **57% fewer support tickets** — and in testing:
-- **100% task completion**, **33% less time** to complete the task, and SUS went from **64.3 to 88.5**.
+- In the six months after launch, we saw 57% fewer support tickets. In testing, task completion reached 100%, the task took 33% less time and the usability score went from 64.3 to 88.5.
 
 ## 190 · The foundation for the platform
 ⏱ 15 s
-- This redesign became the **foundation for the rest of the platform** — it helped win **4 new customers** and added **7 reusable components**.
+- Sales reported that the redesign helped secure four new customers. We also contributed seven reusable components, which gave other teams form and status patterns they could use across the platform.
 
 ## 192 · Biggest learning
 ⏱ 20 s
-- Design systems are strongest when they **make complex workflows easier to trust**.
-- The components were adopted across the platform because they solved a recurring problem: **progress, risk and readiness** in complex workflows.
+- My biggest learning was to pay attention to what a label promises. A merchandiser was making a business decision based on one word, Live. Understanding that expectation changed the conversation with engineering and the problem we chose to solve.
 
 ## 191 · What I would have done next
 ⏱ 15 s
-- Make the system feel **truly flexible** — that would have needed considerable engineering support.
+- I’d look more closely at the handoff between the person who prepares a product and the person who launches it. I’d watch them work through a real handoff and use that to decide where more flexibility would help.
 
 ## 193 · Thank you for listening!
-- Thank you, Rebecca and Terence.
-- Happy to go deeper on **getting it prioritized**, the **status design**, or the **design system**.
-[The next click goes back to the case-study cards.]
+- Thanks, Rebecca and Terence. I’m happy to walk back through the demo or talk more about how my PM and I got the redesign prioritized.
+[Pause for questions.]
