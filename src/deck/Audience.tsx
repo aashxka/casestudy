@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Prototype } from "./Prototype";
 import { Player, Stage } from "./Stage";
-import { allImages, NO_CLICK, slides } from "./slides";
+import { allImages, caseCardTarget, navTarget, slides } from "./slides";
 import { useDeck, useKeys, useSlideLinks } from "./useDeck";
 
 /**
@@ -26,7 +26,11 @@ export function Audience() {
         className={`audience${idle ? " is-idle" : ""}${clean ? " is-clean" : ""}`}
         style={{ background: slide.bg }}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest(`a, button, ${NO_CLICK}`)) return;
+          if ((e.target as HTMLElement).closest("a, button")) return;
+          const section = navTarget(e.target, nav.index);
+          if (section != null) return goto(section);
+          const study = caseCardTarget(e.target, nav.index);
+          if (study != null) return goto(study);
           if (e.shiftKey) prev();
           else next();
         }}

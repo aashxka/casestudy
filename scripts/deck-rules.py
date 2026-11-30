@@ -1,4 +1,7 @@
 """
+SUPERSEDED (2026-11-29): scripts/deck-v2.py now writes src/deck/frames.json. Running this would
+overwrite her theme-v2 deck; kept for the record of how the earlier version was built.
+
 Apply the deck's slide rules (DESIGN_SYSTEM.md → "Slide rules") to frames.json.
 
 Usage: python3 scripts/deck-rules.py src/deck/frames.json

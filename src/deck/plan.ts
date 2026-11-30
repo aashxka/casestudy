@@ -1,5 +1,5 @@
 import { staticPlan, tf, type Anim, type Plan } from "./render";
-import { DIVIDERS, kindOf, slides, STAGE, type Kind } from "./slides";
+import { DIVIDERS, kindOf, slides, STAGE, STUDY_CARD, type Kind } from "./slides";
 import type { FNode, SlideData } from "./types";
 import { MOTION as M } from "./motion";
 
@@ -21,6 +21,8 @@ type Ctx = {
   intro: boolean;
   walk: boolean;
   collage: boolean;
+  /** collage: new layers wait this long (41 → 42: until the table has tilted into place) */
+  wait: number;
   enterCount: number;
   end: number;
 };
@@ -128,9 +130,9 @@ function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAb
   const kf: Keyframe[] = [{}, {}];
   const ax = a.x + aAbs.x - bAbs.x;
   const ay = a.y + aAbs.y - bAbs.y;
-  if (ax !== b.x || ay !== b.y || (a.rot ?? 0) !== (b.rot ?? 0)) {
-    kf[0].transform = tf(ax, ay, a.rot ?? 0);
-    kf[1].transform = tf(b.x, b.y, b.rot ?? 0);
+  if (ax !== b.x || ay !== b.y || (a.rot ?? 0) !== (b.rot ?? 0) || (a.sc ?? 1) !== (b.sc ?? 1)) {
+    kf[0].transform = tf(ax, ay, a.rot ?? 0, a.sc ?? 1, a.sc ?? 1);
+    kf[1].transform = tf(b.x, b.y, b.rot ?? 0, b.sc ?? 1, b.sc ?? 1);
   }
   if (a.w !== b.w) [kf[0].width, kf[1].width] = [`${a.w}px`, `${b.w}px`];
   if (a.h !== b.h) [kf[0].height, kf[1].height] = [`${a.h}px`, `${b.h}px`];
@@ -151,8 +153,9 @@ function morphAnims(a: FNode, b: FNode, ctx: Ctx, aAbs: V2 = { x: 0, y: 0 }, bAb
 function pushAnim(n: FNode, ctx: Ctx, side: 1 | -1, trail = 0, rank = 0): Anim {
   const d = (ctx.dist + trail) * ctx.dir;
   const off = side > 0 ? d : -d;
-  const base = tf(n.x, n.y, n.rot ?? 0);
-  const moved = ctx.axis === "x" ? tf(n.x, n.y, n.rot ?? 0, 1, 1, off, 0) : tf(n.x, n.y, n.rot ?? 0, 1, 1, 0, off);
+  const k = n.sc ?? 1;
+  const base = tf(n.x, n.y, n.rot ?? 0, k, k);
+  const moved = ctx.axis === "x" ? tf(n.x, n.y, n.rot ?? 0, k, k, off, 0) : tf(n.x, n.y, n.rot ?? 0, k, k, 0, off);
   const extra = trail ? 150 + rank * 50 : 0;
   return { kf: side > 0 ? [{ transform: moved }, { transform: base }] : [{ transform: base }, { transform: moved }], opt: pushOpt(ctx, extra) };
 }
@@ -206,8 +209,8 @@ function enterPlan(b: FNode, id: string, ctx: Ctx): Plan {
   const drift = (M.drift.collage + i * 12) * ctx.dir;
   p.anims = [
     {
-      kf: [{ transform: tf(b.x, b.y, b.rot ?? 0, 1, 1, drift), opacity: 0 }, { transform: tf(b.x, b.y, b.rot ?? 0), opacity: o }],
-      opt: track(ctx, { ...M.enter, delay: M.enterDelay + i * M.stagger }),
+      kf: [{ transform: tf(b.x, b.y, b.rot ?? 0, b.sc ?? 1, b.sc ?? 1, drift), opacity: 0 }, { transform: tf(b.x, b.y, b.rot ?? 0, b.sc ?? 1, b.sc ?? 1), opacity: o }],
+      opt: track(ctx, { ...M.enter, delay: ctx.wait + M.enterDelay + i * M.stagger }),
     },
   ];
   return p;
@@ -373,33 +376,7 @@ function referenceTransition(from: number, to: number, reduced: boolean, view: V
     return { layers: [...under, ...over], duration: 300 };
   }
 
-  if (kind.type === "expand") {
-    // 14 → 7: the case study grows out of its card, from 0.9× — never from nothing
-    const card = findTop(slides[dir > 0 ? from : to].root, kind.from);
-    const ox = card ? card.x + card.w / 2 : 640;
-    const oy = card ? card.y + 155 : 416;
-    const s = M.expand.scale;
-    const small = tf(ox + s * (view.x - ox), oy + s * (view.y - oy), 0, s, s);
-    const full = tf(view.x, view.y, 0, 1, 1);
-    if (dir > 0) {
-      const under = staticLayers(from, view);
-      const over = staticLayers(to, view);
-      over[0].node = { ...over[0].node, clip: 1 };
-      over[0].anims = [
-        { kf: [{ transform: small, borderRadius: "24px" }, { transform: full, borderRadius: "0px" }], opt: M.expand.grow },
-        { kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.expand.fade },
-      ];
-      return { layers: [...under, ...over], duration: Number(M.expand.grow.duration) };
-    }
-    const under = staticLayers(to, view);
-    const over = staticLayers(from, view);
-    over[0].node = { ...over[0].node, clip: 1 };
-    over[0].anims = [
-      { kf: [{ transform: full, borderRadius: "0px" }, { transform: small, borderRadius: "24px" }], opt: M.expand.shrink },
-      { kf: [{ opacity: 1 }, { opacity: 0 }], opt: M.expand.shrinkFade },
-    ];
-    return { layers: [...under, ...over], duration: Number(M.expand.shrink.duration) };
-  }
+  if (kind.type === "expand") return cardToSheet(dir > 0 ? from : to, dir > 0 ? to : from, dir > 0, kind.from, view);
 
   const ctx: Ctx = {
     mode: kind.type === "push" ? "push" : "smart",
@@ -409,6 +386,7 @@ function referenceTransition(from: number, to: number, reduced: boolean, view: V
     intro: kind.type === "smart" && !!kind.intro,
     walk: kind.type === "smart" && !!kind.walk,
     collage: kind.type === "smart" && !!kind.collage,
+    wait: kind.type === "smart" && kind.collage && dir > 0 && A.name === "41" ? M.collageWait : 0,
     enterCount: 0,
     end: 0,
   };
@@ -483,32 +461,38 @@ function findTop(root: FNode, name: string): FNode | undefined {
 
 /**
  * Every slide change is a crossfade (her rule, 2026-11-29), apart from the
- * moments she set by hand:
- *  - 1 → 2: the page pushes up; 2 → 3 (automatic, 180 ms later): the
- *    timeline slides up from the bottom;
- *  - 3 → 4 → 13: the timeline scrolls up (smart animate) and the headline
- *    rises from its own baseline;
- *  - 14 → 7: the case study zooms out of its card into the page, from 0.9×;
- *  - 7 → 15: smart animate, the title stays, the image gives way to role / team;
- *  - 22 → 23: the process row splits and pivot + co-design fit into the gap;
- *  - 81 → 82: the usability-testing tile flies left and becomes the first card;
- *  - 42 → 43: the collage makes room and the AI UX Playground card drifts in;
- *  - #10 → 11: the context cards (CSS in theme.css);
- *  - 83 → 84: participants walk off one by one.
+ * moments she set by hand (DESIGN_SYSTEM.md → Motion):
+ *  - 1 → 2 → 4 → 13: the headline sinks below its baseline and the next one
+ *    rises from its own; on 2 the timeline rises 180 ms after "I'm Aashika."
+ *    and scrolls away up on the way to 4; the drawings and photos come in one
+ *    after another, 180 ms apart (`introStep`);
+ *  - 13 → 14: the page pushes up, then the two cards rise;
+ *  - 14 → a case study: the clicked card zooms into the study as a sheet, from
+ *    0.9×; its Thank you (or going back from its first slide) shrinks back into the card;
+ *  - 7 → 15 and 165 → 166: smart animate, the title stays, the image gives way to role / team;
+ *  - 163 → 164: user pains lights up, user goals dims, the cards swap;
+ *  - 170 → 171: the storefront card glides to the middle;
+ *  - 44 → 23: the process row opens and pivot + co-design come in above the gap;
+ *  - 41 → 42: the table tilts, shrinks and moves to the middle; only then do the logos drift in;
+ *  - 42 → 43: the AI UX Playground card drifts in and lands in the middle, on top;
+ *  - 83 → 84: the participants walk off one by one; the four who stay cheer and step 40 px left;
+ *  - #16 ↔ 17: the context cards (CSS in theme.css).
  * Inside a crossfade, one thing leads: see `leadTheEye`.
  */
 export function buildTransition(from: number, to: number, reduced: boolean, view: View = FULL): Built {
   const adjacent = Math.abs(to - from) === 1;
   const forward = to > from;
+  const [a, b] = [slides[from].name, slides[to].name];
   const pair = `${slides[Math.min(from, to)].name}>${slides[Math.max(from, to)].name}`;
-  const walk = [slides[from].name, slides[to].name].every((n) => n.startsWith("83") || n === "84");
+  if (!reduced) {
+    if (a === "14" && STUDY_CARD[b]) return cardToSheet(from, to, true, STUDY_CARD[b], view);
+    if (b === "14" && STUDY_CARD[a]) return cardToSheet(to, from, false, STUDY_CARD[a], view);
+  }
   if (!reduced && adjacent) {
-    if (walk || pair === "1>2" || pair === "14>7" || pair === "7>15") return referenceTransition(from, to, reduced, view);
-    if (pair === "3>4" || pair === "4>13") return timelineStep(from, to, view);
-    if (pair === "2>3" && forward) return timelineRise(to, view);
-    if (pair === "22>23" && forward) return processSplit(from, to, view);
-    if (pair === "81>82" && forward) return tileToCard(from, to, view);
-    if (pair === "42>43") return referenceTransition(from, to, reduced, view);
+    if (pair === "1>2" || pair === "2>4" || pair === "4>13") return introStep(from, to, view);
+    const walk = [a, b].every((n) => n.startsWith("83") || n === "84");
+    if (walk || ["13>14", "7>15", "165>166", "163>164", "170>171", "41>42", "42>43"].includes(pair)) return referenceTransition(from, to, reduced, view);
+    if (a === "44" && b === "23" && forward) return processSplit(from, to, view);
   }
   const below = staticLayers(from, view);
   const above = staticLayers(to, view);
@@ -518,112 +502,150 @@ export function buildTransition(from: number, to: number, reduced: boolean, view
   return { layers: [...below, ...above], duration };
 }
 
-/** 2 → 3: "I'm Aashika." holds; the timeline slides up from the bottom of the page. */
-function timelineRise(to: number, view: View): Built {
-  const layers = staticLayers(to, view);
-  const rail = layers[0].children![0].children!.find((p) => p.node.k === "Rail");
-  if (rail) {
-    const { x, y } = rail.node;
-    rail.anims = [{ kf: [{ transform: tf(x, y + STAGE.height) }, { transform: tf(x, y) }], opt: { duration: M.push.duration, easing: M.push.ease } }];
-  }
-  return { layers, duration: M.push.duration };
-}
-
-/** 3 → 4 → 13: the timeline scrolls up (smart animate); going forward, the new headline rises from its baseline. */
-function timelineStep(from: number, to: number, view: View): Built {
-  const built = referenceTransition(from, to, false, view);
-  if (to < from) return built;
-  const B = slides[to];
-  const fresh = (k: string) => {
-    if (k !== "Headline" && k !== "Design") return undefined; // the headline lines only, not the "Aashika" label
-    const b = B.root.c?.find((n) => n.k === k);
-    const a = slides[from].root.c?.find((n) => n.k === k);
-    return b && (!a || a.tx !== b.tx) ? b : undefined;
-  };
-  const reveal = (p: Plan) => {
-    const target = p.node.t === "TEX" ? fresh(p.node.k) : undefined;
-    if (target && target.tx === p.node.tx) {
-      Object.assign(p, staticPlan(target, p.id));
-      p.anims = [riseFromMask(target)];
-    }
-    p.children?.forEach(reveal);
-  };
-  built.layers.forEach(reveal);
-  return { ...built, duration: Math.max(built.duration, Number(M.reveal.duration)) };
-}
-
-/** The plan drawing `node`, anywhere under `plans`. */
-function planOf(plans: Plan[] | undefined, node: FNode): Plan | undefined {
-  for (const p of plans ?? []) {
-    if (p.node === node) return p;
-    const hit = planOf(p.children, node);
-    if (hit) return hit;
-  }
+/** Slide 1 as the deck opens: "Hi, Rebecca and Terence!" rises from its own baseline. */
+export function entranceLayers(i: number, view: View = FULL): Plan[] {
+  const layers = staticLayers(i, view);
+  if (slides[i].name !== "1") return layers;
+  const head = layers[0].children![0].children!.find((p) => p.node.k === "Headline");
+  if (head) head.anims = [riseFromMask(head.node, M.intro.opening)];
+  return layers;
 }
 
 /**
- * 81 → 82 (smart animate): the usability-testing tile leaves its column, flies
- * to the first slot of the card row and reshapes to the card; the laptop grows
- * to fill it. Everything else crossfades.
+ * The intro (1 → 2 → 4 → 13), her direction:
+ *  - the headline leaves by sinking below its own baseline (top line →
+ *    baseline), then the next one rises from its baseline (baseline → top line);
+ *  - 2's timeline rises 180 ms after "I'm Aashika." has landed; going on to 4
+ *    it scrolls away up (as the old timeline did); going back to 1 it sinks;
+ *  - drawings and photos that are new come in one after another, 180 ms
+ *    apart; ones on both slides only change opacity (they fade back on 13).
  */
-function tileToCard(from: number, to: number, view: View): Built {
-  const below = staticLayers(from, view);
-  const above = staticLayers(to, view);
-  above[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
-  const col = slides[from].root.c?.find((n) => n.k === "Method / Usability testing");
-  const tile = col?.c?.find((n) => n.k === "Tile");
-  const icon = tile?.c?.find((n) => n.k === "Icon");
-  const laptop = icon?.c?.[0];
-  const card = slides[to].root.c?.find((n) => n.k === "Card / Usability testing");
-  const shot = card?.c?.[0];
-  const oldTile = tile && planOf(below, tile);
-  const newCard = card && planOf(above, card);
-  if (!col || !tile || !icon || !laptop || !card || !shot || !oldTile || !newCard) {
-    return { layers: [...below, ...above], duration: Number(M.page.duration) };
+function introStep(from: number, to: number, view: View): Built {
+  const A = slides[from];
+  const forward = to > from;
+  const layers = staticLayers(to, view);
+  const plans = layers[0].children![0].children!;
+  const before = new Map((A.root.c ?? []).map((n) => [n.k, n]));
+  const headTo = plans.find((p) => p.node.k === "Headline")?.node;
+  const rise = Number(M.intro.sink.duration);
+  let end = 0;
+  const note = (delay: number, opt: KeyframeAnimationOptions) => (end = Math.max(end, delay + Number(opt.duration)));
+  let order = 0;
+  for (const p of plans) {
+    const n = p.node;
+    const was = before.get(n.k);
+    if (n.k === "Headline") {
+      if (was?.tx === n.tx) continue;
+      p.anims = [riseFromMask(n, rise)];
+      note(rise, M.reveal);
+    } else if (n.k === "Timeline") {
+      if (was) continue;
+      if (forward) {
+        // after "I'm Aashika." has landed, and a beat
+        const delay = rise + Number(M.reveal.duration) + M.intro.beat;
+        p.anims = [riseFromMask(n, delay)];
+        note(delay, M.reveal);
+      } else {
+        p.anims = [{ kf: [{ transform: tf(n.x, -n.h - 40) }, { transform: tf(n.x, n.y) }], opt: M.intro.scroll }];
+        note(0, M.intro.scroll);
+      }
+    } else if (!was) {
+      // drawings and photos: one after another, 180 ms apart
+      const delay = rise + order++ * M.intro.beat;
+      const o = n.o ?? 1;
+      p.anims = [{ kf: [{ opacity: 0, transform: tf(n.x, n.y + 16, n.rot ?? 0) }, { opacity: o, transform: tf(n.x, n.y, n.rot ?? 0) }], opt: { ...M.fadeIn, delay } }];
+      note(delay, M.fadeIn);
+    } else if ((was.o ?? 1) !== (n.o ?? 1)) {
+      p.anims = [{ kf: [{ opacity: was.o ?? 1 }, { opacity: n.o ?? 1 }], opt: M.intro.dim }];
+      note(0, M.intro.dim);
+    }
   }
-  oldTile.node = { ...oldTile.node, o: 0 };
-  newCard.node = { ...newCard.node, o: 0 };
-  // its new neighbours wait until it has passed over them
-  const settle = { ...M.page, delay: M.fly.neighbours };
-  slides[to].root.c?.forEach((n) => {
-    const p = n.k.startsWith("Card /") && n !== card ? planOf(above, n) : undefined;
-    if (p) p.anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: settle }];
+  // what leaves: the old headline sinks, the timeline scrolls away (or sinks), the rest fades
+  const kept = new Set(plans.map((p) => p.node.k));
+  const leaving: Plan[] = [];
+  (A.root.c ?? []).forEach((n, i) => {
+    const gone = !kept.has(n.k) || (n.k === "Headline" && headTo?.tx !== n.tx);
+    if (!gone) return;
+    const p = staticPlan(n, `out/${i}`);
+    if (n.k === "Headline" || (n.k === "Timeline" && !forward)) {
+      p.anims = [sinkBelowBaseline(n)];
+      note(0, M.intro.sink);
+    } else if (n.k === "Timeline") {
+      p.anims = [{ kf: [{ transform: tf(n.x, n.y) }, { transform: tf(n.x, -n.h - 40) }], opt: M.intro.scroll }];
+      note(0, M.intro.scroll);
+    } else {
+      p.anims = [{ kf: [{ opacity: n.o ?? 1 }, { opacity: 0 }], opt: M.fadeOut }];
+      note(0, M.fadeOut);
+    }
+    leaving.push(p);
   });
-  const move = M.fly.move;
-  const box = (x: number, y: number, w: number, h: number) => ({ transform: tf(x, y), width: `${w}px`, height: `${h}px` });
-  const fly: Plan = {
-    id: "fly:usability",
-    node: { ...card, c: undefined },
-    anims: [{ kf: [box(col.x + tile.x, col.y + tile.y, tile.w, tile.h), box(card.x, card.y, card.w, card.h)], opt: move }],
-    children: [
-      {
-        id: "fly:usability/laptop",
-        node: shot,
-        anims: [{ kf: [box(icon.x + laptop.x, icon.y + laptop.y, laptop.w, laptop.h), box(shot.x, shot.y, shot.w, shot.h)], opt: move }],
-      },
+  layers[0].children![0].children = [...leaving, ...plans];
+  return { layers, duration: end };
+}
+
+/** The reverse of `riseFromMask`: the layer slides down behind a mask at its own baseline. */
+function sinkBelowBaseline(n: FNode): Anim {
+  return {
+    kf: [
+      { transform: tf(n.x, n.y), clipPath: "inset(0)" },
+      { transform: tf(n.x, n.y + n.h), clipPath: "inset(0 0 100% 0)" },
     ],
+    opt: M.intro.sink,
   };
-  return { layers: [...below, ...above, fly], duration: Math.max(Number(move.duration), M.fly.neighbours + Number(M.page.duration)) };
 }
 
 /**
- * 22 → 23: the first three steps move left and the last two move right; pivot
- * and co-design fade into the gap they leave.
+ * Case studies (Figma 14) → a case study: the study grows out of the card that
+ * was clicked, as a sheet, from 0.9× (never from nothing); closing reverses it.
+ */
+function cardToSheet(cards: number, study: number, opening: boolean, cardName: string, view: View): Built {
+  const card = findTop(slides[cards].root, cardName);
+  const ox = card ? card.x + card.w / 2 : 640;
+  const oy = card ? card.y + 155 : 416;
+  const s = M.expand.scale;
+  const small = tf(ox + s * (view.x - ox), oy + s * (view.y - oy), 0, s, s);
+  const full = tf(view.x, view.y, 0, 1, 1);
+  // the cards are always underneath: the study grows out of them, or shrinks back into them
+  const under = staticLayers(cards, view);
+  const over = staticLayers(study, view);
+  over[0].node = { ...over[0].node, clip: 1 };
+  if (opening) {
+    over[0].anims = [
+      { kf: [{ transform: small, borderRadius: "24px" }, { transform: full, borderRadius: "0px" }], opt: M.expand.grow },
+      { kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.expand.fade },
+    ];
+    return { layers: [...under, ...over], duration: Number(M.expand.grow.duration) };
+  }
+  over[0].anims = [
+    { kf: [{ transform: full, borderRadius: "0px" }, { transform: small, borderRadius: "24px" }], opt: M.expand.shrink },
+    { kf: [{ opacity: 1 }, { opacity: 0 }], opt: M.expand.shrinkFade },
+  ];
+  return { layers: [...under, ...over], duration: Number(M.expand.shrink.duration) };
+}
+
+/**
+ * 44 → 23 (her order puts the opened process after "How might we"): the page
+ * crossfades in with the row still closed, as it stands on 22; then the first
+ * three steps move left, the last two move right, and pivot + co-design fade
+ * in above the gap they leave.
  */
 function processSplit(from: number, to: number, view: View): Built {
+  const below = staticLayers(from, view);
   const layers = staticLayers(to, view);
+  layers[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
   const row = layers[0].children![0].children!.find((p) => p.node.k === "Frame 37");
-  const before = slides[from].root.c?.find((n) => n.k === "Frame 35");
-  const move = M.split.move;
-  const appear = { ...M.fadeIn, delay: M.split.delay };
+  const closed = slides.find((s) => s.name === "22")?.root.c?.find((n) => n.k === "Frame 35");
+  const wait = Number(M.page.duration);
+  const move = { ...M.split.move, delay: wait };
+  const appear = { ...M.fadeIn, delay: wait + M.split.delay };
   row?.children?.forEach((p) => {
     const n = p.node;
-    const old = before?.c?.find((c) => c.k === n.k);
+    const old = closed?.c?.find((c) => c.k === n.k);
     p.anims = old
       ? [{ kf: [{ transform: tf(old.x, old.y) }, { transform: tf(n.x, n.y) }], opt: move }]
       : [{ kf: [{ opacity: 0, transform: tf(n.x + n.w * 0.015, n.y + n.h * 0.015, 0, 0.97, 0.97) }, { opacity: 1, transform: tf(n.x, n.y) }], opt: appear }];
   });
-  return { layers, duration: Math.max(Number(move.duration), M.split.delay + Number(M.fadeIn.duration)) };
+  return { layers: [...below, ...layers], duration: wait + Math.max(Number(M.split.move.duration), M.split.delay + Number(M.fadeIn.duration)) };
 }
 
 /** A title rises from behind a mask at its own baseline. */

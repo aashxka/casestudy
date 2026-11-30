@@ -38,11 +38,16 @@ export type FNode = {
   w: number;
   h: number;
   rot?: number;
+  /** uniform scale about the top-left corner (a live layer shown smaller, e.g. the collage table) */
+  sc?: number;
   o?: number;
   bm?: string;
   whiteToAlpha?: boolean;
   f?: Paint[];
-  st?: { c: string; w: number | number[]; a: string };
+  /** stroke; `dash` = Figma dash pattern [dash, gap] */
+  st?: { c: string; w: number | number[]; a: string; dash?: number[] };
+  /** CSS filter, e.g. light line art on a dark card (DESIGN_SYSTEM.md → Theme v2) */
+  filter?: string;
   r?: number | number[];
   clip?: 1;
   sh?: string;
@@ -63,6 +68,7 @@ export type FNode = {
   items?: [string, number, number][];
   src?: string;
   icon?: string;
+  /** VLN / HLN line colour; NAV text colour */
   color?: string;
   dash?: number;
   c?: FNode[];

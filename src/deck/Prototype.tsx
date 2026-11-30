@@ -37,7 +37,7 @@ export function Prototype({ url, onClose }: { url: string | null; onClose: () =>
         ref={frame}
         className="proto-frame"
         src={shown}
-        title="Verdigris prototype"
+        title="Live prototype"
         allow="clipboard-write; fullscreen"
         onLoad={() => frame.current?.focus()}
       />

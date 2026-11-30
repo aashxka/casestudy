@@ -28,9 +28,20 @@ export const MOTION = {
   lead: 80,
   /** Process 22 → 23: the row opens on a quick ease-out; the new steps fade into the gap once it has opened. */
   split: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, delay: 280 },
-  /** 81 → 82: the usability tile flies to its card slot; the other two cards fade in once it has passed. */
-  fly: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, neighbours: 300 },
-  /** A title rising from behind a mask: chapter dividers and the intro headlines (3 → 4 → 13). */
+  /**
+   * The intro (1 → 2 → 4 → 13). A headline sinks below its baseline (an ease-in: it leaves),
+   * then the next rises from its own (`reveal`). `beat` (her 180 ms) spaces the timeline after
+   * "I'm Aashika." and the drawings and photos one after another. The timeline scrolls away up.
+   */
+  intro: {
+    sink: { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)" } as KeyframeAnimationOptions,
+    beat: 180,
+    scroll: { duration: 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)" } as KeyframeAnimationOptions,
+    dim: { duration: 400, easing: "ease" } as KeyframeAnimationOptions,
+    /** slide 1 when the deck opens: a breath before the greeting rises */
+    opening: 200,
+  },
+  /** A title rising from behind a mask: chapter dividers and the intro headlines (1 → 2 → 4 → 13). */
   reveal: { duration: 300, easing: "cubic-bezier(0, 0, 0.2, 1)" } as KeyframeAnimationOptions,
   /** Page push: both pages share one curve, so they stay joined. */
   push: { duration: 850, ease: "cubic-bezier(0.65, 0, 0.25, 1)" },
@@ -45,6 +56,8 @@ export const MOTION = {
   /** Collage layers (41 → 43) drift in from the right, staggered. */
   enter: { duration: 800, easing: EXPO_OUT } as KeyframeAnimationOptions,
   enterDelay: 120,
+  /** 41 → 42: the logos wait for the table to tilt into place (the morph spring settles at 800 ms) */
+  collageWait: 800,
   stagger: 60,
   drift: { collage: 140 },
   /** 13 → 14: the page lands, a beat, then the two project cards rise. */

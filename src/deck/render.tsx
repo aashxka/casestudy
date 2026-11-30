@@ -76,7 +76,7 @@ export function boxStyle(n: FNode): CSSProperties {
     top: 0,
     width: n.w,
     height: n.h,
-    transform: tf(n.x, n.y, n.rot ?? 0),
+    transform: tf(n.x, n.y, n.rot ?? 0, n.sc ?? 1, n.sc ?? 1),
     transformOrigin: "0 0",
   };
   if (n.o != null) s.opacity = n.o;
@@ -86,6 +86,7 @@ export function boxStyle(n: FNode): CSSProperties {
   if (n.sh) s.boxShadow = n.sh;
   if (n.whiteToAlpha) s.filter = "url(#paper-to-alpha)";
   if (n.blur) s.filter = `blur(${n.blur}px)`;
+  if (n.filter) s.filter = n.filter;
   if (n.bblur) s.backdropFilter = `blur(${n.bblur}px)`;
   if (n.t === "ELL") s.borderRadius = "50%";
   if (n.t !== "TEX") Object.assign(s, fillStyle(n));
@@ -253,6 +254,10 @@ function Nav({ plan }: { plan: Plan }) {
         <div
           key={label}
           data-item={label}
+          data-nav={label}
+          data-lit={label === lit || undefined}
+          role="button"
+          aria-label={`Go to ${label}`}
           style={{
             position: "absolute",
             left: x,
@@ -261,7 +266,7 @@ function Nav({ plan }: { plan: Plan }) {
             height: 36,
             padding: plan.node.k === "Section navigation" ? 0 : "4px 9px",
             font: `${label === lit ? 510 : 400} ${plan.node.k === "Section navigation" ? "16px/24px" : "20px/28px"} var(--font-ui)`,
-            color: "#1b1b1b",
+            color: plan.node.color ?? "#1b1b1b",
             opacity: label === lit ? 1 : 0.5,
             whiteSpace: "pre",
           }}
@@ -275,7 +280,17 @@ function Nav({ plan }: { plan: Plan }) {
 
 function strokeOverlay(n: FNode) {
   if (!n.st) return null;
-  const { c, w, a } = n.st;
+  const { c, w, a, dash } = n.st;
+  if (dash?.length && typeof w === "number") {
+    // a dashed stroke (Figma dash pattern): SVG, since CSS dashes can't set their length
+    const r = typeof n.r === "number" ? n.r : 0;
+    const inset = a === "I" ? w / 2 : a === "O" ? -w / 2 : 0;
+    return (
+      <svg aria-hidden width={n.w} height={n.h} style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}>
+        <rect x={inset} y={inset} width={n.w - 2 * inset} height={n.h - 2 * inset} rx={Math.max(0, r - inset)} fill="none" stroke={c} strokeWidth={w} strokeDasharray={dash.join(" ")} />
+      </svg>
+    );
+  }
   const ws = Array.isArray(w) ? w : [w, w, w, w];
   const out = a === "O" ? Math.max(...ws) : a === "C" ? Math.max(...ws) / 2 : 0;
   const rr = n.t === "ELL" ? "50%" : n.r != null ? (Array.isArray(n.r) ? n.r.map((v) => `${v + out}px`).join(" ") : `${n.r + out}px`) : undefined;

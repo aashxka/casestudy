@@ -1,5 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { buildTransition, FULL, slideLayers, staticLayers, type View } from "./plan";
+import { buildTransition, entranceLayers, FULL, slideLayers, staticLayers, type View } from "./plan";
 import { PlanView } from "./render";
 import { slides, STAGE } from "./slides";
 import type { SlideData } from "./types";
@@ -62,6 +62,8 @@ export function Player({ nav, view, reduced }: { nav: Nav; view: View; reduced: 
   const context = name === "16" || name === "17";
   const layers = useMemo(() => {
     if (context && !(nav.from != null && ["9", "18"].includes(slides[nav.from].name))) return slideLayers(slides[nav.index], view, "context");
+    // the deck opening on slide 1: the greeting rises (only the very first draw, never a sync or resize)
+    if (nav.from == null && nav.nonce === 0 && !settled && !reduced) return entranceLayers(nav.index, view);
     if (nav.from == null || nav.from === nav.index || settled) return staticLayers(nav.index, view);
     return buildTransition(nav.from, nav.index, reduced, view).layers;
   }, [nav.nonce, settled]); // eslint-disable-line react-hooks/exhaustive-deps

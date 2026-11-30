@@ -61,8 +61,28 @@ button {
   inset: 0;
 }
 .layers [data-link],
-.layers [data-layer="Card 1"] {
+.layers [data-layer="Card 1"],
+.layers [data-layer="Card 2"] {
   cursor: pointer;
+}
+/* the bottom nav: each section name goes to the first slide of that section */
+.layers [data-nav] {
+  cursor: pointer;
+}
+.layers [data-nav]:not([data-lit]):hover {
+  opacity: 0.8 !important;
+}
+/* the slide's own ink, not the browser's blue */
+.layers ::selection {
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+.layers [data-link]:hover {
+  text-decoration-thickness: 0.09em !important;
+}
+.layers [data-link]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
 /* ── Audience ──────────────────────────────────────── */
@@ -630,7 +650,7 @@ button {
   filter: grayscale(1);
 }
 
-/* Stat cards (#54): stat + words, padding 20, 24 apart. DESIGN_SYSTEM.md → Components. */
+/* Stat cards (results after the redesign): stat + words, padding 24, 24 apart. DESIGN_SYSTEM.md → Components. */
 [data-layer="Result cards"] {
   display: flex;
   gap: 24px;
@@ -644,7 +664,7 @@ button {
   width: max-content !important;
   min-width: 0;
   height: auto !important;
-  padding: 20px;
+  padding: 24px;
   position: relative !important;
   transform: none !important;
 }
@@ -683,8 +703,6 @@ button {
 [data-focus="3"] [data-layer="Context cards"] > :nth-child(4) { translate: 78px 0; }
 [data-reduced="true"] [data-layer="Context cards"], [data-reduced="true"] [data-layer="Context cards"] > div { transition: none; }
 
-[data-layer="Criteria table image"] { background-color: rgba(211,238,245,0.502); background-blend-mode: multiply; }
-[data-layer="Features table"] { background: rgba(211,238,245,0.502); }
 
 /* Keep moving rails and scaled cards inside the same safe area as slide content. */
 [data-layer="clip"] { clip-path: inset(40px); }

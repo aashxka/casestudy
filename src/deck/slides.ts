@@ -8,13 +8,45 @@ export const styles = deck.styles;
 /** Hidden slides stay in Figma and in the presenter filmstrip (dimmed), but are skipped in the show. */
 export const HIDDEN = new Set(["54", "55", "56", "57", "58", "59"]);
 export const allSlides = deck.slides;
+/** On Case studies (Figma 14), each card opens its case study (its first slide). */
+export const CASE_CARDS: Record<string, string> = { "Card 1": "7", "Card 2": "165" };
+/** Each case study's first and last slide, and the card it grows out of / shrinks back into. */
+export const STUDY_CARD: Record<string, string> = { "7": "Card 1", "68": "Card 1", "165": "Card 2", "193": "Card 2" };
+/** Her ask (2026-11-29): a case study ends on its Thank you, and the next click goes back to the cards. */
+const NEXT_TO: Record<string, string> = { "68": "14", "193": "14" };
+const PREV_TO: Record<string, string> = { "165": "14" };
+const at = (name: string) => slides.findIndex((s) => s.name === name);
+export const nextIndex = (i: number) => (NEXT_TO[slides[i]?.name] ? at(NEXT_TO[slides[i].name]) : i + 1);
+export const prevIndex = (i: number) => (PREV_TO[slides[i]?.name] ? at(PREV_TO[slides[i].name]) : i - 1);
+
+const navOf = (s: SlideData | undefined) => s?.root.c?.find((n) => n.t === "NAV");
+
 /**
- * Layers a click should not advance from: on Case studies (Figma 14) only the
- * Verdigris card opens its case study; the Elastic Path one has no slides here.
+ * A click on a section in the bottom nav: the first slide of that section, in
+ * the same case study (the one whose nav has the same items). Null when the
+ * click was not on the nav.
  */
-export const NO_CLICK = '[data-layer="Card 2"]';
+export function navTarget(target: EventTarget | null, index: number): number | null {
+  const item = target instanceof Element ? target.closest<HTMLElement>("[data-nav]") : null;
+  const here = navOf(slides[index]);
+  if (!item || !here) return null;
+  const set = JSON.stringify(here.items ?? null);
+  const i = slides.findIndex((s) => {
+    const n = navOf(s);
+    return !!n && JSON.stringify(n.items ?? null) === set && n.active === item.dataset.nav;
+  });
+  return i >= 0 ? i : index;
+}
+
+/** The slide a click on a case-study card opens, or null when the click was elsewhere. */
+export function caseCardTarget(target: EventTarget | null, index: number): number | null {
+  if (slides[index]?.name !== "14" || !(target instanceof Element)) return null;
+  const card = target.closest<HTMLElement>(Object.keys(CASE_CARDS).map((k) => `[data-layer="${k}"]`).join(", "));
+  const i = card ? at(CASE_CARDS[card.dataset.layer ?? ""]) : -1;
+  return i >= 0 ? i : null;
+}
 /** Chapter dividers (Figma names): #E1EEF1, the chapter title rises from a mask as it fades in. */
-export const DIVIDERS = new Set(["9", "18", "24", "40", "45", "48", "65", "68"]);
+export const DIVIDERS = new Set(["9", "18", "45", "48", "65", "68"]);
 export const slides = deck.slides.filter((s) => !HIDDEN.has(s.name));
 export const STAGE = { width: 1280, height: 832 } as const;
 
@@ -31,29 +63,26 @@ export type Kind =
   | { type: "smart"; walk?: boolean; intro?: boolean; collage?: boolean }
   | { type: "expand"; from: string };
 
-const SMART = new Set(["16", "21", "25", "22", "66", "79", "80", "81", "82", "83", "41", "42"].map((s) => s));
-
 export function kindOf(toIndex: number): Kind {
   const to = slides[toIndex];
   const from = slides[toIndex - 1];
   if (!from) return { type: "push", axis: "x" };
   const f = from.name;
-  if (f === "1" || f === "2") return { type: "push", axis: "y" };
-  if (f === "3" || f === "4" || f === "12") return { type: "smart", intro: true };
   if (f === "13") return { type: "push", axis: "y", lateCards: true };
-  if (f === "14") return { type: "expand", from: "Card 1" };
-  if (f === "7") return { type: "smart" };
-  if (f.startsWith("83") || f === "82") return { type: "smart", walk: to.name !== "83" };
+  if (f === "14") return { type: "expand", from: STUDY_CARD[to.name] ?? "Card 1" };
   if (f === "41" || f === "42") return { type: "smart", collage: true };
+  // the walk-off: standing participants leave one at a time; on 84 the four who stay cheer
+  if (f.startsWith("83")) return { type: "smart", walk: true };
   if (SMART.has(f)) return { type: "smart" };
   return { type: "push", axis: "x" };
 }
+/** Smart animate (Figma-style matching) from these slides to the next: title page → role / team,
+ *  user goals → user pains, platform → storefront. */
+const SMART = new Set(["7", "165", "163", "170"]);
 
-/** 2 → 3 and 83 → 83.1 … 83.8 → 84 advance by themselves after a pause:
- *  180 ms after "I'm Aashika." lands; 90 ms between participants (her ask: twice as quick). */
-export const AUTO_DELAY_MS = 180;
-export const autoDelay = (index: number) => (slides[index]?.name === "2" ? AUTO_DELAY_MS : AUTO_DELAY_MS / 2);
-const AUTO_FROM = new Set(["2", "83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
+/** The walk-off plays by itself: 83 → 83.1 … 83.8 → 84, 90 ms after each step lands (her ask: quick). */
+const AUTO_FROM = new Set(["83", "83.1", "83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8"]);
+export const autoDelay = (_index: number) => 90;
 export const autoAdvances = (index: number) => AUTO_FROM.has(slides[index]?.name);
 
 /** Presenter filmstrip groups, in deck order (sections from the Figma nav). */

@@ -3,7 +3,7 @@ import { Chevron, usePreload } from "./Audience";
 import { notesFor, notesMarkdown, notesSource, rawNotesFor, saveNote } from "./notes";
 import { Prototype } from "./Prototype";
 import { Player, Stage, Still } from "./Stage";
-import { autoAdvances, autoDelay, NO_CLICK, sections, slides } from "./slides";
+import { autoAdvances, autoDelay, caseCardTarget, navTarget, nextIndex, sections, slides } from "./slides";
 import { useDeck, useKeys, useSlideLinks } from "./useDeck";
 
 /**
@@ -47,7 +47,11 @@ export function Presenter() {
           <div
             className="pv-slide"
             onClick={(e) => {
-              if ((e.target as HTMLElement).closest(`a, ${NO_CLICK}`)) return;
+              if ((e.target as HTMLElement).closest("a")) return;
+              const section = navTarget(e.target, i);
+              if (section != null) return goto(section);
+              const study = caseCardTarget(e.target, i);
+              if (study != null) return goto(study);
               if (e.shiftKey) prev();
               else next();
             }}
@@ -58,7 +62,7 @@ export function Presenter() {
             <button type="button" className="pv-icon" aria-label="Previous slide" onClick={prev} disabled={i === 0}>
               <Chevron flip />
             </button>
-            <button type="button" className="pv-icon" aria-label="Next slide" onClick={next} disabled={i === slides.length - 1}>
+            <button type="button" className="pv-icon" aria-label="Next slide" onClick={next} disabled={!slides[nextIndex(i)]}>
               <Chevron />
             </button>
             {proto && audienceOpen ? (
@@ -77,7 +81,7 @@ export function Presenter() {
         <aside className="pv-side">
           <div className="pv-label">Next</div>
           <div className="pv-next" onClick={next}>
-            {i < slides.length - 1 ? <Still slide={slides[i + 1]} /> : <div className="pv-end">End of deck</div>}
+            {slides[nextIndex(i)] ? <Still slide={slides[nextIndex(i)]} /> : <div className="pv-end">End of deck</div>}
           </div>
           <Notes name={slide.name} />
         </aside>

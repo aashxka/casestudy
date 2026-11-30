@@ -1,4 +1,7 @@
 """
+SUPERSEDED (2026-11-29): scripts/deck-v2.py now writes src/deck/elastic-path.json. Running this would
+overwrite her theme-v2 deck; kept for the record of how the earlier version was built.
+
 The second case study, Elastic Path: "Making product status impossible to miss".
 
 Usage: python3 scripts/elastic-path.py   (writes src/deck/elastic-path.json)

@@ -1,7 +1,9 @@
 <!--
-Presenter notes, one section per slide: "## <Figma frame> · <what's on it>".
-Adapted from the "doordash" Figma Slides notes (17-minute rehearsal plan) to
-this deck's order. Write freely under a heading:
+Presenter notes, one section per slide: "## <slide name> · <what's on it>".
+Slide names are the ones in the presenter's top bar ("Figma 165"): the intro and
+Verdigris keep their old frame names; user goals / pains and Elastic Path use her
+new Figma frame numbers (file "Untitled", 2026-11-29). In deck order.
+Write freely under a heading:
   - bullet        → a talking point (wrap key words in **bold**)
   [cue]           → a private cue, shown muted
   → line          → the hand-off to the next slide
@@ -16,26 +18,21 @@ there gives you this file back with your edits.
 - Hi Rebecca, hi Terence — thanks for having me.
 [Aim for ~17 min. Intro under 90 s, research reveals brief, demo under 4 min.]
 
-## 2 · I'm Aashika.
-- I'm Aashika, a **product designer**.
-- About **three years** across research and design.
-- Lately I've been adding **vibe coding and motion** to my toolkit.
-→ A quick look at how I got here.
-
-## 3 · Timeline: UW, Sound Transit, Verdigris, Elastic Path
+## 2 · I'm Aashika. + timeline
 ⏱ 45 s
+- I'm Aashika, a **product designer** — about **three years** across research and design. Lately I've added **vibe coding and motion** to my toolkit.
+[The timeline comes in by itself, just after "I'm Aashika."]
 - Just finished my **master's in Human-Centered Design & Engineering at UW**.
 - **Capstone with Sound Transit** — information architecture for **LLM-based search**.
 - During grad school, **design apprentice at Verdigris** — that's today's case study.
 - Before that, **two and a half years at Elastic Path**, an enterprise e-commerce platform — I owned the **design system** and redesigned workflows.
 
-## 4 · How design: Sociology, Photography
+## 4 · How and why design?
+⏱ 25 s
 - I came to design through **sociology** and **photography**.
-[Add your own story — the old deck had no notes for this slide.]
-
-## 12 · Why design
 - I love **technology and simplicity** — making technology **usable**.
 - Working with **creative and logical thinkers** challenges me the most — that's where I have the most fun.
+[Add your own story for the three drawings.]
 
 ## 13 · Outside of design
 ⏱ 25 s
@@ -45,9 +42,9 @@ there gives you this file back with your edits.
 → So that's a little about me.
 
 ## 14 · Case studies
-- Today I'll walk you through an **investigative AI assistant for operations technicians**.
-- Happy to talk about the second one afterwards if it's useful.
-[Click the first card — it opens the case study.]
+- Two case studies: an **investigative AI assistant for operations technicians**, and a **product creation workflow** at Elastic Path.
+- I'll start with the first; happy to walk through the second too.
+[Click a card — it opens that case study. Each one ends on Thank you, and the next click comes back here.]
 
 ## 7 · Chatbot to investigative AI
 - The plan: a little **context**, what we **learned**, then the **pivot** and the **design** that came out of it.
@@ -75,37 +72,26 @@ there gives you this file back with your edits.
 ## 18 · Problem space
 [Divider — advance.]
 
+## 20 · The original chatbot (FDD Copilot)
+⏱ 15 s
+- Verdigris had prototyped an **AI chatbot** to make technicians' workflows easier — this is it: ask about the equipment, get an explanation back.
+→ Here's how their Head of Product framed the need.
+
 ## 19 · Quote: Jimit Shah, Head of Product
-⏱ 30 s
-- The **Head of Product** came to us: they'd prototyped an **AI chatbot** to make technicians' workflows easier.
+⏱ 20 s
 - His framing: technicians don't want to analyse charts — **they want the building to run efficiently**.
 
-## 20 · The original chatbot (FDD Copilot)
-- This was the **original chatbot** we tested: ask about the equipment, get an explanation back.
-- Our question was what came next — could they **use that response to move the investigation forward?**
-
 ## 21 · Business goals
-⏱ 20 s
+⏱ 25 s
 - Verdigris wanted **faster fault resolution**, **differentiation**, **more adoption**, and AI customers could **trust**.
-
-## 25 · Business goals + our question
-- So we asked: can the chatbot support **day-to-day work**?
-- Can they **understand** the response, **check its source**, and **take a next step**?
+- So we asked: can the chatbot support **day-to-day work**? Can technicians **understand** the response, **check its source**, and **take a next step**?
 
 ## 22 · Process
 - The original plan: **test the chatbot** and hand over **usability recommendations**.
 
-## 23 · Process, with the pivot
-- Once we saw the findings, there was a **bigger interaction problem** to explore.
-- We expanded the scope to **co-design, product design and prototyping**.
-→ Here's what led to that decision.
-
-## 24 · Research
-[Divider — advance.]
-
 ## 79 · Competitor analysis
 ⏱ 20 s (79–81)
-- We combined three things. First, how **other tools support investigations** — directions to explore.
+- For research we combined three things. First, how **other tools support investigations** — directions to explore.
 
 ## 80 · Secondary research
 - Then **secondary research** — cognitive load in chatbot responses and AI design playbooks.
@@ -113,41 +99,38 @@ there gives you this file back with your edits.
 ## 81 · Usability testing
 - And **usability testing**, to see where people actually got stuck.
 - We still had to work out what made sense for someone **troubleshooting physical equipment**.
-[Next click starts a short run that plays by itself (~11 s). Keep talking over it.]
+[Next click shows the results, then a short run plays by itself (~3 s): the participants walk off. Keep talking over it.]
 
-## 82 · Participants → criteria → results (plays by itself)
+## 83 · Criteria and results (plays by itself)
 ⏱ 40 s — plays by itself, keep talking
-- We tested with **nine participants** across HVAC and data-centre operations. I helped with **recruitment and testing**.
+- We tested with **nine participants** across HVAC and data-centre operations, recruited through LinkedIn, Reddit and Facebook ads. I helped with **recruitment and testing**.
 - Our criteria: know **where to start**, understand a **next step**, **check the evidence**, **recover** when unsure.
 - The chatbot **fell short across all of them**. **8 of 9** couldn't scan the response well enough to act. **All 9** wanted the next step named and asked **where the answer came from**.
 [Don't read every row. Have the task and participant breakdown ready if asked.]
 
-## 83
-= 82
-
 ## 83.1
-= 82
+= 83
 
 ## 83.2
-= 82
+= 83
 
 ## 83.3
-= 82
+= 83
 
 ## 83.4
-= 82
+= 83
 
 ## 83.5
-= 82
+= 83
 
 ## 83.6
-= 82
+= 83
 
 ## 83.7
-= 82
+= 83
 
 ## 83.8
-= 82
+= 83
 
 ## 84 · What the results meant
 - A small study, but a **clear pattern** and a direction to explore.
@@ -162,10 +145,8 @@ there gives you this file back with your edits.
 - It asked technicians to **leave their workflow**, **work out a prompt**, and translate a long answer back into the equipment problem.
 - Even with an explanation, they still had to figure out **what it meant and what to do**.
 
-## 40 · The pivot
-- So I questioned the **starting point**.
-
 ## 41 · Criteria and results
+- So I questioned the **starting point**.
 - The technician **already has an alert** and an equipment problem.
 - The chatbot made them turn that into a **question**, then **interpret** the answer and bring it back.
 - Shorter answers and better citations would help, but they **wouldn't close that gap**.
@@ -184,6 +165,11 @@ there gives you this file back with your edits.
 - That led to the pivot: **how might we help someone move from an alert to an informed next step — inside the workflow they already use?**
 - Hypothesis: an assistant that has the **alert context**, organised around **causes, evidence and next steps**.
 
+## 23 · Process, with the pivot
+- That changed the plan: there was a **bigger interaction problem** to explore.
+- We added the **pivot and co-design**, and expanded the scope to **product design and prototyping**.
+→ Into design.
+
 ## 45 · Design
 [Divider — advance.]
 
@@ -196,6 +182,20 @@ there gives you this file back with your edits.
 ⏱ 30 s
 - We didn't know the domain well enough to design alone — so we brought the **hypothesis and an empty journey map** into co-design with people who knew the work.
 - I showed where the chatbot fell short and proposed a **different interaction model**. Co-design let stakeholders **shape it with us** and built **agreement around the pivot**.
+
+## 163 · User goals
+⏱ 20 s
+- What came out of co-design, starting with what technicians are trying to do:
+- **Quickly identify the root cause** of an issue, **figure out a course of action**, **perform an action expecting success**, and **communicate** what's been done and what's pending.
+[Next click lights up user pains.]
+
+## 164 · User pains
+⏱ 20 s
+- And what gets in the way:
+- **Deciphering what the data means** is cumbersome.
+- In a large building or data centre, **identifying the right course of action** isn't easy.
+- Figuring out whether the **same issue was resolved before**, and **handoff**, are tricky.
+→ That's what the prototype is built around.
 
 ## 48 · Prototype — live demo
 ⏱ 3 min 45 s — live demo
@@ -217,10 +217,18 @@ there gives you this file back with your edits.
 - **Chat is still there** for follow-ups — just not the only way in. I also cut next steps down to **one recommendation**, alternatives on demand.
 [If it stalls, explain the flow from the slides. Don't debug live.]
 
-## 49 · Why these features?
-⏱ 25 s
-- I chose features around **one investigation**: understand what might be wrong → check the evidence → decide → carry the work forward.
-- **Root causes, recommended actions, related issues.** **Log and handoff** for the next person. **Simulation** was exploratory.
+## 61 · Where AI belongs
+⏱ 30 s
+- AI is useful for **bringing information together**, suggesting causes and drafting summaries — the technician still **checks the evidence and decides**.
+- Permissions, thresholds and navigation **don't need an LLM**.
+- The prototype shows the interaction — it **doesn't establish diagnostic accuracy**.
+[The * on this slide has no footnote yet — be ready if asked.]
+
+## 62 · Trade-offs
+⏱ 30 s
+- The main trade-off was **structure vs. flexibility**: a clearer starting point, but **chat kept** for follow-ups.
+- **Detail on demand** keeps the first view light — but uncertainty still has to stay **visible**.
+- In three months I focused on **one investigation journey**: evidence and next steps before expanding simulation.
 
 ## 50 · Concept iterations
 ⏱ 30 s
@@ -229,20 +237,11 @@ there gives you this file back with your edits.
 - We landed on an **assistant inside the alert**, with more structure.
 
 ## 51 · Design iterations
-⏱ 15 s
+⏱ 25 s
 - The first directions showed how easily this becomes **another wall of information**.
 - I worked back from what the technician needs **first** — less content, detail on demand.
+- Using their design system still meant decisions about **hierarchy** — what you notice first, how close the **evidence sits to the claim**. I added **24 components**, including **loading states**, and building in **React** let me judge the flow, not just static screens.
 [Point to the difference in hierarchy and density.]
-
-## 52 · Iteration feedback
-⏱ 5 s
-- Another step: I wanted **cause, evidence and next action** to feel connected.
-[Optional — 5 s max.]
-
-## 53 · Iterations — final design
-⏱ 15 s
-- These are the states I worked through — moving between **causes, evidence, actions and handoff**.
-- Building it in **React** let me judge the flow, not just static screens.
 
 ## 54 · Investigate within the alert (hidden)
 [Hidden slide.]
@@ -263,25 +262,6 @@ there gives you this file back with your edits.
 
 ## 59 · Track issues in one place (hidden)
 [Hidden slide.]
-
-## 60 · Design system: 24 components
-⏱ 45 s
-- **24 components**, including **loading states**, to keep the investigation consistent.
-- A lot of the visual work was **hierarchy** — what you notice first, how close the **evidence sits to the claim**.
-- Building with **Claude Code + React** let me evaluate **panel behaviour and transitions**, not just static screens.
-
-## 61 · Where AI belongs
-⏱ 30 s
-- AI is useful for **bringing information together**, suggesting causes and drafting summaries — the technician still **checks the evidence and decides**.
-- Permissions, thresholds and navigation **don't need an LLM**.
-- The prototype shows the interaction — it **doesn't establish diagnostic accuracy**.
-[The * on this slide has no footnote yet — be ready if asked.]
-
-## 62 · Trade-offs
-⏱ 30 s
-- The main trade-off was **structure vs. flexibility**: a clearer starting point, but **chat kept** for follow-ups.
-- **Detail on demand** keeps the first view light — but uncertainty still has to stay **visible**.
-- In three months I focused on **one investigation journey**: evidence and next steps before expanding simulation.
 
 ## 63 · Usability test after redesign
 ⏱ 15 s
@@ -308,102 +288,133 @@ there gives you this file back with your edits.
 - Following that problem took this from a usability study to a **redesign and a working prototype**.
 - Next time I'd test the move from **understanding → choosing an action** earlier.
 
-## EP1 · Making product status impossible to miss
-⏱ 15 s
-- My second case study is from **Elastic Path**, a B2B e-commerce platform where merchandisers create products and publish them to storefronts.
-- **2024, one quarter, shipped.**
-→ My role.
-
-## EP2 · Role and team
-- I was the **sole UX researcher and designer**.
-- I worked with a **product manager, developers and a tech lead**.
-
-## EP3 · Context
-- How this project started.
-
-## EP4 · How this became a priority
-⏱ 40 s
-- I kept seeing the **same support tickets in Slack**: products weren't showing up on merchant storefronts, and that cost revenue.
-- The **root cause**: the UI gave **false confidence**. Backend state and the status indicators were out of sync.
-- Old **Jira tickets** showed it had been backlogged several times.
-- I brought it to the design team, pitched it, and got product to **prioritize it for the next quarter**.
-
-## EP5 · Why it was timely
-- The company was modernizing the UI as part of a **PLG rebrand**.
-- **Sales was losing demos** to competitors with cleaner, more modern interfaces.
-
-## EP6 · Business goals
-- Rapid customer value through **product-led growth**.
-- A UI that **rivals competitors**.
-- Make the **power of the software visible** to users and prospects.
-
-## EP7 · Research
-
-## EP8 · How I approached the problem
-⏱ 40 s
-- **Heuristic analysis** to rank issues by how critical they were.
-- **50+ session replays** in PostHog to see where people got stuck.
-- **Stakeholder interviews** with the technical partners: the UI predated me.
-- **5 contextual inquiries** with customers over Zoom.
-- **Competitive analysis** of Shopify, Salesforce, Commerce Tools and Wix.
-
-## EP9 · Two types of merchandisers
-- **Small companies**: one person handles the whole product lifecycle.
-- **Larger companies**: specialized roles for product info, hierarchies and pricing.
-
-## EP10 · The same pain points
-- Different workflows, **the same pain points**: slow, **low trust**, and no way to tell whether a product was **actually live**.
-
-## EP11 · Job to be done
-- Merchandisers need a **fast, reliable** way to prepare and launch products, without disrupting revenue.
-
-## EP12 · Design
-
-## EP13 · Design challenge
-- How might we help **all users** create products efficiently and **start selling** them quickly?
-
-## EP14 · Design principles
-- **Different mindsets**: generalists and specialists.
-- **Trust** built into the process.
-- **Flexibility**.
-
-## EP15 · Problems with the legacy experience
-[Point at the annotations on the screenshot.]
-- It didn't follow the merchandiser workflow, and **status was misleading or easy to miss**.
-- Nothing said whether a product would appear on the storefront, so products went out **incomplete or invisible**.
-
-## EP16 · New navigation and IA
-- Navigation **grouped by type of work**, the way teams actually split it.
-- One progressive structure for **generalists and specialists**.
-
-## EP17 · Status you can't miss
-- The goal: make it **impossible to miss** whether a product is live.
-- The **Live / Draft pill** is the most important status, so it sits at the top.
-- **"Not ready for storefront"** explains itself on hover.
-
-## EP18 · Form design decisions
-- The form follows the **real merchandiser workflow**, with progressive disclosure for specialists.
-- **Clearer hierarchy and required fields**; status and readiness are always present.
-
-## EP19 · Outcomes
-
-## EP20 · Outcomes
-⏱ 30 s
-- It **shipped**, with **57% fewer support tickets**.
-- In testing: **100% task completion**, **33% faster**, and SUS went from **64.3 to 88.5**.
-- It helped win **4 new customers** and added **7 reusable components**.
-
-## EP21 · Reflection
-
-## EP22 · What I would improve next time
-[Add your points; the slide has a placeholder.]
-
-## EP23 · Biggest learning
-- Design systems are strongest when they **make complex workflows easier to trust**.
-- Encoding **draft, ready and live** as product logic gave every team a shared language.
-→ Thank you.
-
 ## 68 · Thank you for listening!
 - Thank you, Rebecca and Terence.
 - Happy to go deeper on the **pivot**, the **interaction decisions**, or how I **used AI to design and build** the prototype.
-[Pause — let them choose.]
+[Pause — let them choose. The next click goes back to the case-study cards.]
+
+## 165 · Improved product creation workflow
+⏱ 15 s
+- My second case study is from **Elastic Path**, a B2B e-commerce platform where merchandisers create products and publish them to storefronts.
+- **Redesigning a core merchandising flow** for speed, reliability and growth — and it **shipped**.
+
+## 166 · Role and team
+⏱ 15 s
+- I was the **end-to-end UX researcher and designer**.
+- I worked with a **product manager, developers and a tech lead**, over about **three months**.
+
+## 167 · Context
+- How this project started.
+
+## 168 · Company
+⏱ 15 s
+- Elastic Path is an **enterprise e-commerce platform** — merchandisers build and manage digital storefronts.
+- Customers include brands like **T-Mobile, UGG, Pokémon and Breville**.
+
+## 169 · The problem(s)
+[Divider — advance.]
+
+## 170 · Live on the platform, missing from the storefront
+⏱ 25 s
+- I kept seeing the **same support tickets in Slack**: a product was marked **Live** on the platform, but it **wasn't showing up** on the merchant's storefront.
+- The **root cause**: the UI gave **false confidence** — backend state and the status indicators were out of sync.
+
+## 171 · Missing products cost sales
+⏱ 15 s
+- A product that looks live but isn't there is **lost revenue** for the merchant.
+- Old **Jira tickets** showed it had been backlogged several times.
+
+## 177 · Research
+[Divider — advance.]
+
+## 172 · Research: merchandisers, PostHog, competitors
+⏱ 25 s
+- **Interviews with merchandisers**, including **5 contextual inquiries** over Zoom.
+- **50+ session replays** in PostHog to see where people got stuck.
+- **Competitive analysis** of Shopify, Salesforce, Commerce Tools and Wix.
+
+## 173 · Research: engineering, support, sales
+⏱ 20 s
+- **Engineering interviews** with the technical partners — the UI predated me.
+- **Support tickets**, and **sales interviews**: sales was **losing demos** to competitors with cleaner, more modern interfaces.
+
+## 174 · The cost of the legacy experience
+⏱ 25 s
+- For **merchandisers**, inefficient workflows were a **quality-of-life and trust** issue.
+- For **existing customers**, products that weren't available meant **missed sales**.
+- For **Elastic Path**, we were **losing prospective customers** to competitors.
+
+## 178 · Roadmap alignment
+[Divider — advance.]
+
+## 175 · Getting it prioritized
+⏱ 30 s
+- The challenge wasn't just designing it — it was **getting it on the roadmap**.
+- I brought the **research and evidence**, worked through **engineering pushback**, and aligned the **CXOs** — and product **prioritized it for the next quarter**.
+- It was timely: the company was modernizing the UI as part of a **product-led growth rebrand**.
+
+## 179 · Users
+[Divider — advance.]
+
+## 180 · Two ways of working
+⏱ 20 s
+- **Small businesses**: one person handles the whole lifecycle — orders, pricing, cataloging.
+- **Enterprises**: specialized roles for each part.
+
+## 181 · The same frustrations
+⏱ 20 s
+- Different workflows, **the same pain points**: creating products was **slow**, people **feared losing work** or making irreversible mistakes, and there was **no way to tell whether a product was ready to sell**.
+
+## 182 · Design
+[Divider — advance.]
+
+## 183 · How might we
+⏱ 15 s
+- **How might we help merchandisers get products to market faster, with confidence?**
+
+## 184 · Design principles
+⏱ 20 s
+- **Accommodate different mindsets** — generalists and specialists.
+- **Build trust into the process.**
+- **Keep workflows flexible and clear.**
+
+## 185 · Product-led growth
+⏱ 20 s
+- Onboarding that gets a new user to their **first product** quickly: one question — what are you creating — then straight into the form.
+
+## 186 · New form and navigation layout
+⏱ 25 s
+- Navigation **grouped by type of work**, the way teams actually split it — one progressive structure for **generalists and specialists**.
+- The form follows the **real merchandiser workflow**, with clearer hierarchy and required fields.
+
+## 187 · Making the system trustworthy
+⏱ 25 s
+- The goal: making product status **impossible to miss** — is this product live or not?
+- The **Live / Draft** status sits at the top; **"Not catalog ready"** says what's missing, and **"Ready to appear in a catalog"** confirms it.
+
+## 188 · Prototype
+[Click "Prototype" — it opens the live prototype full screen. "Go back to slides" is bottom-left.]
+[Walk one product: create it → onboarding → the form. Point at the status and what's still missing.]
+
+## 189 · Outcomes and impact
+⏱ 30 s
+- It **shipped**, with **57% fewer support tickets** — and in testing:
+- **100% task completion**, **33% less time** to complete the task, and SUS went from **64.3 to 88.5**.
+
+## 190 · The foundation for the platform
+⏱ 15 s
+- This redesign became the **foundation for the rest of the platform** — it helped win **4 new customers** and added **7 reusable components**.
+
+## 192 · Biggest learning
+⏱ 20 s
+- Design systems are strongest when they **make complex workflows easier to trust**.
+- The components were adopted across the platform because they solved a recurring problem: **progress, risk and readiness** in complex workflows.
+
+## 191 · What I would have done next
+⏱ 15 s
+- Make the system feel **truly flexible** — that would have needed considerable engineering support.
+
+## 193 · Thank you for listening!
+- Thank you, Rebecca and Terence.
+- Happy to go deeper on **getting it prioritized**, the **status design**, or the **design system**.
+[The next click goes back to the case-study cards.]
