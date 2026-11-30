@@ -653,15 +653,18 @@ button {
 /* Stat cards (results after the redesign): stat + words, padding 24, 24 apart. DESIGN_SYSTEM.md → Components. */
 [data-layer="Result cards"] {
   display: flex;
+  align-items: stretch;      /* the three cards share the tallest one's height */
   gap: 24px;
-  width: max-content !important;
-  max-width: 1200px;
+  width: 1200px !important;
+  height: auto !important;
 }
+/* three equal cards; the words wrap (24 / 32 needs more than one line in a third) */
 [data-layer="Result cards"] > div {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  width: max-content !important;
+  align-items: baseline;
+  gap: 24px;
+  flex: 1 1 0;
+  width: auto !important;
   min-width: 0;
   height: auto !important;
   padding: 24px;
@@ -675,7 +678,7 @@ button {
   height: auto !important;
   white-space: nowrap;
 }
-[data-layer="Result cards"] [data-layer="Body"] > div { white-space: nowrap !important; }
+[data-layer="Result cards"] [data-layer="Body"] { flex: 1 1 0; width: auto !important; white-space: normal; }
 
 /* Context cards (#10–11): each click brings the next card forward (1.2×, the rest at 50 %).
    Cards are 389 wide and 24 apart; a focused card grows by 78 px, so the cards after it step right by 78. */

@@ -27,7 +27,7 @@ export const MOTION = {
   /** One thing leads: new content waits this long after the heading, so the eye lands on the heading first. */
   lead: 80,
   /** Process 22 → 23: the row opens on a quick ease-out; the new steps fade into the gap once it has opened. */
-  split: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, delay: 280 },
+  split: { move: { duration: 500, easing: EASE_OUT } as KeyframeAnimationOptions, delay: 280, settle: 820 },
   /**
    * The intro (1 → 2 → 4 → 13). A headline sinks below its baseline (an ease-in: it leaves),
    * then the next rises from its own (`reveal`). `beat` (her 180 ms) spaces the timeline after

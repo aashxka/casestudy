@@ -69,18 +69,20 @@ def roles(T):
         'role_value': dict(f='sf', sz=20, w=510, lh=28, c=a),
         'heading': dict(f='b', sz=48, w=500, lh=60, c=ink, opsz=14),
         'quote': dict(f='b', sz=40, w=500, lh=52, ls='-0.02em', c=ink, opsz=14),
-        'lead': dict(f='sf', sz=24, w=400, lh=30, c=ink),
+        'lead': dict(f='sf', sz=24, w=400, lh=32, c=ink),
         'body': dict(f='sf', sz=20, w=400, lh=28, c=ink),
         'cite': dict(f='sf', sz=24, w=400, lh=32, c=ink),
         'label': dict(f='b', sz=20, w=400, lh=31, ls='0.01em', c=ink, opsz=14),
         'card_label': dict(f='b', sz=20, w=400, lh=31, ls='0.01em', c=a, opsz=14),
         'card_body': dict(f='sf', sz=24, w=400, lh=32, c=a),
         # her round 2: the words in icon and step cards are SF Pro 20; the dates are the words' colour at 50 %
-        'words': dict(f='sf', sz=20, w=400, lh=28, c=a),
+        # 2026-11-30: card words are the process words' style at body size, 24 / 32 (business goals, principles,
+        # co-design, user goals / pains). The process chips keep 20 px (five must fit on one line) at 32 line height.
+        'words': dict(f='sf', sz=24, w=510, lh=32, c=a),
         'step_date': dict(f='sf', sz=20, w=400, lh=28, c=rgba(a, 0.5)),
-        'step_words': dict(f='sf', sz=20, w=510, lh=28, c=a),
+        'step_words': dict(f='sf', sz=20, w=510, lh=32, c=a),
         'chip_date': dict(f='sf', sz=20, w=400, lh=28, c=rgba(ink, 0.5)),
-        'chip_words': dict(f='sf', sz=20, w=510, lh=28, c=ink),
+        'chip_words': dict(f='sf', sz=20, w=510, lh=32, c=ink),
         'table_head': dict(f='b', sz=24, w=500, lh=31, c=a, opsz=14),
         'table_head_out': dict(f='b', sz=24, w=500, lh=31, c=ink, opsz=14),
         'table_row': dict(f='sf', sz=16, w=400, lh=24, c=T['soft']),
@@ -398,6 +400,7 @@ s4 = intro('4', [*d4, text('Headline', 'How and why design?', 462, 550, 778, 242
 d13 = [drawing(k, '137', layer, o=0.2) for k, layer in DRAW]
 d13[0].update(y=EDGE, f=d4[0]['f'])     # the same drawing as on 4, faded
 new13 = [drawing('Drawing 4', '137', 'image 48'), drawing('Photo 1', '137', 'IMG_1980 1'), drawing('Photo 2', '137', 'image 36')]
+new13[2].pop('sh', None)     # the Kindle: no drop shadow (her ask, 2026-11-30)
 s13 = intro('13', [*d13, *new13, text('Headline', 'Outside of design', 462, 550, 778, 242, HEADLINE, va='B', ha='R')])
 
 # 14 · the two case studies; each card opens its study
@@ -534,7 +537,7 @@ group['h'] = quote_box['y'] + quote_box['h']
 group['y'] = centre(group['h'], EDGE)
 
 # icon cards (21 business goals, 46 design principles): 282 wide, 24 in, icon on top, words at the bottom
-ICON_W, ICON_H = (1200 - 3 * GAP) // 4, PAD + 60 + 32 + 56 + PAD     # 282 × 196 (her cards)
+ICON_W, ICON_H = (1200 - 3 * GAP) // 4, PAD + 60 + GAP + 64 + PAD     # 282 × 196: icon, 24, two lines of 24 / 32
 # her icons (round 2, aqua line art on transparent), at the size of the ones they replace
 ICON = lambda name, w, h: {'f': [{'src': f'/deck/img/icon-{name}.png', 'mode': 'FILL'}], 'w': w, 'h': h}
 GOAL_ICONS = [ICON('clock', 60, 57), ICON('chess', 52, 60), ICON('people', 60, 60), ICON('handshake', 60, 60)]
@@ -551,7 +554,7 @@ def icon_cards(row, icons):
         card.update(x=i * (ICON_W + GAP), y=0, w=ICON_W, h=ICON_H, r=CARD_R, f=[{'c': V['dark']}])
         icon.update(x=PAD, y=PAD)
         restyle(words, R['words'], VS)
-        words.update(x=PAD, y=ICON_H - PAD - 56, w=ICON_W - 2 * PAD, h=56, va='B')
+        words.update(x=PAD, y=ICON_H - PAD - 64, w=ICON_W - 2 * PAD, h=64, va='B')
     row.update(w=1200, h=ICON_H)
 
 
@@ -565,52 +568,42 @@ content.update(y=centre(ICON_H), h=ICON_H, w=1200)
 kids(content)[0].update(h=ICON_H)
 icon_cards(find(content, 'Cards'), PRINCIPLE_ICONS)
 
-# process (22 → 23): chips hug their words (two lines), 24 in and 24 apart.
-# 22: the five steps, centred. 23 (her 149): the row opens to the edges and
-# pivot + co-design sit above the gap it leaves.
+# process (22 → 23). Her 2026-11-30 asks: 22, the five steps on ONE line each and the row across the whole
+# width (each chip hugs its words; the spare width is shared out). 23, pivot and co-design come down INTO the
+# row. Seven chips can't hold one-line words 24 apart (1440 px for 1200), so on 23 the words take two lines.
+STEP_W1 = {'Project kickoff': 141, 'Usability study': 144, 'Synthesize evidence': 199, 'Design hypothesis': 178,
+           'Test & hand off': 147, 'Pivot': 49, 'Co-design': 101}       # one line, SF Pro Medium 20, measured
 CHIP_IN = {'Project kickoff': 70, 'Usability study': 94, 'Synthesize evidence': 107, 'Design hypothesis': 107,
-           'Test & hand off': 82, 'Pivot': 50, 'Co-design': 102}           # widest line, measured at 20 px
-STEP_H = PAD + 28 + 8 + 56 + PAD      # 140
-PAIR_H = PAD + 28 + 8 + 28 + PAD      # 112
+           'Test & hand off': 82, 'Pivot': 50, 'Co-design': 102}           # widest of two lines, at 20 px
+STEP_H1 = PAD + 28 + GAP + 32 + PAD     # 132: date, 24, one line
+STEP_H2 = PAD + 28 + GAP + 64 + PAD     # 164: date, 24, two lines
 DATES = {'Project kickoff': 'Sep', 'Usability study': 'Sep - Oct', 'Synthesize evidence': 'Nov', 'Pivot': 'Nov',
          'Co-design': 'Nov', 'Design hypothesis': 'Nov', 'Test & hand off': 'Dec'}
 
 
-def chip(words, x, y, pair=False):
-    w = CHIP_IN[words] + 2 * PAD
-    h = PAIR_H if pair else STEP_H
+def chip(words, x, w, h, pair=False):
     date = text('Date', DATES[words], PAD, PAD, w - 2 * PAD, 28, VS.add(R['chip_date' if pair else 'step_date']))
-    body = text('Body', words, PAD, PAD + 28 + 8, w - 2 * PAD, h - 2 * PAD - 36, VS.add(R['chip_words' if pair else 'step_words']))
-    return box(words, x, y, w, h, V['chip'] if pair else V['dark'], CARD_R, [date, body])
+    body = text('Body', words, PAD, PAD + 28 + GAP, w - 2 * PAD, h - 2 * PAD - 28 - GAP,
+                VS.add(R['chip_words' if pair else 'step_words']))
+    return box(words, x, 0, w, h, V['chip'] if pair else V['dark'], CARD_R, [date, body])
+
+
+def full_row(names, inner, h, pairs=()):
+    widths = [inner[n] + 2 * PAD for n in names]
+    spare = (1200 - sum(widths) - GAP * (len(names) - 1)) / len(names)
+    out, x = [], 0
+    for n, w in zip(names, widths):
+        w = round(w + spare, 2)
+        out.append(chip(n, round(x, 2), w, h, n in pairs))
+        x += w + GAP
+    return out
 
 
 STEPS = ['Project kickoff', 'Usability study', 'Synthesize evidence', 'Design hypothesis', 'Test & hand off']
-ROW_Y = centre(STEP_H)
-widths = [CHIP_IN[s] + 2 * PAD for s in STEPS]
-row_w = sum(widths) + GAP * (len(STEPS) - 1)
-x = (1200 - row_w) / 2
-row22 = []
-for s, w in zip(STEPS, widths):
-    row22.append(chip(s, round(x, 2), 0))
-    x += w + GAP
-find(root('22'), 'Frame 35').update(x=EDGE, y=ROW_Y, w=1200, h=STEP_H, c=row22)
-row23, x = [], 0
-for s, w in zip(STEPS[:3], widths[:3]):
-    row23.append(chip(s, x, 0))
-    x += w + GAP
-gap_l = x - GAP
-x = 1200
-right = []
-for s, w in reversed(list(zip(STEPS[3:], widths[3:]))):
-    x -= w
-    right.insert(0, chip(s, x, 0))
-    x -= GAP
-gap_r = x + GAP
-pair_w = CHIP_IN['Pivot'] + CHIP_IN['Co-design'] + 4 * PAD + GAP
-px = (gap_l + gap_r) / 2 - pair_w / 2
-pair = [chip('Pivot', round(px, 2), -GAP - PAIR_H, True),
-        chip('Co-design', round(px + CHIP_IN['Pivot'] + 2 * PAD + GAP, 2), -GAP - PAIR_H, True)]
-find(root('23'), 'Frame 37').update(x=EDGE, y=ROW_Y, w=1200, h=STEP_H, c=row23[:3] + pair + right)
+find(root('22'), 'Frame 35').update(x=EDGE, y=centre(STEP_H1), w=1200, h=STEP_H1, c=full_row(STEPS, STEP_W1, STEP_H1))
+SEVEN = STEPS[:3] + ['Pivot', 'Co-design'] + STEPS[3:]
+find(root('23'), 'Frame 37').update(x=EDGE, y=centre(STEP_H2), w=1200, h=STEP_H2,
+                                     c=full_row(SEVEN, CHIP_IN, STEP_H2, ('Pivot', 'Co-design')))
 VS_SLIDES['23']['root']['c'] = [c for c in kids(root('23')) if c['t'] != 'NAV'] + [nav('pivot', V, False)]
 
 # research methods (79–81): the tiles are cards now; the drawings turn light
@@ -656,10 +649,11 @@ s = copy.deepcopy(VS_SLIDES['83.8'])
 s['name'] = s['root']['k'] = '84'
 ppl = find(s['root'], 'Participants')
 ppl['c'] = [k for k in ppl['c'] if k['k'].startswith('Sitting')]
+# 2026-11-30: back to her black pixel drawing (the cheering one had white paper), and the table stays
+cheer = find(OLD['84']['root'], 'Sitting 1')['f']
 for k in ppl['c']:
-    k['f'] = [{'src': '/deck/img/participant-cheering.png', 'mode': 'FILL'}]
+    k['f'] = copy.deepcopy(cheer)
     k['x'] = round(k['x'] - 40, 2)
-s['root']['c'] = [c for c in s['root']['c'] if c['k'] != 'Table']
 VS_SLIDES['84'] = s
 
 # the collage (42, 43) showed a picture of the old light table: it is the live dark table now,
@@ -694,14 +688,14 @@ shift([card], 640 - (x0 + x1) / 2, 404 - (y0 + y1) / 2)
 # co-design (47): 3 × 2 step cards, 24 in and 24 apart
 steps = find(root('47'), 'Steps')
 COL = (1200 - 2 * GAP) // 3
-CO_H = PAD + 28 + GAP + 56 + PAD      # 156: date, 24, two lines of words
+CO_H = PAD + 28 + GAP + 64 + PAD      # 164: date, 24, two lines of 24 / 32
 for i, card in enumerate(kids(steps)):
     card.update(x=(i % 3) * (COL + GAP), y=(i // 3) * (CO_H + GAP), w=COL, h=CO_H, r=CARD_R)
     date, words = kids(card, 'Date')[0], kids(card, 'Body')[0]
     restyle(date, R['step_date'], VS)
     date.update(x=PAD, y=PAD, w=COL - 2 * PAD, h=28)
-    restyle(words, R['step_words'], VS)
-    words.update(x=PAD, y=PAD + 28 + GAP, w=COL - 2 * PAD, h=56, va='T')
+    restyle(words, R['words'], VS)
+    words.update(x=PAD, y=PAD + 28 + GAP, w=COL - 2 * PAD, h=64, va='T')
 block = 2 * CO_H + GAP
 find(root('47'), 'Content').update(y=centre(block), h=block)
 steps.update(y=0, h=block)
@@ -736,12 +730,16 @@ for i, col in enumerate(kids(cards)):
     b_['tx'] = b_['tx'].replace('\n', ' ')
     restyle(t, dict(R['cite'], w=510), VS)
     restyle(b_, dict(R['cite'], c=V['ink50']), VS)
-    t.update(x=0, y=0, w=TCOL, h=32, va='T')
-    b_.update(x=0, y=32 + 16, w=TCOL, h=96, va='T')
+    # /impeccable polish (2026-11-30): a hairline over each column ties the three into one set; the
+    # trade-off and what it cost read as one group (8 apart), 24 under the rule
+    t.update(x=0, y=1 + GAP, w=TCOL, h=32, va='T')
+    b_.update(x=0, y=t['y'] + 32 + 8, w=TCOL, h=96, va='T')
+    col['c'] = [box('Rule', 0, 0, TCOL, 1, rgba(V['ink'], 0.2)), t, b_]
     col.pop('clip', None)
-    col.update(x=i * (TCOL + GAP), y=0, w=TCOL, h=32 + 16 + 96)
-cards.update(y=0, h=144)
-find(root('62'), 'Content').update(h=144, y=centre(144))
+    col.update(x=i * (TCOL + GAP), y=0, w=TCOL, h=b_['y'] + 96)
+TO_H = 1 + GAP + 32 + 8 + 96
+cards.update(y=0, h=TO_H)
+find(root('62'), 'Content').update(h=TO_H, y=centre(TO_H))
 
 # concept / design iterations (50, 51): her round 2 — the screens sit on the page (no tray),
 # caption 16 under each, SF Pro 24 in ink
@@ -756,7 +754,7 @@ for name, cap_lines in [('50', 1), ('51', 2)]:
         for img in kids(screen):
             img.update(x=0, y=0, w=HALF, h=shot_h)
         restyle(cap, R['lead'], VS)
-        cap.update(x=0, y=shot_h + 16, w=HALF, h=cap_lines * 30, va='T')
+        cap.update(x=0, y=shot_h + 16, w=HALF, h=cap_lines * 32, va='T')
         col.pop('f', None)
         col.pop('r', None)
         col.update(x=i * (HALF + GAP), w=HALF, h=cap['y'] + cap['h'])
@@ -766,27 +764,37 @@ for name, cap_lines in [('50', 1), ('51', 2)]:
     screens['h'] = h
     content.update(h=h, y=centre(h))
 
-# single screens in a dark tray (63, hidden 54–59)
+# 63 (2026-11-30): no dark tray behind the screen any more, as on 50 / 51
+c63 = find(root('63'), 'Content')
+tray = find(c63, 'Screen')
+shot63 = kids(tray)[0]
+tray.pop('f', None)
+shot63.update(x=round((1200 - shot63['w']) / 2, 2), y=0)
+tray.update(h=shot63['h'])
+c63['h'] = shot63['h']
+# single screens in a dark tray (hidden 54–59)
 for name in ['63', '54', '55', '56', '57', '58', '59']:
     content = find(root(name), 'Content')
     content['y'] = centre(content['h'])
 
 # user goals → user pains (her 163, 164): the heading that is not lit sits at 24 %; cards 24 apart
+# 2026-11-30: pains use the goals' card size (her ask), words 24 / 32 up to three lines under the icon
+GOALS_W = conv(next(c for c in RAW['163']['c'] if c['n'] == 'Frame 35'), '163', VS)['w']
 for name, frame_ in [('163', '163'), ('164', '164')]:
     fr = RAW[frame_]
     group = conv(next(c for c in fr['c'] if c['n'] == 'Frame 35'), frame_, VS)
     group['k'] = 'Goals' if name == '163' else 'Pains'
     cards_ = [c for c in group['c']]
     cols = 2
-    cw = (group['w'] - GAP) / 2
-    ch = 224
+    cw = (GOALS_W - GAP) / 2
+    ch = PAD + 60 + GAP + 96 + PAD      # 228
     for i, c in enumerate(cards_):
         c['k'] = f"{group['k']} {i + 1}"
         c.update(x=round((i % cols) * (cw + GAP), 2), y=(i // cols) * (ch + GAP), w=round(cw, 2), h=ch, r=CARD_R)
         for k in c['c']:
             if k['t'] == 'TEX':
                 restyle(k, R['words'], VS)
-                k.update(x=PAD, y=ch - PAD - 84, w=round(cw - 2 * PAD, 2), h=84, va='B')
+                k.update(x=PAD, y=ch - PAD - 96, w=round(cw - 2 * PAD, 2), h=96, va='B')
             else:
                 # her icons (round 2); named per slide, so the icon swaps with its card
                 # instead of flying to the other slide's card
@@ -840,9 +848,9 @@ V_COPY = {
     'Quickly identify root cause of an issue': 'Quickly identify the root cause of an issue',
     'Figure out course of action ': 'Figure out a course of action',
     'Perform action expecting success': 'Perform an action, expecting success',
-    'Deciphering what data means is cumbersome': 'Deciphering what the data means is cumbersome',
+    'Deciphering what data means is cumbersome': 'Hard to tell what the data means',
     'in a large building or data centre, identifying the right course of action is not eeasy':
-        'In a large building or data centre, identifying the right course of action is not easy',
+        'Hard to pick the right action in a large building',
     'MS Human Centered Design + Engineering ': 'MS Human Centered Design + Engineering',
     'Capstone \nProject': 'Capstone\nProject',
     # 79–81 build one on another: the same words on every step
@@ -850,11 +858,26 @@ V_COPY = {
         'Research papers on cognitive load in chatbot responses and AI design playbooks.',
     # her wording, dictated
     'Figuring out if same issues have been resovled before, foing through files, handoff is tricky':
-        'Figuring out if same issues have been resolved before, handoff is tricky',
+        'Hard to find past fixes, and handoff is tricky',
+    # 21 · business goals: two lines each (her ask, 2026-11-30)
+    'Market differentiation': 'Market\ndifferentiation',
+    'Build trust in AI': 'Build trust\nin AI',
 }
 
+# 66, 67 lists: body 24 / 32 (her ask, 2026-11-30), 16 between items
+for name in ['66', '67']:
+    lst = find(root(name), 'List')
+    for i, t in enumerate(kids(lst)):
+        restyle(t, R['cite'], VS)
+        t.update(y=i * 48, h=32)
+    lst['h'] = len(kids(lst)) * 48 - 16
+    find(root(name), 'Content').update(h=lst['h'], y=centre(lst['h']))
+
 # prototype (48): a divider whose title opens the live prototype
-# results (64): the stat cards are dark (padding in theme.css)
+# results (64): the stat cards are dark (padding in theme.css); words 24 / 32 like every card (2026-11-30)
+for c in kids(find(root('64'), 'Result cards')):
+    for t in kids(c, 'Body'):
+        t['sg'] = [[a, b, VS.add(dict(VS.list[i], sz=24, lh=32))] for a, b, i in t['sg']]
 # 85, 44 statements, 39 notes, 62, 66, 67 lists: recoloured by theme()
 
 ORDER = ['1', '2', '4', '13', '14', '7', '15'] + KEEP
@@ -874,6 +897,15 @@ for name in ['163', '164']:
     built[name]['section'] = 'design'
 
 fix_copy(built.values(), V_COPY, VS)
+
+
+def lh32(ST):
+    for st in ST.list:
+        if st.get('sz') == 24:
+            st['lh'] = 32
+
+
+lh32(VS)
 deck = {'styles': VS.list, 'slides': [built[n] for n in ORDER]}
 json.dump(deck, open(f'{ROOT}/src/deck/frames.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 print('frames.json', len(deck['slides']), 'slides', len(VS.list), 'styles')
@@ -892,12 +924,12 @@ for label, w in NAV_W:
     ITEMS.append([label, x, SLOT(w)])
     x += SLOT(w) + 30
 SECTIONS = {
-    '167': 'context', '168': 'context', '169': 'problem(s)', '170': 'problem(s)', '171': 'problem(s)',
+    '167': 'context', '168': 'context', '169': 'problem(s)', '169.5': 'problem(s)', '170': 'problem(s)', '171': 'problem(s)',
     '177': 'research', '172': 'research', '173': 'research', '174': 'research', '178': 'roadmap', '175': 'roadmap',
     '179': 'users', '180': 'users', '181': 'users', '182': 'design', '183': 'design', '184': 'design', '185': 'design',
     '186': 'design', '187': 'design', '188': 'design', '189': 'outcomes', '190': 'outcomes', '192': 'learnings',
     '191': 'learnings'}
-EP_ORDER = ['165', '166', '167', '168', '169', '170', '171', '177', '172', '173', '174', '178', '175', '179', '180',
+EP_ORDER = ['165', '166', '167', '168', '169', '169.5', '170', '171', '177', '172', '173', '174', '178', '175', '179', '180',
             '181', '182', '183', '184', '185', '186', '187', '188', '189', '190', '192', '191', '193']
 EP_DIVIDERS = {'167': 'Context', '169': 'The\nproblem(s)', '177': 'Research', '178': 'Roadmap\nalignment',
                '179': 'Users', '182': 'Design', '188': 'Prototype', '193': 'Thank you\nfor listening!'}
@@ -968,6 +1000,20 @@ block = [left, lab, body, logos]
 shift(block, 0, centre(672, EDGE) - 0)
 left['x'] = EDGE
 slides['168'] = ep_slide('168', block)
+
+# 169.5 · Legacy UI (her frame 18:25208, added 2026-11-30): the old create-product page, her four notes on it
+LEG_H = 572
+ly = centre(LEG_H)
+NOTE = ES.add(dict(f='sf', sz=16, w=400, lh=24, c=EP['accent']))
+legacy = [heading('Legacy UI'), {'k': 'Legacy screen', 't': 'IMG', 'x': 212, 'y': ly, 'w': 855, 'h': LEG_H,
+                                 'src': '/deck/asset/18-25237.png'}]
+# (words, her tile's centre x, its top in her frame, words width at 16 px measured); her image top is 136
+for words_, cx, fy, tw in [('fragmented navbar', 912, 221, 144), ('low-friction status toggle', 948, 352, 190),
+                           ('hidden bundle workflow button', 647.5, 357, 234), ('page level save', 819.5, 633, 116)]:
+    w = tw + 32
+    legacy.append(box(f'Note / {words_}', round(cx - w / 2, 2), round(ly + fy - 136 - 2, 2), w, 40, EP['dark'], 4,
+                      [text('Body', words_, 16, 8, tw, 24, NOTE)]))
+slides['169.5'] = ep_slide('169.5', legacy)
 
 # 170 → 171 · "Live" on the platform, missing on the storefront
 for name in ['170', '171']:
@@ -1054,16 +1100,20 @@ for n in flow['c']:
     if n['t'] == 'TEX':                       # the arrows
         restyle(n, E['arrow'], ES)
         n.update(h=34, y=round(n['y'] - 8, 2))
-    elif n.get('f'):                          # roadmap approval: a dark card, 24 in
+    elif n.get('f'):                          # roadmap approval: a dark card, 24 in on every side
         t = n['c'][0]
         restyle(t, E['card_body'], ES)
-        t.update(x=PAD, y=PAD, h=32)
-        n.update(h=32 + 2 * PAD, y=round(107.5 - (32 + 2 * PAD) / 2, 2), r=CARD_R)
+        w = 210 + 2 * PAD                     # 'Roadmap approval' at 24 px, measured; right edge stays at the column
+        t.update(x=PAD, y=PAD, w=210, h=32, ha='C')
+        n.update(x=round(n['x'] + n['w'] - w, 2), w=w, h=32 + 2 * PAD, y=round(107.5 - (32 + 2 * PAD) / 2, 2), r=CARD_R)
     else:                                      # a step: drawing + label
         for k in n['c']:
             if k['t'] == 'TEX':
                 restyle(k, E['label'], ES)
                 k['h'] = 62
+arrows = [n for n in flow['c'] if n['t'] == 'TEX']
+tiles_ = [n for n in flow['c'] if n['t'] != 'TEX']
+arrows[-1]['x'] = round((tiles_[-2]['x'] + tiles_[-2]['w'] + tiles_[-1]['x']) / 2 - arrows[-1]['w'] / 2, 2)
 head175 = heading('Challenge: not just designing it, but getting it prioritized for the roadmap', 1014, 2)
 flow['y'] = centre(flow['h'], EDGE + 120)
 slides['175'] = ep_slide('175', [head175, flow])
@@ -1109,21 +1159,21 @@ for name in ['185', '186', '187']:
     shot_raw = imgs[-1]                       # the one on top
     shot = conv(shot_raw, name, ES)
     shot['k'] = 'Screen'
-    top = EDGE + 60 + 16 + 30
+    top = EDGE + 60 + 16 + 32
     shot.update(x=round(640 - shot['w'] / 2, 2), y=centre(shot['h'], top + 48 - 48))
-    slides[name] = ep_slide(name, [heading(title_), text('Lead', lead, EDGE, EDGE + 60 + 16, 1200, 30, ES.add(E['lead'])), shot])
+    slides[name] = ep_slide(name, [heading(title_), text('Lead', lead, EDGE, EDGE + 60 + 16, 1200, 32, ES.add(E['lead'])), shot])
 
 # 189 → 190 · outcomes
 fr = RAW['189']
 pics = conv(next(c for c in fr['c'] if c['n'] == 'Frame 2087324875'), '189', ES)
 pics['k'] = 'Results'
 lead = next(c for c in fr['c'] if c['n'] == 'Body')['tx']
-top = EDGE + 60 + 16 + 30
+top = EDGE + 60 + 16 + 32
 pics.update(x=round(640 - pics['w'] / 2, 2), y=centre(pics['h'], top))
 slides['189'] = ep_slide('189', [heading('Outcomes and impact'),
-                                 text('Lead', lead, EDGE, EDGE + 60 + 16, 1200, 30, ES.add(E['lead'])), pics])
-stmt = text('Statement', 'This redesign became the foundation for the rest of the platform.', EDGE, 0, 1000, 104, ES.add(E['quote']))
-stmt['y'] = centre(104)
+                                 text('Lead', lead, EDGE, EDGE + 60 + 16, 1200, 32, ES.add(E['lead'])), pics])
+stmt = text('Statement', 'This redesign became the foundation for the rest of the platform.', EDGE, 0, 1000, 32, ES.add(E['cite']))
+stmt['y'] = centre(32)
 slides['190'] = ep_slide('190', [heading('Outcomes and impact'), stmt])
 
 # 192 · the biggest learning; 191 · what I would have done next
@@ -1134,9 +1184,9 @@ para['sg'] = [[a, b, ES.add(dict(E['lead'], w=ES.list[i]['w'] if ES.list[i]['w']
 para.update(x=EDGE, w=794, h=150)
 para['y'] = centre(150, EDGE + 120)
 slides['192'] = ep_slide('192', [heading('Design systems are strongest when they make complex workflows easier to trust.', 1014, 2), para])
-nxt = text('Statement', 'Make the system feel truly flexible. That would have required considerable engineering support.',
-           EDGE, 0, 1000, 104, ES.add(E['quote']))
-nxt['y'] = centre(104)
+nxt = text('Statement', 'Make the system feel truly flexible.\nThat would have required considerable engineering support.',
+           EDGE, 0, 1000, 64, ES.add(E['cite']))
+nxt['y'] = centre(64)
 slides['191'] = ep_slide('191', [heading('What I would have done next'), nxt])
 
 EP_COPY = {
@@ -1147,9 +1197,11 @@ EP_COPY = {
     'CXO \nAlignment': 'CXO\nalignment', 'Roadmap approval.': 'Roadmap approval',
     'In addition to 57% lower support tickets,': 'In addition to 57% fewer support tickets:',
     'Customer Storefront': 'Customer storefront',
+    'Build trust into the process.': 'Build trust into\nthe process.',
     'Creating products was unnecessarily time consuming.': 'Creating products was unnecessarily time-consuming.',
 }
 fix_copy(slides.values(), EP_COPY, ES)
+lh32(ES)
 # the renamed pills hug their new words (measured at 20 px, 14 in)
 for name, word, w in [('172', 'PostHog Recordings', 193), ('172', 'Competitor Analysis', 190)]:
     pill = next(n for n in slides[name]['root']['c'] if n['k'] == 'Source / ' + {'PostHog Recordings': 'Posthog Recordings', 'Competitor Analysis': 'Comp Analysis'}[word])

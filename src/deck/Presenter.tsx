@@ -50,7 +50,7 @@ export function Presenter() {
               if ((e.target as HTMLElement).closest("a")) return;
               const section = navTarget(e.target, i);
               if (section != null) return goto(section);
-              const study = caseCardTarget(e.target, i);
+              const study = caseCardTarget(e.target, i, e.clientX);
               if (study != null) return goto(study);
               if (e.shiftKey) prev();
               else next();

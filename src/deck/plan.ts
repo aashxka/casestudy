@@ -625,27 +625,45 @@ function cardToSheet(cards: number, study: number, opening: boolean, cardName: s
 
 /**
  * 44 → 23 (her order puts the opened process after "How might we"): the page
- * crossfades in with the row still closed, as it stands on 22; then the first
- * three steps move left, the last two move right, and pivot + co-design fade
- * in above the gap they leave.
+ * crossfades in with the five steps closed up in the middle; then the first
+ * three move left, the last two move right, and pivot + co-design come down
+ * from above and settle into the gap, as part of the row (her ask, 2026-11-30).
  */
 function processSplit(from: number, to: number, view: View): Built {
   const below = staticLayers(from, view);
   const layers = staticLayers(to, view);
   layers[0].anims = [{ kf: [{ opacity: 0 }, { opacity: 1 }], opt: M.page }];
   const row = layers[0].children![0].children!.find((p) => p.node.k === "Frame 37");
-  const closed = slides.find((s) => s.name === "22")?.root.c?.find((n) => n.k === "Frame 35");
+  const steps = new Set(slides.find((s) => s.name === "22")?.root.c?.find((n) => n.k === "Frame 35")?.c?.map((c) => c.k));
+  const kids = row?.children ?? [];
+  // closed: the five steps (at their size on 23) side by side, 24 apart, centred in the row
+  const five = kids.filter((p) => steps.has(p.node.k)).sort((a, b) => a.node.x - b.node.x);
+  let x = (Number(row?.node.w ?? STAGE.width) - five.reduce((w, p) => w + p.node.w, 0) - 24 * (five.length - 1)) / 2;
+  const closed = new Map<string, number>();
+  five.forEach((p) => {
+    closed.set(p.node.k, x);
+    x += p.node.w + 24;
+  });
   const wait = Number(M.page.duration);
   const move = { ...M.split.move, delay: wait };
-  const appear = { ...M.fadeIn, delay: wait + M.split.delay };
-  row?.children?.forEach((p) => {
+  const settle = { duration: M.split.settle, easing: M.split.move.easing, delay: wait + M.split.delay };
+  kids.forEach((p) => {
     const n = p.node;
-    const old = closed?.c?.find((c) => c.k === n.k);
-    p.anims = old
-      ? [{ kf: [{ transform: tf(old.x, old.y) }, { transform: tf(n.x, n.y) }], opt: move }]
-      : [{ kf: [{ opacity: 0, transform: tf(n.x + n.w * 0.015, n.y + n.h * 0.015, 0, 0.97, 0.97) }, { opacity: 1, transform: tf(n.x, n.y) }], opt: appear }];
+    const above = n.y - n.h - 24;
+    p.anims = closed.has(n.k)
+      ? [{ kf: [{ transform: tf(closed.get(n.k)!, n.y) }, { transform: tf(n.x, n.y) }], opt: move }]
+      : [
+          {
+            kf: [
+              { opacity: 0, transform: tf(n.x, above - 12) },
+              { opacity: 1, transform: tf(n.x, above), offset: 0.3 },
+              { opacity: 1, transform: tf(n.x, n.y) },
+            ],
+            opt: settle,
+          },
+        ];
   });
-  return { layers: [...below, ...layers], duration: wait + Math.max(Number(M.split.move.duration), M.split.delay + Number(M.fadeIn.duration)) };
+  return { layers: [...below, ...layers], duration: wait + Math.max(Number(M.split.move.duration), M.split.delay + M.split.settle) };
 }
 
 /** A title rises from behind a mask at its own baseline. */

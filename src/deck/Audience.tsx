@@ -29,7 +29,7 @@ export function Audience() {
           if ((e.target as HTMLElement).closest("a, button")) return;
           const section = navTarget(e.target, nav.index);
           if (section != null) return goto(section);
-          const study = caseCardTarget(e.target, nav.index);
+          const study = caseCardTarget(e.target, nav.index, e.clientX);
           if (study != null) return goto(study);
           if (e.shiftKey) prev();
           else next();

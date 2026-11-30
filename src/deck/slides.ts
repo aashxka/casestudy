@@ -39,10 +39,17 @@ export function navTarget(target: EventTarget | null, index: number): number | n
 }
 
 /** The slide a click on a case-study card opens, or null when the click was elsewhere. */
-export function caseCardTarget(target: EventTarget | null, index: number): number | null {
+export function caseCardTarget(target: EventTarget | null, index: number, clientX?: number): number | null {
   if (slides[index]?.name !== "14" || !(target instanceof Element)) return null;
   const card = target.closest<HTMLElement>(Object.keys(CASE_CARDS).map((k) => `[data-layer="${k}"]`).join(", "));
-  const i = card ? at(CASE_CARDS[card.dataset.layer ?? ""]) : -1;
+  let key = card?.dataset.layer;
+  // Coming from 13 the cards rise ~2 s after the click, and a click before they land hits the page,
+  // not a card (it used to fall through to "next", i.e. the Verdigris study). Each card owns its half.
+  if (!key && clientX != null) {
+    const r = target.closest(".stage-box")?.querySelector<HTMLElement>(".stage")?.getBoundingClientRect();
+    if (r?.width) key = ((clientX - r.left) / r.width) * STAGE.width < STAGE.width / 2 ? "Card 1" : "Card 2";
+  }
+  const i = key ? at(CASE_CARDS[key]) : -1;
   return i >= 0 ? i : null;
 }
 /** Chapter dividers (Figma names): #E1EEF1, the chapter title rises from a mask as it fades in. */

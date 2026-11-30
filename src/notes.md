@@ -7,7 +7,8 @@ Write freely under a heading:
   - bullet        → a talking point (wrap key words in **bold**)
   [cue]           → a private cue, shown muted
   → line          → the hand-off to the next slide
-  ⏱ 30 s          → rough time on this slide
+  ⏱ 30 s          → rough time on this slide (Elastic Path adds the running
+                    total of its 12-minute talk: ⏱ 25 s · 1:20 elapsed)
   = 82            → same notes as slide 82
 Notes typed in the presenter view save in that browser; "Copy all notes"
 there gives you this file back with your edits.
@@ -240,109 +241,145 @@ there gives you this file back with your edits.
 [Pause for questions.]
 
 ## 165 · Improved product creation workflow
-⏱ 15 s
-- This project started with a toggle. A merchandiser could mark a product Live, go to their storefront and find nothing there. I’ll walk through how that support issue led us to redesign the way people create and launch products.
+⏱ 20 s · 0:20 elapsed
+- So this project is from my time at **Elastic Path**. It’s essentially a redesign of one of the most heavily used surfaces on our platform, the **product creation experience**.
+- What’s interesting about it is that it started off as a **very small UI fix** and ended up becoming a much bigger redesign.
 
 ## 166 · Role and team
-⏱ 15 s
-- I owned the research and design over three months, working with a PM, developers and a tech lead. My PM and I also worked together to get the redesign onto the roadmap.
+⏱ 10 s · 0:30 elapsed
+- For this project, I was the **end-to-end researcher and designer**, embedded in a team of developers, a tech lead and a product manager.
 
 ## 167 · Context
-- First, a little context on who used this every day.
+[Click straight on.]
 
 ## 168 · Company
-⏱ 15 s
-- Elastic Path powers commerce for brands like Breville and T-Mobile. The person using this screen is the merchandiser. They set up the product information, pricing and catalog placement behind what a shopper sees.
+⏱ 25 s · 0:55 elapsed
+- Just for a little bit of context, Elastic Path is an **e-commerce platform**. Our primary users are **merchandisers**, who set up and manage the products you and I buy on websites.
+- Some of our customers were Breville, Pokémon GO, T-Mobile and the parent company of UGG.
 
 ## 169 · The problem(s)
-[Advance to the support issue.]
+[Click straight on.]
 
 ## 170 · Live on the platform, missing from the storefront
-⏱ 25 s
-- That January, our design director brought me a spike in support tickets. Merchandisers had checked the obvious thing. Their product said Live. The toggle accepted that choice even when the backend requirements hadn’t been met. From their side, the screen had just confirmed they were done.
+⏱ 25 s · 1:20 elapsed
+- In January, we started seeing a **huge uptick in support tickets**. Customers were saying their products weren’t showing up on their websites, even though they’d made them live on our platform.
+- And it was really puzzling, because when you looked at the UI, the product was **clearly marked as live**.
 
 ## 171 · Missing products cost sales
-⏱ 15 s
-- Imagine finding out after a launch, when people are already shopping. The item they came for is missing. When I looked through older tickets, I found complaints about the surrounding form too. My PM and I wanted to see where people were getting stuck.
+⏱ 20 s · 1:40 elapsed
+- What we eventually figured out was that the **toggle could be turned on** whether or not the product actually met the backend requirements to be sold. So it was both a frontend and a backend issue.
+- Our director of design brought this to me, and the ask was essentially to **fix this toggle**.
 
 ## 177 · Research
-[Advance to how we investigated.]
+⏱ 20 s · 2:00 elapsed
+- But when I started looking through our support tickets, I found a **huge backlog of complaints** about the entire product creation process.
+- This was a legacy UI that had been in the backlog to be revamped for quite some time. Fixing the toggle would just have been a **Band-Aid** on a much bigger problem.
 
 ## 172 · Research: merchandisers, PostHog, competitors
-⏱ 25 s
-- I reviewed more than 50 PostHog replays. Repeated clicks showed me where to look, and five contextual inquiries let me ask what people expected to happen. I also looked at how other commerce tools handled creating, editing and saving products.
+⏱ 60 s · 3:00 elapsed
+- My PM was on board with exploring this further. We went through **PostHog recordings**, looking at rage clicks and how people actually interacted with the form.
+- We used those observations to prepare questions for **calls with our merchandisers**. I also looked beyond our direct competitors, at other products with complex create, read, update and delete workflows.
+- And when we actually spoke to merchandisers, they **absolutely hated this surface**. It wasn’t a flow they went through once and never came back to. It was what they came into work and looked at **every single day**.
+- That’s when I realized that beyond the money our customers were losing, this was genuinely a **quality-of-life issue** for the merchandisers themselves.
 
 ## 173 · Research: engineering, support, sales
-⏱ 20 s
-- The interface predated me, so I asked engineering how the status worked and support what customers tried before contacting them. Sales gave us another angle. Prospects were struggling to follow a workflow they’d understood more quickly in competing products.
+⏱ 35 s · 3:35 elapsed
+- Because this UI predated me, I also spoke to people across the company, especially **sales and developers**.
+- Sales said one of their biggest points of friction when demoing was how **unintuitive and dated** the UI was. We were losing customers to competitors who sometimes had fewer capabilities than we did, but whose products were just easier to use and looked more modern.
 
 ## 174 · The cost of the legacy experience
-⏱ 25 s
-- For merchandisers, this was a screen they came back to every morning. Having to double-check their work wore on them. A missing product meant missed sales for the merchant. And for our sales team, the same experience made the platform harder to demo.
+⏱ 15 s · 3:50 elapsed
+- So at this point, I was looking at **three different problems**: a quality-of-life issue for our users, a **revenue** issue for our existing customers, and an **acquisition** issue for us as a business.
 
 ## 178 · Roadmap alignment
-- My PM and I had a case for a redesign. We still had to find room for it.
+⏱ 10 s · 4:00 elapsed
+- So my PM and I pitched a complete redesign to our team, and initially everyone was on board.
 
 ## 175 · Getting it prioritized
-⏱ 30 s
-- Once we scoped it with engineering, we could see that reliable status and saving depended on backend work, and the team already had a full backlog. My PM and I brought the customer research and sales feedback to the CXO leading product-led growth. We could show what customers were encountering in their first session. The team prioritized the redesign for the next quarter.
+⏱ 60 s · 5:00 elapsed
+- But as we scoped it, what seemed like mostly frontend work actually needed quite a bit of **backend lifting**. We wanted the live status to reflect the real state of the product, rethink how saving worked, introduce new indicators and restructure the navigation.
+- That’s where we got a lot of **pushback**. Our developers already had a huge backlog, and even with all our research, it wasn’t enough to get this prioritized.
+- So we had to figure out who else could help us make the case. Our **CXO** was leading the company’s product-led growth efforts, and acquiring new customers was a major priority for him.
+- We brought it to him, framed around what we’d learned from our customers and from sales, and after a fair amount of back and forth, the redesign **made it onto the roadmap**.
 
 ## 179 · Users
-- Getting it prioritized raised a question about whose workflow we were designing for.
+⏱ 10 s · 5:10 elapsed
+- One of the interesting challenges coming out of the research was that we were designing for **two very different types of users**.
 
 ## 180 · Two ways of working
-⏱ 20 s
-- At an enterprise, one person might write the product details and hand it off to someone else for pricing. At a smaller merchant, the same person might do both jobs before lunch. I needed a flow that made sense end to end and let a specialist jump straight to their part.
+⏱ 35 s · 5:45 elapsed
+- Most of our existing customers were **large enterprises**, where merchandising was highly specialized. One group of people dealt with product information, another with pricing, and so on.
+- But with our shift towards product-led growth, we were also targeting **smaller companies**, where one person might handle that entire lifecycle.
+- So one needed **coordination and visibility** across a team, while the other just needed to get through the whole process **quickly and reliably**.
 
 ## 181 · The same frustrations
-⏱ 20 s
-- Both groups described the same moment of uncertainty. After spending time on a product, they still had to ask whether it had saved and whether it was ready to sell.
+⏱ 35 s · 6:20 elapsed
+- But even though their workflows were very different, their **underlying pain points** were almost identical.
+- Both felt the process was **inefficient**. There was very little **trust** in the system: people were afraid of losing their work or making irreversible mistakes.
+- And neither had a reliable way of knowing whether the product they’d spent all this time setting up was actually **ready to be sold**.
 
 ## 182 · Design
-[Advance to the design question.]
+[Click straight on.]
 
 ## 183 · How might we
-⏱ 15 s
-- I kept coming back to one question. How could we help someone get a product to market faster and feel confident walking away from it?
+⏱ 20 s · 6:40 elapsed
+- So the job to be done was actually quite simple. Merchandisers needed a **fast and reliable** way to prepare and launch products without disrupting revenue.
 
 ## 184 · Design principles
-⏱ 20 s
-- I used three checks. Could a first-time user see where to begin? Could a specialist go straight to the part they own? And could either of them tell what had been saved and what still stood between them and launch?
+⏱ 30 s · 7:10 elapsed
+- That gave me three things I wanted to be very intentional about. One, cater to both the **specialist and the generalist**. Two, **build trust into the process**, rather than expecting users to just trust the system. And three, keep it **flexible** enough for different team structures and ways of working.
+- I didn’t want to optimize for one type of customer at the expense of the other.
 
 ## 185 · Product-led growth
-⏱ 20 s
-- We used to rely on instructional content to explain product creation. I moved that first decision into the experience. A merchandiser chooses what they’re creating before they see the form, which matters when they’re trying the platform on their own.
+⏱ 35 s · 7:45 elapsed
+- The first thing I looked at was somebody coming into this platform for the **very first time**.
+- We didn’t really have onboarding patterns at the time; we largely relied on instructional content. So I introduced a **small onboarding experience** to help users understand what they could create before throwing them into a fairly complex form.
+- That mattered even more because of the company’s shift towards **product-led growth**.
 
 ## 186 · New form and navigation layout
-⏱ 25 s
-- I grouped the form around jobs like product information and pricing. A wizard would give a first-time user a sequence, but it would make a pricing specialist step through someone else’s work. With grouped navigation, both can get to where they need to go.
+⏱ 45 s · 8:30 elapsed
+- Next was the actual **architecture of the form**. The legacy experience didn’t follow how merchandisers worked. So rather than organizing the navigation around how the system was structured, I grouped it around **how teams actually organized themselves**.
+- You have your core product information, then pricing, and then how the product is categorized and sold.
+- That works for both types of users. A **specialist** can go straight into the area they own, and a **generalist** has a logical structure to work through without being forced into a linear process.
+[If asked why not a step-by-step wizard: it gives a first-timer a sequence, but makes a pricing specialist step through someone else’s work.]
 
 ## 187 · Making the system trustworthy
-⏱ 25 s
-- Coming back to the original ticket, Draft tells me the product’s current status. Catalog readiness tells me what still needs attention. Live becomes available once the requirements are complete, and I can choose when to change the status.
+⏱ 40 s · 9:10 elapsed
+- And coming back to the problem that started this whole project, I wanted to make sure we weren’t **just fixing the toggle**.
+- We gave users a much clearer understanding of the **state of their product**. If it wasn’t ready to be sold, why not? And what could they actually do to make it ready?
+- That thinking went beyond the status itself, to the form, the indicators and how we communicated the state of their work throughout the process.
+- The idea was to make the system **predictable**, rather than making the user figure it out.
 
 ## 188 · Prototype
-[Open Prototype. Choose the first-time user flow and create a Product.]
-- I’m setting up one product for my store. I’ll start with its name and SKU.
-[Save and show the status and readiness feedback.]
-- This is the moment that used to generate the support ticket. I can see that my work is saved, the product is still a draft, and there are steps left before I can make it live.
-[If Live is available in this demo, complete the remaining requirements and show the change. Use Go back to slides to return.]
+⏱ 60 s · 10:10 elapsed
+- I’ll just quickly walk you through what this experience actually looks like.
+[Open Prototype. Start as a new merchandiser: Create your first product, then choose **Product** (Bundle is the other option).]
+[Click Name, then any other field: the required info fills in. Move between sections from the left nav.]
+[Point at the autosave pill: "All changes saved". No Save button to forget.]
+[Try to go Live: it’s greyed. Hover the catalog pill: it says what’s missing, a price book.]
+[Click "Price book", assign one on Pricing. Live opens up; set it to Live and the pill turns ready.]
+- So at every point in this experience, the user knows **where they are**, what’s happening with their product and **what they need to do** to actually get it to market.
+[Don’t narrate every click; stop on the moments the old form got wrong. Use Go back to slides to return.]
 
 ## 189 · Outcomes and impact
-⏱ 30 s
-- In the six months after launch, we saw 57% fewer support tickets. In testing, task completion reached 100%, the task took 33% less time and the usability score went from 64.3 to 88.5.
+⏱ 30 s · 10:40 elapsed
+- In the six months following the redesign, we saw a **57% reduction in support tickets**.
+- We also saw improvements in task completion and user satisfaction: a **100% completion rate**, the task took **33% less time**, and our SUS score went from **64.3 to 88.5**.
 
 ## 190 · The foundation for the platform
-⏱ 15 s
-- Sales reported that the redesign helped secure four new customers. We also contributed seven reusable components, which gave other teams form and status patterns they could use across the platform.
+⏱ 30 s · 11:10 elapsed
+- Something particularly exciting for me, given those first conversations with sales, was that the redesign helped them secure **four new customers**.
+- Beyond the immediate outcomes, I’d been quite intentional about building the form and its components in a **reusable** way. Those patterns were adopted across the platform and became part of the **foundation for its wider redesign**.
 
 ## 192 · Biggest learning
-⏱ 20 s
-- My biggest learning was to pay attention to what a label promises. A merchandiser was making a business decision based on one word, Live. Understanding that expectation changed the conversation with engineering and the problem we chose to solve.
+⏱ 20 s · 11:30 elapsed
+- What I really enjoyed about this project was how much the role of design extended **beyond the actual interface**.
+- We started with a request to fix a toggle. But by understanding what was happening with our users, our customers and the business, we found a **much bigger opportunity** and actually did something about it.
 
 ## 191 · What I would have done next
-⏱ 15 s
-- I’d look more closely at the handoff between the person who prepares a product and the person who launches it. I’d watch them work through a real handoff and use that to decide where more flexibility would help.
+⏱ 10 s · 11:40 elapsed
+- Next, I’d have made the system feel **truly flexible**, which would have needed considerable engineering support.
+- And ultimately, we made an experience people had to use **every day** a little bit better.
 
 ## 193 · Thank you for listening!
 - Thanks, Rebecca and Terence. I’m happy to walk back through the demo or talk more about how my PM and I got the redesign prioritized.
